@@ -1,0 +1,105 @@
+{
+  "vscode": "1.146.0",
+  "platform": "linux",
+  "arch": "x64",
+  "results": [
+    {
+      "test": "التعرف على .arab",
+      "method": "VS Code Extension Host الحقيقي؛ API/PTY/clipboard، دون mock",
+      "expected": "languageId=arab",
+      "actual": "arab",
+      "status": "PASS",
+      "ms": 412
+    },
+    {
+      "test": "Run يفتح Integrated Terminal ويقبل stdin",
+      "method": "VS Code Extension Host الحقيقي؛ API/PTY/clipboard، دون mock",
+      "expected": "ظهور الاسم ثم إدخال عربي ومخرجات مطابقة",
+      "actual": "الاسم: خالد ١۲\nأهلاً خالد ١۲\nالعربية English 123 ١٢٣ ۱۲۳ ؟ ، !\n\n\n\n\n\n\n\n\n\n",
+      "status": "PASS",
+      "ms": 3085
+    },
+    {
+      "test": "إعادة التشغيل ليست نتيجة ثابتة",
+      "method": "VS Code Extension Host الحقيقي؛ API/PTY/clipboard، دون mock",
+      "expected": "إدخال آخر يغير المخرجات في عملية جديدة",
+      "actual": "الاسم: سلمان ٤۲\nأهلاً سلمان ٤۲\nالعربية English 123 ١٢٣ ۱۲۳ ؟ ، !\n\n\n\n\n\n\n\n\n\n\n",
+      "status": "PASS",
+      "ms": 1713
+    },
+    {
+      "test": "تشغيل المسار ذي الرموز والمسافات دون shell injection",
+      "method": "VS Code Extension Host الحقيقي؛ API/PTY/clipboard، دون mock",
+      "expected": "طباعة ملف فعلي اسمه يحتوي العربية والاقتباس",
+      "actual": "مسار آمن ۷\n *  Press any key to close the terminal. \n\n\n\n\n\n\n\n\n\n\n\n",
+      "status": "PASS",
+      "ms": 1226
+    },
+    {
+      "test": "cwd هو مجلد البرنامج",
+      "method": "VS Code Extension Host الحقيقي؛ API/PTY/clipboard، دون mock",
+      "expected": "قراءة ملف نسبي عربي فعلي",
+      "actual": "محتوى محلي\n *  Press any key to close the terminal. \n\n\n\n\n\n\n\n\n\n\n\n",
+      "status": "PASS",
+      "ms": 1312
+    },
+    {
+      "test": "أخطاء التنفيذ داخل Terminal",
+      "method": "VS Code Extension Host الحقيقي؛ API/PTY/clipboard، دون mock",
+      "expected": "خطأ قسمة على صفر لا traceback",
+      "actual": "خطأ في السطر 1: قسمة على صفر\n\n *  The terminal process \"/home/user/arab-audit/installed-extensions/khalidsalman.arab-lang-1.1.0/runtime/linux-x64/arab 'شغل', '/tmp/عرب مسار عربي cMvRm2/خطأ.arab'\" failed to launch (exit code: 1). \n *  Press any key to close the terminal. \n\n\n\n\n\n\n",
+      "status": "PASS",
+      "ms": 1302
+    },
+    {
+      "test": "تشخيص النص غير المحفوظ وexit=1",
+      "method": "VS Code Extension Host الحقيقي؛ API/PTY/clipboard، دون mock",
+      "expected": "تشخيص خطأ مصدره النص الحالي لا القرص",
+      "actual": [
+        "تعبير غير متوقع: :"
+      ],
+      "status": "PASS",
+      "ms": 960
+    },
+    {
+      "test": "الإكمال التلقائي",
+      "method": "VS Code Extension Host الحقيقي؛ API/PTY/clipboard، دون mock",
+      "expected": "اقتراح اطبع ومكتبة الإحصاء",
+      "actual": "51 اقتراحاً",
+      "status": "PASS",
+      "ms": 13
+    },
+    {
+      "test": "Hover",
+      "method": "VS Code Extension Host الحقيقي؛ API/PTY/clipboard، دون mock",
+      "expected": "شرح اطبع من الإضافة",
+      "actual": "[{\"contents\":[{}],\"range\":[{\"line\":0,\"character\":0},{\"line\":0,\"character\":4}]}]",
+      "status": "PASS",
+      "ms": 360
+    },
+    {
+      "test": "زر Run الفعلي أعلى المحرر",
+      "method": "VS Code Extension Host الحقيقي؛ API/PTY/clipboard، دون mock",
+      "expected": "نقرة على editor/title تنشئ Terminal وتنفذ البرنامج",
+      "actual": "النقرة نفذت الكود ١٢۳\nالعربية English 123 ١٢٣ ۱۲۳ ؟ ، !\n *  Press any key to close the terminal. \n\n\n\n\n\n\n\n\n\n\n",
+      "status": "PASS",
+      "ms": 3401
+    },
+    {
+      "test": "صفحة الترحيب RTL وأزرار التعليم",
+      "method": "VS Code Extension Host الحقيقي؛ API/PTY/clipboard، دون mock",
+      "expected": "Webview فعلية مع CSP وdir=rtl",
+      "actual": "Webview حقيقية RTL؛ الأزرار والمكتبات ظاهرة",
+      "status": "PASS",
+      "ms": 1353
+    },
+    {
+      "test": "أوامر الترحيب والتوثيق والأمثلة مسجلة",
+      "method": "VS Code Extension Host الحقيقي؛ API/PTY/clipboard، دون mock",
+      "expected": "الأوامر المطلوبة متاحة",
+      "actual": "8 أوامر مسجلة والدليل فُتح",
+      "status": "PASS",
+      "ms": 247
+    }
+  ]
+}

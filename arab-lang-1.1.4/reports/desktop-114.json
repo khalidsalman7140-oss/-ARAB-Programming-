@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "tests": [
+    "رفض الصفر دون تغيير المجموع",
+    "زر حفظ: استدعاء دالة عرب ومعاملة SQLite وعرض مجموع 25",
+    "إعادة فتح SQLite: صف واحد بالمبلغ 25 والنص العربي كاملاً"
+  ],
+  "method": "Tk 8.6 mainloop on real Xvfb display, Tk Button.invoke, ARAB callbacks, actual SQLite database"
+}

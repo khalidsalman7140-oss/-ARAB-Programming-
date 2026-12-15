@@ -1,0 +1,17 @@
+{
+  "version": "1.1.1-preview",
+  "production_ready": false,
+  "python_runtime_dependency": true,
+  "windows_locally_tested": false,
+  "marketplace_published": false,
+  "github_workflow_executed": false,
+  "arabic_terminal_full_visual_acceptance": false,
+  "actual_pass_counts": {
+    "unit": 52,
+    "python_resolution": 5,
+    "real_pip_lifecycle": 12,
+    "vscode_integration": 15,
+    "examples_and_docs": 38,
+    "clean_linux_rootfs": 8
+  }
+}

@@ -1,0 +1,77 @@
+test_arithmetic_digits (test_engine.EngineTests.test_arithmetic_digits) ... ok
+test_bom (test_engine.EngineTests.test_bom) ... ok
+test_class (test_engine.EngineTests.test_class) ... ok
+test_cli_arabic_path_input (test_engine.EngineTests.test_cli_arabic_path_input) ... ok
+test_cli_check_stdin_error (test_engine.EngineTests.test_cli_check_stdin_error) ... ok
+test_cli_invalid_utf8 (test_engine.EngineTests.test_cli_invalid_utf8) ... ok
+test_cli_missing_arg (test_engine.EngineTests.test_cli_missing_arg) ... ok
+test_combining_marks (test_engine.EngineTests.test_combining_marks) ... ok
+test_condition (test_engine.EngineTests.test_condition) ... ok
+test_context_validation (test_engine.EngineTests.test_context_validation) ... ok
+test_cyclic_import (test_engine.EngineTests.test_cyclic_import) ... ok
+test_eof_is_error (test_engine.EngineTests.test_eof_is_error) ... ok
+test_errors (test_engine.EngineTests.test_errors) ... ok
+test_files (test_engine.EngineTests.test_files) ... ok
+test_functions_closure (test_engine.EngineTests.test_functions_closure) ... ok
+test_input (test_engine.EngineTests.test_input) ... ok
+test_lists_dicts (test_engine.EngineTests.test_lists_dicts) ... ok
+test_loops (test_engine.EngineTests.test_loops) ... ok
+test_module_import (test_engine.EngineTests.test_module_import) ... ok
+test_network_json (test_engine.EngineTests.test_network_json) ... ok
+test_random_time (test_engine.EngineTests.test_random_time) ... ok
+test_recursive (test_engine.EngineTests.test_recursive) ... ok
+test_short_circuit (test_engine.EngineTests.test_short_circuit) ... ok
+test_sqlite (test_engine.EngineTests.test_sqlite) ... ok
+test_statement_separator (test_engine.EngineTests.test_statement_separator) ... ok
+test_stdlib_math_text (test_engine.EngineTests.test_stdlib_math_text) ... ok
+test_try (test_engine.EngineTests.test_try) ... ok
+test_unicode_exact (test_engine.EngineTests.test_unicode_exact) ... ok
+test_variables_types (test_engine.EngineTests.test_variables_types) ... ok
+test_corruption_detected (test_packages.PackageTests.test_corruption_detected) ... ok
+test_distribution_names_versions (test_packages.PackageTests.test_distribution_names_versions) ... ok
+test_failed_import_rolls_back (test_packages.PackageTests.test_failed_import_rolls_back) ... ok
+test_frozen_scientific_install_rejected (test_packages.PackageTests.test_frozen_scientific_install_rejected) ... ok
+test_native_lifecycle (test_packages.PackageTests.test_native_lifecycle) ... ok
+test_pip_failure_is_reported (test_packages.PackageTests.test_pip_failure_is_reported) ... ok
+test_scientific_bridges_real_results (test_packages.PackageTests.test_scientific_bridges_real_results) ... ok
+test_unknown_rejected (test_packages.PackageTests.test_unknown_rejected) ... ok
+test_update_missing (test_packages.PackageTests.test_update_missing) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 2.563s
+
+OK
+تم تثبيت مكتبة "مكتبة_الإحصاء" الإصدار 1.0.0
+[فاشلة] مكتبة_الإحصاء — بصمة المكتبة غير مطابقة؛ أعد التثبيت
+تم تثبيت مكتبة "مكتبة_الإحصاء" الإصدار 1.0.0
+فشل التحقق وتراجع التثبيت: تعبير غير متوقع: :
+هذه مكتبة Python اختيارية لا يمكن تثبيتها في الحزمة التنفيذية الحالية. استخدم بيئة تطوير Python، أو مكتبة_الإحصاء المكتوبة بعرب.
+== المكتبات المثبتة ==
+  (لا شيء)
+== المتاح للتثبيت ==
+  [غير مثبتة] مكتبة_الإحصاء — إحصاء بقواعد عرب؛ لا اعتماديات خارجية
+  [غير مثبتة] مكتبة_البيانات — تحليل البيانات والجداول — مبنية على Pandas
+  [غير مثبتة] مكتبة_التعلم — تعلم الآلة — مبنية على Scikit-learn
+  [غير مثبتة] مكتبة_الرسوم — الرسوم البيانية — مبنية على Matplotlib
+  [غير مثبتة] مكتبة_الصور — معالجة الصور — مبنية على Pillow
+  [غير مثبتة] مكتبة_المصفوفات — الحساب العلمي والمصفوفات — مبنية على NumPy
+الاسم: مكتبة_الإحصاء
+الإصدار: 1.0.0
+الوصف: إحصاء بقواعد عرب؛ لا اعتماديات خارجية
+الحالة: غير مثبتة
+الاعتماديات: 
+تم تثبيت مكتبة "مكتبة_الإحصاء" الإصدار 1.0.0
+[سليمة] مكتبة_الإحصاء — 1.0.0
+كل المكتبات المثبتة سليمة.
+تم تثبيت مكتبة "مكتبة_الإحصاء" الإصدار 1.0.0
+تم حذف مكتبة "مكتبة_الإحصاء".
+تثبيت اعتماديات اختيارية معزولة: Pillow>=10,<14
+فشل تثبيت الاعتماديات؛ لم تتغير المكتبة.
+تم تثبيت مكتبة "مكتبة_المصفوفات" الإصدار 1.0.0
+تم تثبيت مكتبة "مكتبة_البيانات" الإصدار 1.0.0
+تم تثبيت مكتبة "مكتبة_الرسوم" الإصدار 1.0.0
+تم تثبيت مكتبة "مكتبة_الصور" الإصدار 1.0.0
+تم تثبيت مكتبة "مكتبة_التعلم" الإصدار 1.0.0
+خطأ: المكتبة غير موجودة في السجل: ../اسم
+خطأ: المكتبة "غير_موجودة" غير موجودة.
+المكتبة "مكتبة_الإحصاء" غير مثبتة — استخدم: عرب ثبت مكتبة مكتبة_الإحصاء

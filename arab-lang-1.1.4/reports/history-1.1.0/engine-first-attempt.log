@@ -1,0 +1,129 @@
+test_arithmetic_digits (test_engine.EngineTests.test_arithmetic_digits) ... ok
+test_bom (test_engine.EngineTests.test_bom) ... ok
+test_class (test_engine.EngineTests.test_class) ... ok
+test_cli_arabic_path_input (test_engine.EngineTests.test_cli_arabic_path_input) ... ok
+test_cli_check_stdin_error (test_engine.EngineTests.test_cli_check_stdin_error) ... ok
+test_cli_invalid_utf8 (test_engine.EngineTests.test_cli_invalid_utf8) ... ok
+test_cli_missing_arg (test_engine.EngineTests.test_cli_missing_arg) ... ok
+test_combining_marks (test_engine.EngineTests.test_combining_marks) ... ok
+test_condition (test_engine.EngineTests.test_condition) ... ok
+test_context_validation (test_engine.EngineTests.test_context_validation) ... ok
+test_cyclic_import (test_engine.EngineTests.test_cyclic_import) ... ok
+test_eof_is_error (test_engine.EngineTests.test_eof_is_error) ... ok
+test_errors (test_engine.EngineTests.test_errors) ... ok
+test_files (test_engine.EngineTests.test_files) ... ERROR
+test_functions_closure (test_engine.EngineTests.test_functions_closure) ... ok
+test_input (test_engine.EngineTests.test_input) ... ok
+test_lists_dicts (test_engine.EngineTests.test_lists_dicts) ... ok
+test_loops (test_engine.EngineTests.test_loops) ... ok
+test_module_import (test_engine.EngineTests.test_module_import) ... ok
+test_network_json (test_engine.EngineTests.test_network_json) ... ok
+test_random_time (test_engine.EngineTests.test_random_time) ... ok
+test_recursive (test_engine.EngineTests.test_recursive) ... ok
+test_short_circuit (test_engine.EngineTests.test_short_circuit) ... ok
+test_sqlite (test_engine.EngineTests.test_sqlite) ... ERROR
+test_statement_separator (test_engine.EngineTests.test_statement_separator) ... ok
+test_stdlib_math_text (test_engine.EngineTests.test_stdlib_math_text) ... ok
+test_try (test_engine.EngineTests.test_try) ... ok
+test_unicode_exact (test_engine.EngineTests.test_unicode_exact) ... ok
+test_variables_types (test_engine.EngineTests.test_variables_types) ... ok
+
+======================================================================
+ERROR: test_files (test_engine.EngineTests.test_files)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/arab-audit/work/arab-lang/arab/interpreter.py", line 165, in نفذ_مصدر
+    شجرة = validate(parse(tokenize(مصدر)))
+                    ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/arab-audit/work/arab-lang/arab/parser.py", line 418, in parse
+    return Parser(رموز).parse()
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/arab-audit/work/arab-lang/arab/parser.py", line 49, in parse
+    جمل.append(self.جملة())
+               ^^^^^^^^^^^
+  File "/home/user/arab-audit/work/arab-lang/arab/parser.py", line 65, in جملة
+    عقدة = self._جملة()
+           ^^^^^^^^^^^^
+  File "/home/user/arab-audit/work/arab-lang/arab/parser.py", line 116, in _جملة
+    قيمة = self.تعبير()
+           ^^^^^^^^^^^^
+  File "/home/user/arab-audit/work/arab-lang/arab/parser.py", line 258, in تعبير
+    return self.أو()
+           ^^^^^^^^^
+  File "/home/user/arab-audit/work/arab-lang/arab/parser.py", line 261, in أو
+    عقدة = self.و()
+           ^^^^^^^^
+  File "/home/user/arab-audit/work/arab-lang/arab/parser.py", line 269, in و
+    عقدة = self.قارن()
+           ^^^^^^^^^^^
+  File "/home/user/arab-audit/work/arab-lang/arab/parser.py", line 277, in قارن
+    عقدة = self.جمع()
+           ^^^^^^^^^^
+  File "/home/user/arab-audit/work/arab-lang/arab/parser.py", line 286, in جمع
+    عقدة = self.ضرب()
+           ^^^^^^^^^^
+  File "/home/user/arab-audit/work/arab-lang/arab/parser.py", line 295, in ضرب
+    عقدة = self.أس()
+           ^^^^^^^^^
+  File "/home/user/arab-audit/work/arab-lang/arab/parser.py", line 304, in أس
+    عقدة = self.أحادي()
+           ^^^^^^^^^^^^
+  File "/home/user/arab-audit/work/arab-lang/arab/parser.py", line 319, in أحادي
+    return self.لاحقة()
+           ^^^^^^^^^^^^
+  File "/home/user/arab-audit/work/arab-lang/arab/parser.py", line 334, in لاحقة
+    اسم = self.توقع('اسم', 'يتوقع اسم السمة بعد "."').قيمة
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/arab-audit/work/arab-lang/arab/parser.py", line 33, in توقع
+    raise خطأ_نحوي(رسالة or ('يتوقع ' + نوع + ' ووجد ' + str(self.الحالي().قيمة)), self.الحالي().سطر)
+arab.parser.خطأ_نحوي: يتوقع اسم السمة بعد "."
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/user/arab-audit/work/arab-lang/tests/test_engine.py", line 49, in test_files
+    self.assertEqual(self.run_code(f'استورد الملفات\nالملفات.اكتب({name}، "نص عربي ١۲")\nاطبع(الملفات.اقرأ({name}))\nالملفات.احذف({name})'), 'نص عربي ١۲\n')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/arab-audit/work/arab-lang/tests/test_engine.py", line 18, in run_code
+    مفسر().نفذ_مصدر(code)
+  File "/home/user/arab-audit/work/arab-lang/arab/interpreter.py", line 171, in نفذ_مصدر
+    raise خطأ_تشغيل(خطأ.رسالة, خطأ.سطر)
+arab.interpreter.خطأ_تشغيل: يتوقع اسم السمة بعد "."
+
+======================================================================
+ERROR: test_sqlite (test_engine.EngineTests.test_sqlite)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/arab-audit/work/arab-lang/tests/test_engine.py", line 51, in test_sqlite
+    self.assertEqual(self.run_code('استورد قواعد_البيانات باسم ق\nاجعل اتصال = ق.افتح(":memory:")\nق.نفذ(اتصال، "CREATE TABLE t (n TEXT)")\nق.نفذ(اتصال، "INSERT INTO t VALUES (?)"، ["عرب"])\nاطبع(ق.استعلم(اتصال، "SELECT n FROM t")[٠][٠])\nق.اغلق(اتصال)'), 'عرب\n')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/arab-audit/work/arab-lang/tests/test_engine.py", line 18, in run_code
+    مفسر().نفذ_مصدر(code)
+  File "/home/user/arab-audit/work/arab-lang/arab/interpreter.py", line 172, in نفذ_مصدر
+    return self.نفذ(شجرة, self.عالم)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/arab-audit/work/arab-lang/arab/interpreter.py", line 184, in نفذ
+    return طريقة(عقدة, بيئة_محلية)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/arab-audit/work/arab-lang/arab/interpreter.py", line 196, in _نفذ_برنامج
+    return self.نفذ_جمل(عقدة[1], بيئة_محلية)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/arab-audit/work/arab-lang/arab/interpreter.py", line 176, in نفذ_جمل
+    self.نفذ(جملة, بيئة_محلية)
+  File "/home/user/arab-audit/work/arab-lang/arab/interpreter.py", line 184, in نفذ
+    return طريقة(عقدة, بيئة_محلية)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/arab-audit/work/arab-lang/arab/interpreter.py", line 203, in _نفذ_إسناد
+    قيمة = self.نفذ(قيمة_عقدة, بيئة_محلية)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/arab-audit/work/arab-lang/arab/interpreter.py", line 184, in نفذ
+    return طريقة(عقدة, بيئة_محلية)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/arab-audit/work/arab-lang/arab/interpreter.py", line 483, in _نفذ_نداء_سمة
+    raise خطأ_تشغيل(نوع(كائن) + ' ليس فيه دالة "' + اسم + '"', سطر)
+arab.interpreter.خطأ_تشغيل: مكتبة ليس فيه دالة "افتح"
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.309s
+
+FAILED (errors=2)

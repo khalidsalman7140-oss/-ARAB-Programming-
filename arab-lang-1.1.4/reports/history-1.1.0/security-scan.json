@@ -1,0 +1,6 @@
+{
+  "scope": "original and revised textual files; text members of nested ZIP/VSIX; loose git objects; limited patterns only",
+  "scanned": 658,
+  "findings": [],
+  "limitations": "Not a penetration test, antivirus scan, or exhaustive binary/packed-history credential proof. Archive contains original private project backup, not approved for public redistribution."
+}

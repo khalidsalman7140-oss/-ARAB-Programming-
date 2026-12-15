@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+SOURCE="${BASH_SOURCE[0]}"
+while [[ -h "$SOURCE" ]]; do
+ DIR="$(cd -P "$(dirname "$SOURCE")" && pwd)"; SOURCE="$(readlink "$SOURCE")"
+ [[ "$SOURCE" == /* ]] || SOURCE="$DIR/$SOURCE"
+done
+ROOT="$(cd -P "$(dirname "$SOURCE")/.." && pwd)"
+case "$(uname -s)" in Linux) PLATFORM=linux;; Darwin) PLATFORM=darwin;; *) echo 'نظام غير مدعوم بهذا المشغل' >&2; exit 1;; esac
+case "$(uname -m)" in x86_64) ARCH=x64;; aarch64|arm64) ARCH=arm64;; *) ARCH="$(uname -m)";; esac
+RUNTIME="$ROOT/runtime/$PLATFORM-$ARCH/arab"
+if [[ -x "$RUNTIME" && -f "$(dirname "$RUNTIME")/runtime.json" ]]; then exec "$RUNTIME" "$@"; fi
+if command -v python3 >/dev/null; then export PYTHONUTF8=1 PYTHONIOENCODING=utf-8 PYTHONUNBUFFERED=1; exec python3 -X utf8 -u "$ROOT/arab.py" "$@"; fi
+echo 'لا توجد حزمة تنفيذية مناسبة ولا Python 3.10+. راجع دليل التثبيت؛ المحرك ليس مستقلاً عن CPython.' >&2
+exit 127

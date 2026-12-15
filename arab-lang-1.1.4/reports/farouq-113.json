@@ -1,0 +1,106 @@
+[
+  {
+    "test": "تثبيت الغلاف والحزمة الفعلية من PyPI",
+    "expected": {
+      "code": 0,
+      "contains": "تم تثبيت"
+    },
+    "actual": {
+      "code": 0,
+      "stdout": "Collecting alfarouqai==0.3.0a2\n  Using cached alfarouqai-0.3.0a2-py3-none-any.whl.metadata (9.9 kB)\nUsing cached alfarouqai-0.3.0a2-py3-none-any.whl (88 kB)\nInstalling collected packages: alfarouqai\nSuccessfully installed alfarouqai-0.3.0a2\nتثبيت اعتماديات اختيارية معزولة: alfarouqai==0.3.0a2\nتم تثبيت مكتبة \"مكتبة_الفاروق\" الإصدار 1.0.0\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "النسخة المعتمدة",
+    "expected": {
+      "code": 0,
+      "contains": "0.3.0a2"
+    },
+    "actual": {
+      "code": 0,
+      "stdout": "0.3.0a2\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "مثال تفاعلي من الإضافة",
+    "expected": {
+      "code": 0,
+      "contains": "عدد الكلمات: 3"
+    },
+    "actual": {
+      "code": 0,
+      "stdout": "أدخل نصاً للتحليل: عدد الكلمات: 3\nملخص استخراجي: عرب تحلل النص\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "نتائج خمسة محولات محلية",
+    "expected": {
+      "code": 0,
+      "contains": "2\n15.0\nنص عربي صحيح\nعرب لغة برمجة حقيقية\nعنوان [EMAIL]"
+    },
+    "actual": {
+      "code": 0,
+      "stdout": "2\n15.0\nنص عربي صحيح\nعرب لغة برمجة حقيقية\nعنوان [EMAIL]\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "تحقق",
+    "expected": {
+      "code": 0,
+      "contains": "[سليمة] مكتبة_الفاروق"
+    },
+    "actual": {
+      "code": 0,
+      "stdout": "[سليمة] مكتبة_الفاروق — 1.0.0\nكل المكتبات المثبتة سليمة.\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "تحديث الغلاف المثبّت",
+    "expected": {
+      "code": 0,
+      "contains": "تم تثبيت"
+    },
+    "actual": {
+      "code": 0,
+      "stdout": "تم تثبيت مكتبة \"مكتبة_الفاروق\" الإصدار 1.0.0\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "إزالة الغلاف",
+    "expected": {
+      "code": 0,
+      "contains": "تم حذف"
+    },
+    "actual": {
+      "code": 0,
+      "stdout": "تم حذف مكتبة \"مكتبة_الفاروق\".\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "عدم الاستيراد بعد الإزالة",
+    "expected": {
+      "code": 1,
+      "contains": "غير مثبتة"
+    },
+    "actual": {
+      "code": 1,
+      "stdout": "",
+      "stderr": "خطأ في السطر 1: المكتبة \"مكتبة_الفاروق\" غير مثبتة — ثبّتها بأمر: عرب ثبت مكتبة مكتبة_الفاروق\n"
+    },
+    "status": "PASS"
+  }
+]

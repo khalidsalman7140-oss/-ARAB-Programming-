@@ -1,0 +1,194 @@
+{
+  "vscode": "1.146.0",
+  "platform": "linux",
+  "arch": "x64",
+  "results": [
+    {
+      "test": "اكتشاف Python الحقيقي تلقائياً",
+      "method": "VS Code Extension Host الحقيقي؛ API/PTY/clipboard، دون mock",
+      "expected": "مسار فعلي وإصدار 3.10+، لا تخمين",
+      "actual": {
+        "executable": "/usr/bin/python3",
+        "args": [
+          "-X",
+          "utf8",
+          "-u",
+          "/home/user/arab-113/ext/khalidsalman.arab-lang-1.1.3/engine-source/arab.py"
+        ],
+        "cwd": "/home/user/arab-113/ext/khalidsalman.arab-lang-1.1.3/engine-source",
+        "kind": "python",
+        "info": {
+          "executable": "/usr/bin/python3",
+          "version": [
+            3,
+            12,
+            3
+          ],
+          "venv": false,
+          "pip": true
+        },
+        "env": {}
+      },
+      "status": "PASS",
+      "ms": 75
+    },
+    {
+      "test": "إنشاء venv من أمر الإضافة والتحقق من pip",
+      "method": "VS Code Extension Host الحقيقي؛ API/PTY/clipboard، دون mock",
+      "expected": "بيئة .arab-venv حقيقية مختارة للمشروع",
+      "actual": {
+        "setup": {
+          "python": "/tmp/arab-workspace-D76Ogw/.arab-venv/bin/python",
+          "venv": true,
+          "pip": true
+        },
+        "engine": {
+          "executable": "/tmp/arab-workspace-D76Ogw/.arab-venv/bin/python",
+          "args": [
+            "-X",
+            "utf8",
+            "-u",
+            "/home/user/arab-113/ext/khalidsalman.arab-lang-1.1.3/engine-source/arab.py"
+          ],
+          "cwd": "/home/user/arab-113/ext/khalidsalman.arab-lang-1.1.3/engine-source",
+          "kind": "python",
+          "info": {
+            "executable": "/tmp/arab-workspace-D76Ogw/.arab-venv/bin/python",
+            "version": [
+              3,
+              12,
+              3
+            ],
+            "venv": true,
+            "pip": true
+          },
+          "env": {}
+        }
+      },
+      "status": "PASS",
+      "ms": 4849
+    },
+    {
+      "test": "تكامل Python داخل Terminal من venv المحددة",
+      "method": "VS Code Extension Host الحقيقي؛ API/PTY/clipboard، دون mock",
+      "expected": "math.sqrt حقيقي بأسماء عربية يرجع 9.0 و120",
+      "actual": "9.0 120\n *  Press any key to close the terminal. \n\n\n\n\n\n\n\n\n\n\n\n",
+      "status": "PASS",
+      "ms": 1511
+    },
+    {
+      "test": "إعداد الفاروق الحقيقي من أمر VS Code",
+      "method": "VS Code Extension Host الحقيقي؛ API/PTY/clipboard، دون mock",
+      "expected": "تثبيت PyPI في venv ثم تشغيل المثال التفاعلي في Terminal",
+      "actual": "أدخل نصاً للتحليل: عرب تحلل النص\nعدد الكلمات: 3\nملخص استخراجي: عرب تحلل النص\n\n\n\n\n\n\n\n\n\n\n",
+      "status": "PASS",
+      "ms": 2825
+    },
+    {
+      "test": "التعرف على .arab",
+      "method": "VS Code Extension Host الحقيقي؛ API/PTY/clipboard، دون mock",
+      "expected": "languageId=arab",
+      "actual": "arab",
+      "status": "PASS",
+      "ms": 341
+    },
+    {
+      "test": "Run يفتح Integrated Terminal ويقبل stdin",
+      "method": "VS Code Extension Host الحقيقي؛ API/PTY/clipboard، دون mock",
+      "expected": "ظهور الاسم ثم إدخال عربي ومخرجات مطابقة",
+      "actual": "الاسم: خالد ١۲\nأهلاً خالد ١۲\nالعربية English 123 ١٢٣ ۱۲۳ ؟ ، !\n\n\n\n\n\n\n\n\n\n\n",
+      "status": "PASS",
+      "ms": 1245
+    },
+    {
+      "test": "إعادة التشغيل ليست نتيجة ثابتة",
+      "method": "VS Code Extension Host الحقيقي؛ API/PTY/clipboard، دون mock",
+      "expected": "إدخال آخر يغير المخرجات في عملية جديدة",
+      "actual": "الاسم: سلمان ٤۲\nأهلاً سلمان ٤۲\nالعربية English 123 ١٢٣ ۱۲۳ ؟ ، !\n\n\n\n\n\n\n\n\n\n\n",
+      "status": "PASS",
+      "ms": 1245
+    },
+    {
+      "test": "تشغيل المسار ذي الرموز والمسافات دون shell injection",
+      "method": "VS Code Extension Host الحقيقي؛ API/PTY/clipboard، دون mock",
+      "expected": "طباعة ملف فعلي اسمه يحتوي العربية والاقتباس",
+      "actual": "مسار آمن ۷\n *  Press any key to close the terminal. \n\n\n\n\n\n\n\n\n\n\n\n",
+      "status": "PASS",
+      "ms": 1251
+    },
+    {
+      "test": "cwd هو مجلد البرنامج",
+      "method": "VS Code Extension Host الحقيقي؛ API/PTY/clipboard، دون mock",
+      "expected": "قراءة ملف نسبي عربي فعلي",
+      "actual": "محتوى محلي\n *  Press any key to close the terminal. \n\n\n\n\n\n\n\n\n\n\n\n",
+      "status": "PASS",
+      "ms": 1369
+    },
+    {
+      "test": "أخطاء التنفيذ داخل Terminal",
+      "method": "VS Code Extension Host الحقيقي؛ API/PTY/clipboard، دون mock",
+      "expected": "خطأ قسمة على صفر لا traceback",
+      "actual": "خطأ في السطر 1: قسمة على صفر\n\n *  The terminal process \"/tmp/arab-workspace-D76Ogw/.arab-venv/bin/python '-X', 'utf8', '-u', '/home/user/arab-113/ext/khalidsalman.arab-lang-1.1.3/engine-source/arab.py', 'شغل', '/tmp/عرب مسار عربي EwatPu/خطأ.arab'\" failed to launch (exit code: 1). \n *  Press any key to close the terminal. \n\n\n\n\n\n",
+      "status": "PASS",
+      "ms": 1254
+    },
+    {
+      "test": "تشخيص النص غير المحفوظ وexit=1",
+      "method": "VS Code Extension Host الحقيقي؛ API/PTY/clipboard، دون mock",
+      "expected": "تشخيص خطأ مصدره النص الحالي لا القرص",
+      "actual": [
+        "تعبير غير متوقع: :"
+      ],
+      "status": "PASS",
+      "ms": 975
+    },
+    {
+      "test": "الإكمال التلقائي",
+      "method": "VS Code Extension Host الحقيقي؛ API/PTY/clipboard، دون mock",
+      "expected": "اقتراح اطبع ومكتبة الإحصاء",
+      "actual": "55 اقتراحاً",
+      "status": "PASS",
+      "ms": 7
+    },
+    {
+      "test": "Hover",
+      "method": "VS Code Extension Host الحقيقي؛ API/PTY/clipboard، دون mock",
+      "expected": "شرح اطبع من الإضافة",
+      "actual": "[{\"contents\":[{}],\"range\":[{\"line\":0,\"character\":0},{\"line\":0,\"character\":4}]}]",
+      "status": "PASS",
+      "ms": 359
+    },
+    {
+      "test": "زر Run الفعلي أعلى المحرر",
+      "method": "VS Code Extension Host الحقيقي؛ API/PTY/clipboard، دون mock",
+      "expected": "نقرة على editor/title تنشئ Terminal وتنفذ البرنامج",
+      "actual": "النقرة نفذت الكود ١٢۳\nالعربية English 123 ١٢٣ ۱۲۳ ؟ ، !\n *  Press any key to close the terminal. \n\n\n\n\n\n\n\n\n\n\n",
+      "status": "PASS",
+      "ms": 3357
+    },
+    {
+      "test": "عرض عربي اختياري مع Terminal حقيقية",
+      "method": "VS Code Extension Host الحقيقي؛ API/PTY/clipboard، دون mock",
+      "expected": "إدخال في Terminal ونسخة مرئية مطابقة، رمز خروج 1",
+      "actual": "مَرْحَبًا بالعربية — English 123 — ١٢٣ — ۱۲۳! سارة؛ قسمة على صفر؛ exit=1",
+      "status": "PASS",
+      "ms": 2010
+    },
+    {
+      "test": "صفحة الترحيب RTL وأزرار التعليم",
+      "method": "VS Code Extension Host الحقيقي؛ API/PTY/clipboard، دون mock",
+      "expected": "Webview فعلية مع CSP وdir=rtl",
+      "actual": "Webview حقيقية RTL؛ الأزرار والمكتبات ظاهرة",
+      "status": "PASS",
+      "ms": 1354
+    },
+    {
+      "test": "أوامر الترحيب والتوثيق والأمثلة مسجلة",
+      "method": "VS Code Extension Host الحقيقي؛ API/PTY/clipboard، دون mock",
+      "expected": "الأوامر المطلوبة متاحة",
+      "actual": "13 أمراً مسجلاً والدليلان العربي والإنجليزي فُتحا",
+      "status": "PASS",
+      "ms": 257
+    }
+  ]
+}

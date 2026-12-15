@@ -1,0 +1,632 @@
+{
+  "run": 52,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "results": [
+    {
+      "test": "test_distribution.DistributionTests.test_all_json_files",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0044
+    },
+    {
+      "test": "test_distribution.DistributionTests.test_frozen_without_python_path",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.3381
+    },
+    {
+      "test": "test_distribution.DistributionTests.test_installer_does_not_replace_other_command",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0076
+    },
+    {
+      "test": "test_distribution.DistributionTests.test_installer_inside_source_rejected",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0065
+    },
+    {
+      "test": "test_distribution.DistributionTests.test_linux_install_run_upgrade_uninstall",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 1.0721
+    },
+    {
+      "test": "test_engine.EngineTests.test_arithmetic_digits",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0008
+    },
+    {
+      "test": "test_engine.EngineTests.test_bom",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0001
+    },
+    {
+      "test": "test_engine.EngineTests.test_class",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0002
+    },
+    {
+      "test": "test_engine.EngineTests.test_cli_arabic_path_input",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.03
+    },
+    {
+      "test": "test_engine.EngineTests.test_cli_check_stdin_error",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0305
+    },
+    {
+      "test": "test_engine.EngineTests.test_cli_invalid_utf8",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0573
+    },
+    {
+      "test": "test_engine.EngineTests.test_cli_missing_arg",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0282
+    },
+    {
+      "test": "test_engine.EngineTests.test_combining_marks",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0003
+    },
+    {
+      "test": "test_engine.EngineTests.test_condition",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0002
+    },
+    {
+      "test": "test_engine.EngineTests.test_context_validation",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0002
+    },
+    {
+      "test": "test_engine.EngineTests.test_cyclic_import",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0009
+    },
+    {
+      "test": "test_engine.EngineTests.test_eof_is_error",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0001
+    },
+    {
+      "test": "test_engine.EngineTests.test_errors",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0004
+    },
+    {
+      "test": "test_engine.EngineTests.test_files",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0006
+    },
+    {
+      "test": "test_engine.EngineTests.test_functions_closure",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0002
+    },
+    {
+      "test": "test_engine.EngineTests.test_input",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0001
+    },
+    {
+      "test": "test_engine.EngineTests.test_lists_dicts",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0002
+    },
+    {
+      "test": "test_engine.EngineTests.test_loops",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0003
+    },
+    {
+      "test": "test_engine.EngineTests.test_module_import",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0005
+    },
+    {
+      "test": "test_engine.EngineTests.test_network_json",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.005
+    },
+    {
+      "test": "test_engine.EngineTests.test_random_time",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0006
+    },
+    {
+      "test": "test_engine.EngineTests.test_recursive",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0002
+    },
+    {
+      "test": "test_engine.EngineTests.test_short_circuit",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0001
+    },
+    {
+      "test": "test_engine.EngineTests.test_sqlite",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0033
+    },
+    {
+      "test": "test_engine.EngineTests.test_statement_separator",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0001
+    },
+    {
+      "test": "test_engine.EngineTests.test_stdlib_math_text",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0007
+    },
+    {
+      "test": "test_engine.EngineTests.test_try",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0002
+    },
+    {
+      "test": "test_engine.EngineTests.test_unicode_exact",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0002
+    },
+    {
+      "test": "test_engine.EngineTests.test_variables_types",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0001
+    },
+    {
+      "test": "test_packages.PackageTests.test_corruption_detected",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "تم تثبيت مكتبة \"مكتبة_الإحصاء\" الإصدار 1.0.0\n[فاشلة] مكتبة_الإحصاء — بصمة المكتبة غير مطابقة؛ أعد التثبيت\n",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0013
+    },
+    {
+      "test": "test_packages.PackageTests.test_distribution_names_versions",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0079
+    },
+    {
+      "test": "test_packages.PackageTests.test_failed_import_rolls_back",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "تم تثبيت مكتبة \"مكتبة_الإحصاء\" الإصدار 1.0.0\nفشل التحقق وتراجع التثبيت: تعبير غير متوقع: :\n",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0015
+    },
+    {
+      "test": "test_packages.PackageTests.test_frozen_scientific_install_rejected",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "هذه مكتبة Python اختيارية لا يمكن تثبيتها في الحزمة التنفيذية الحالية. استخدم بيئة تطوير Python، أو مكتبة_الإحصاء المكتوبة بعرب.\n",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0006
+    },
+    {
+      "test": "test_packages.PackageTests.test_native_lifecycle",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "== المكتبات المثبتة ==\n  (لا شيء)\n== المتاح للتثبيت ==\n  [غير مثبتة] مكتبة_الإحصاء — إحصاء بقواعد عرب؛ لا اعتماديات خارجية\n  [غير مثبتة] مكتبة_البيانات — تحليل البيانات والجداول — مبنية على Pandas\n  [غير مثبتة] مكتبة_التعلم — تعلم الآلة — مبنية على Scikit-learn\n  [غير مثبتة] مكتبة_الرسوم — الرسوم البيانية — مبنية على Matplotlib\n  [غير مثبتة] مكتبة_الصور — معالجة الصور — مبنية على Pillow\n  [غير مثبتة] مكتبة_المصفوفات — الحساب العلمي والمصفوفات — مبنية على NumPy\nالاسم: مكتبة_الإحصاء\nالإصدار: 1.0.0\nالوصف: إحصاء بقواعد عرب؛ لا اعتماديات خارجية\nالحالة: غير مثبتة\nالاعتماديات: \nتم تثبيت مكتبة \"مكتبة_الإحصاء\" الإصدار 1.0.0\n[سليمة] مكتبة_الإحصاء — 1.0.0\nكل المكتبات المثبتة سليمة.\nتم تثبيت مكتبة \"مكتبة_الإحصاء\" الإصدار 1.0.0\nتم حذف مكتبة \"مكتبة_الإحصاء\".\n",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0022
+    },
+    {
+      "test": "test_packages.PackageTests.test_pip_failure_is_reported",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "تثبيت اعتماديات اختيارية معزولة: Pillow>=10,<14\nفشل تثبيت الاعتماديات؛ لم تتغير المكتبة.\n",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0005
+    },
+    {
+      "test": "test_packages.PackageTests.test_scientific_bridges_real_results",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "تم تثبيت مكتبة \"مكتبة_المصفوفات\" الإصدار 1.0.0\nتم تثبيت مكتبة \"مكتبة_البيانات\" الإصدار 1.0.0\nتم تثبيت مكتبة \"مكتبة_الرسوم\" الإصدار 1.0.0\nتم تثبيت مكتبة \"مكتبة_الصور\" الإصدار 1.0.0\nتم تثبيت مكتبة \"مكتبة_التعلم\" الإصدار 1.0.0\n",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 1.9354
+    },
+    {
+      "test": "test_packages.PackageTests.test_unknown_rejected",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "خطأ: المكتبة غير موجودة في السجل: ../اسم\nخطأ: المكتبة \"غير_موجودة\" غير موجودة.\n",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0003
+    },
+    {
+      "test": "test_packages.PackageTests.test_update_missing",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "المكتبة \"مكتبة_الإحصاء\" غير مثبتة — استخدم: عرب ثبت مكتبة مكتبة_الإحصاء\n",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0001
+    },
+    {
+      "test": "test_python_bridge.PythonBridgeTests.test_arabic_aliases",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0003
+    },
+    {
+      "test": "test_python_bridge.PythonBridgeTests.test_environment_json",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0294
+    },
+    {
+      "test": "test_python_bridge.PythonBridgeTests.test_invalid_alias_rejected",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0001
+    },
+    {
+      "test": "test_python_bridge.PythonBridgeTests.test_invalid_requirement",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0003
+    },
+    {
+      "test": "test_python_bridge.PythonBridgeTests.test_keywords",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0003
+    },
+    {
+      "test": "test_python_bridge.PythonBridgeTests.test_no_global_pip_mutation",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "حماية لبيئة النظام: أنشئ بيئة venv واختر مفسرها قبل تعديل حزم Python.\n",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0002
+    },
+    {
+      "test": "test_python_bridge.PythonBridgeTests.test_python_exceptions_not_hidden",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0002
+    },
+    {
+      "test": "test_python_bridge.PythonBridgeTests.test_python_file",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0007
+    },
+    {
+      "test": "test_python_bridge.PythonBridgeTests.test_real_python_module",
+      "method": "تنفيذ unittest فعلي؛ القيم المتوقعة وassertions في المصدر المسمى نفسه",
+      "expected": "اكتمال التنفيذ وتحقيق جميع مطابقات assert المحددة في هذا الاختبار",
+      "actual": {
+        "captured_output": "",
+        "assertion_error": "",
+        "assertions_satisfied": true
+      },
+      "status": "PASS",
+      "seconds": 0.0002
+    }
+  ]
+}

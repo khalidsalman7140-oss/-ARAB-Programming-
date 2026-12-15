@@ -1,0 +1,1357 @@
+[
+  {
+    "path": ".gitignore",
+    "bytes": 94,
+    "sha256": "bc703bfadfd3ad52ed1ce19959f2441f035aebdf800c7653a253de98020659e6"
+  },
+  {
+    "path": "CHANGELOG.md",
+    "bytes": 2287,
+    "sha256": "ba20edf3c747c2151cf5904d7080a0e20cfe6d335f9a3344158516590e001909"
+  },
+  {
+    "path": "LICENSE",
+    "bytes": 1123,
+    "sha256": "27ea729554af53fc4c82f89b351a7e87c93c6642ad16384e30d1ff1c39eed3fe"
+  },
+  {
+    "path": "README.md",
+    "bytes": 2209,
+    "sha256": "6be32ef3b4779d2eb5401ca8e6f54f565e734388a8ba54396db1ec01befc457b"
+  },
+  {
+    "path": "README_EN.md",
+    "bytes": 358,
+    "sha256": "7ba08109c403e65b241cd41dae3b3751c9d696a5d34266b93b7ada95531251d2"
+  },
+  {
+    "path": "THIRD_PARTY_NOTICES.md",
+    "bytes": 2474,
+    "sha256": "51152db47f89bb545c9a65ff06e9db021ec9afb36d8754080c5cac14036b4f4f"
+  },
+  {
+    "path": "arab/__init__.py",
+    "bytes": 114,
+    "sha256": "938d14988ac3d5d0c96f4ee7c27f9fb692c37850478be60721fe6e0c7a35f8a2"
+  },
+  {
+    "path": "arab/cli.py",
+    "bytes": 8603,
+    "sha256": "a31537373805fac2f22ff49ae3af34d89479cd225f74b55234808b30676256ff"
+  },
+  {
+    "path": "arab/interpreter.py",
+    "bytes": 23037,
+    "sha256": "ed075f057e367b513ff7f6c2ffe2710cabb10145d2cc0dfea4f500611b878fb7"
+  },
+  {
+    "path": "arab/lexer.py",
+    "bytes": 4918,
+    "sha256": "27842ca4ac230da3dbdf76282e87cbb9575cb468bec8bc00e2b9682e11e50cce"
+  },
+  {
+    "path": "arab/parser.py",
+    "bytes": 18690,
+    "sha256": "87976660ead4cdda0aa5ec76f64d132e1f2686dd00730d14501072361e0e88e6"
+  },
+  {
+    "path": "arab/pkm.py",
+    "bytes": 14285,
+    "sha256": "8cf02d0ad391a95d41bd4d02d488a631d72497dbf963f5f6fb6f2ce3df0df06c"
+  },
+  {
+    "path": "arab/stdlib/__init__.py",
+    "bytes": 74,
+    "sha256": "f5f19c98886e07032bb48cac022aadf9c0dca544e2740da9d7ac4d407a792064"
+  },
+  {
+    "path": "arab/stdlib/الرياضيات.py",
+    "bytes": 1045,
+    "sha256": "97efb9064c6634e11197dc72cb897ccd9e287b1eb4f76ac756386f0fb35c116d"
+  },
+  {
+    "path": "arab/stdlib/الزمن.py",
+    "bytes": 333,
+    "sha256": "774199e3663821b33a39b22db732005d768d4ca8cc0da134ff4047a2ed3a7fac"
+  },
+  {
+    "path": "arab/stdlib/الشبكات.py",
+    "bytes": 587,
+    "sha256": "3206491016e3478361c11d46d9fcc7eb5e9507f4a1e093c9369e84949b320492"
+  },
+  {
+    "path": "arab/stdlib/العشوائية.py",
+    "bytes": 437,
+    "sha256": "7f6038759440b7662d8d3cb935c69bc454e668255ec8fb71c6ae2507a0c372cb"
+  },
+  {
+    "path": "arab/stdlib/الملفات.py",
+    "bytes": 1500,
+    "sha256": "7aa8ec05e4236aa2feff2c2b70e2482fefb392d94f83e0a666b8eda3b38d4fa1"
+  },
+  {
+    "path": "arab/stdlib/النصوص.py",
+    "bytes": 853,
+    "sha256": "a551c19f302141c8c525ff4c466d2d8913a43520f025f6827bdd2a814dc0e5cd"
+  },
+  {
+    "path": "arab/stdlib/الواجهات.py",
+    "bytes": 1685,
+    "sha256": "5f9732eded35cb2b5c0c0f8c0f5033dd9b3ab0ab10361a053882b47c5f11f145"
+  },
+  {
+    "path": "arab/stdlib/قواعد_البيانات.py",
+    "bytes": 1121,
+    "sha256": "c33c9000d23a6539736dbefb718d83a505d5f575c3320ebc09477dd72eff5032"
+  },
+  {
+    "path": "arab/validation.py",
+    "bytes": 1179,
+    "sha256": "55eb5e94608c1f5e357808b430cdb9239126572d325caba1c75488481e478957"
+  },
+  {
+    "path": "arab.py",
+    "bytes": 583,
+    "sha256": "1ed0be2bde653b2a55a4cc7587bbef684536df2e5e32841386755050b01c39a1"
+  },
+  {
+    "path": "backups/SHA256SUMS.txt",
+    "bytes": 89,
+    "sha256": "fcf5f160322d995c2ffff1fb873737be56641a909dd5ea4b9fdd460e9f3c5dc9"
+  },
+  {
+    "path": "backups/original-arab-lang.rar",
+    "bytes": 128859192,
+    "sha256": "2930792b95b96e7dff1db54350c8cb2889a93b0dec59f77e7157b66339f157d7"
+  },
+  {
+    "path": "bin/arab",
+    "bytes": 991,
+    "sha256": "f7d62108bcea29641e2197d8182368bcc85b9fabb67586ca9cca5883b149e046"
+  },
+  {
+    "path": "bin/arab.bat",
+    "bytes": 281,
+    "sha256": "aaebb41a3bdbb114d6d441627c3bd4d37a9311e50d37d8c4df2f22dc6c7f7a17"
+  },
+  {
+    "path": "bin/عرب",
+    "bytes": 68,
+    "sha256": "4f1119f69b4b093b9b5ecd0a498a3a8f7d64f6f20e46844d47a0ac02067fd82f"
+  },
+  {
+    "path": "bin/عرب.bat",
+    "bytes": 55,
+    "sha256": "c08133440b16875b6bbafc74f2756e739cc17cdadc2dfec6753c3e6b5c1b13a4"
+  },
+  {
+    "path": "build_engine.bat",
+    "bytes": 87,
+    "sha256": "bbbdef77708e2acd20567ab12d165e1049858af32a3e884c8b1a0a0a3b62121c"
+  },
+  {
+    "path": "docs/GUIDE_AR.md",
+    "bytes": 14287,
+    "sha256": "14e4c563192bc875623e375f0a063f088793e17c4ec73371334a43c7aa9f9002"
+  },
+  {
+    "path": "docs/INSTALL_AR.md",
+    "bytes": 5361,
+    "sha256": "3a20ff6bcbb10c7f918e7fd0aefba8fbca1c541188598d4556a4daaafa958342"
+  },
+  {
+    "path": "docs/RELEASE_STATUS_AR.md",
+    "bytes": 4611,
+    "sha256": "ceab93c2857f8306cce91f1ee2ab915be67cf65e3bc0408eaf795842c277ec1c"
+  },
+  {
+    "path": "docs/TERMINAL_AR.md",
+    "bytes": 3678,
+    "sha256": "3a76cc8b0efae60168e6e30f6fb7d73af3576ba47a70d5c951c39dc06559749b"
+  },
+  {
+    "path": "docs/المالك.md",
+    "bytes": 739,
+    "sha256": "e02e682a776ff83a85ce57d59f72ae2e7e48c886d356e597c88aeff6a4f98f74"
+  },
+  {
+    "path": "docs/المالك_خالد_سلمان.jpg",
+    "bytes": 310881,
+    "sha256": "ca5762061b71816b75f7849b46382409a8426cd69d102380462aa90b748bc018"
+  },
+  {
+    "path": "docs/تقرير_الاختبارات.md",
+    "bytes": 1314,
+    "sha256": "a7aae1e9e53ab2e10c6a1afbbacf71910103e947bb8cd36f4b60c0d9f45fa72b"
+  },
+  {
+    "path": "docs/دليل_اللغة_عرب.md",
+    "bytes": 5666,
+    "sha256": "857075fc87cd5ac74bf67b4716d23b7d16214d139a6fd01ebcfebfe903bf5c23"
+  },
+  {
+    "path": "examples/أخطاء.arab",
+    "bytes": 345,
+    "sha256": "599b01ca97d383b07917974ad8bc63206dbd6d00ca2b2d42c8ab9af682e1cc8b"
+  },
+  {
+    "path": "examples/أصناف.arab",
+    "bytes": 388,
+    "sha256": "36aee9edb97b86d3e91af43f87f74205cdf82744313dc949588e11ec8eeac55c"
+  },
+  {
+    "path": "examples/اختبار.يمن",
+    "bytes": 256,
+    "sha256": "0c685ec6a722f42ff7aa83eaac87f4fa2771e03b4a6b4f469fdd0ad69209a8d7"
+  },
+  {
+    "path": "examples/اختبار_الترميز.arab",
+    "bytes": 188,
+    "sha256": "771aec2f42a4489989b84bd55d35ec44355adb3eb9e23688ba265d5fcaf8fbf5"
+  },
+  {
+    "path": "examples/القواعد_الجديدة.arab",
+    "bytes": 527,
+    "sha256": "f5e0404f272aa925278d8f5eeba19067dcc83f6f7765477c63b0ebd7559dc5a0"
+  },
+  {
+    "path": "examples/برنامج_شامل.arab",
+    "bytes": 591,
+    "sha256": "5bee2a08fa44f4d0c77347931151bdfaf4cdd825a493b0b2c711a51910eaf937"
+  },
+  {
+    "path": "examples/تعلم_آلي.arab",
+    "bytes": 1002,
+    "sha256": "7fbbe0c9a94a39069128ce5f30852355245e215c5e37f4c548a685ebc815a65f"
+  },
+  {
+    "path": "examples/حاسبة.arab",
+    "bytes": 747,
+    "sha256": "5a5b4f9e775ebb87adcde9a346cb236d02485fb1bc01a15b3b8311b6000b4956"
+  },
+  {
+    "path": "examples/قاعدة_بيانات.arab",
+    "bytes": 634,
+    "sha256": "40130625373944e325c4125593075b80dbae5a8f54fd98635f073ee4b34fcce4"
+  },
+  {
+    "path": "examples/مرحبا.arab",
+    "bytes": 256,
+    "sha256": "0c685ec6a722f42ff7aa83eaac87f4fa2771e03b4a6b4f469fdd0ad69209a8d7"
+  },
+  {
+    "path": "examples/مكتبات_عالمية.arab",
+    "bytes": 728,
+    "sha256": "9a4b0f308b811021bed9946427b8dded16783386a480ef136ecc5f90fa087c1d"
+  },
+  {
+    "path": "examples/مكتبة_الإحصاء.arab",
+    "bytes": 126,
+    "sha256": "0f90721d1ced8154ca881ad7f8a7df04306d8cf57fce291a1352d57fd248529d"
+  },
+  {
+    "path": "examples/ملفات.arab",
+    "bytes": 499,
+    "sha256": "fb1ff3a486cd56ae28660c35a651ddd8d15d37aea40d9b99e54bf07576f44bfa"
+  },
+  {
+    "path": "examples/وحدات/الرئيسي.arab",
+    "bytes": 52,
+    "sha256": "52667bb11314f9152e936fc62ebcb22fd3f51f292946115ca343f4899f14da16"
+  },
+  {
+    "path": "examples/وحدات/حساب.arab",
+    "bytes": 54,
+    "sha256": "e815389e69aac243b39df08f458828abf3ca1879aae722dcef33176a5502caee"
+  },
+  {
+    "path": "install/install.ps1",
+    "bytes": 2841,
+    "sha256": "1191c3bf4dc79ca68d2b4422ad69fcee64a7a5179a89e47e561ed93508240a65"
+  },
+  {
+    "path": "install/install.sh",
+    "bytes": 2533,
+    "sha256": "6913188e5abc90d9d9df7400290eb71cfd9e7bf7891a6b0fd49de0c9a2917e02"
+  },
+  {
+    "path": "install/terminal-utf8.ps1",
+    "bytes": 323,
+    "sha256": "6ecfc51744d091971bb3d8ae3c7a361ed0fdf49a5fa83a3cc32dca036b2a9395"
+  },
+  {
+    "path": "install/uninstall.ps1",
+    "bytes": 853,
+    "sha256": "6664549022237f856695d5d444f1a4edb68582c30818392e98b539951c25f7f0"
+  },
+  {
+    "path": "install/uninstall.sh",
+    "bytes": 603,
+    "sha256": "0217b9b3cff81b205a232b1b563468319d0df21d1de9592cd0bfff066ea33886"
+  },
+  {
+    "path": "install/إزالة_التثبيت.bat",
+    "bytes": 123,
+    "sha256": "c0cab2a5818d9c81bc9638229f02c899248c4d2021447f1d39f33f18e19f877f"
+  },
+  {
+    "path": "install/مثبت_لينكس.sh",
+    "bytes": 64,
+    "sha256": "5f67ab4fa9f599928875b8f1074e3b9827938846d4896edc1d2399f08b518460"
+  },
+  {
+    "path": "install/مثبت_ويندوز.bat",
+    "bytes": 121,
+    "sha256": "1454cfed37bb6b8973776d8ee374fce629082942408f92edf6b247b6af3aefdf"
+  },
+  {
+    "path": "licenses/libbz2-1.0-copyright.txt",
+    "bytes": 2228,
+    "sha256": "832ed535ff3c3d025a8d2348eb1b697b89addcf2eaadbc17650262040b9145e2"
+  },
+  {
+    "path": "licenses/libexpat1-copyright.txt",
+    "bytes": 1756,
+    "sha256": "60919fe1a156395ff14511bb6ff79756c50ade2fff59ac60c9bae1d8a7fe6292"
+  },
+  {
+    "path": "licenses/libffi8-copyright.txt",
+    "bytes": 10165,
+    "sha256": "737ff68f0eb104d3b0d96b291c3a8f40a775a3ec2b53f9b2e4bcfe3188bde118"
+  },
+  {
+    "path": "licenses/liblzma5-copyright.txt",
+    "bytes": 15465,
+    "sha256": "a2dc8fac0f496e1c58aff67018cf0c6b88336316afa5642f9335b71642e28aa8"
+  },
+  {
+    "path": "licenses/libsqlite3-0-copyright.txt",
+    "bytes": 1833,
+    "sha256": "78e9df8f8153c91c762ec970b82d224ac4d30f05aa7773e7e17e268141e53873"
+  },
+  {
+    "path": "licenses/libssl3t64-copyright.txt",
+    "bytes": 2543,
+    "sha256": "6a7da622fe0637a334d2a8fc470852d2ffb77d9a2b2f930f854e32a41ad6ef35"
+  },
+  {
+    "path": "licenses/packaging/LICENSE",
+    "bytes": 197,
+    "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48"
+  },
+  {
+    "path": "licenses/packaging/LICENSE.APACHE",
+    "bytes": 10174,
+    "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+  },
+  {
+    "path": "licenses/packaging/LICENSE.BSD",
+    "bytes": 1344,
+    "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+  },
+  {
+    "path": "licenses/packaging/__init__.py",
+    "bytes": 7859,
+    "sha256": "590d12eee73ddbec53b4e9ee5bfc64d9cb3aacb4940e8ebcba260757ce56740b"
+  },
+  {
+    "path": "licenses/packaging/_spdx.py",
+    "bytes": 51122,
+    "sha256": "596ec35e2ca0ebcba9fd8343ff0a51625af548786257815f24b41f7e08613314"
+  },
+  {
+    "path": "licenses/pyinstaller/COPYING.txt",
+    "bytes": 32604,
+    "sha256": "0598064c7d2718e38d7914a7d08343b2fa008e3bea9ebba2aa7a6ffa5900dd64"
+  },
+  {
+    "path": "licenses/pyinstaller-hooks-contrib/LICENSE",
+    "bytes": 27666,
+    "sha256": "91d0baaff00773038e72c0a1fc9d5d2d38706b7a2b9c04f34296608f931b9cd0"
+  },
+  {
+    "path": "licenses/python3.12-copyright.txt",
+    "bytes": 49855,
+    "sha256": "f1cbf908e1daa8789b389fdcf17811ed36b675d736b39a103591399861350382"
+  },
+  {
+    "path": "licenses/typing_extensions/LICENSE",
+    "bytes": 13936,
+    "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+  },
+  {
+    "path": "licenses/zlib1g-copyright.txt",
+    "bytes": 2927,
+    "sha256": "9e5b96d63773a5d177ba264254390f792be07e41748ebd94730981c6cac31cc6"
+  },
+  {
+    "path": "push.bat",
+    "bytes": 2510,
+    "sha256": "91ecc2dad552b0cf306fa2e0bf3a78639661712d950189256feb410a0a624b4c"
+  },
+  {
+    "path": "release/arab-lang-1.1.0-rc.1.vsix",
+    "bytes": 10347373,
+    "sha256": "e55b62b48bf9cf947eadb123fcc07cdaa95b77856a4f31542fa10f37e497325d"
+  },
+  {
+    "path": "reports/DIAGNOSIS_AR.md",
+    "bytes": 6310,
+    "sha256": "e7acc11071dd507cf9f07a498e512e3d6019f9ed66b783c2f4eee85e914f8904"
+  },
+  {
+    "path": "reports/REPAIRS_AR.md",
+    "bytes": 3289,
+    "sha256": "358fea59402485fb52f7c15bbbccb31c6eb711e9585795a16ecf928ca036151e"
+  },
+  {
+    "path": "reports/TEST_REPORT_AR.md",
+    "bytes": 21749,
+    "sha256": "6d7889a549a62aba3c13155b87cdeb4cf2160afc06011791fc4c86ea6e16ca71"
+  },
+  {
+    "path": "reports/all-tests.log",
+    "bytes": 7197,
+    "sha256": "b3f7de789234cf465661b7c3ee60f0b5bb8fadf48d6b0adf7325b8acffcb7f8a"
+  },
+  {
+    "path": "reports/baseline.json",
+    "bytes": 964,
+    "sha256": "8c664e1da67f5128fe6f018a7dde462d26e518ec6544025862ca93c768abfec0"
+  },
+  {
+    "path": "reports/build-runtime.log",
+    "bytes": 5972,
+    "sha256": "ff2fb2983b49ac6b47dc7c48197b9dfd91c6eb632f2bed0f86149afdd0fb2d12"
+  },
+  {
+    "path": "reports/changes.patch",
+    "bytes": 64445,
+    "sha256": "2c397f90878f8d073e4e63f59ea41a1e91203883a7791f128b8e9d89035b8060"
+  },
+  {
+    "path": "reports/clean-rootfs.json",
+    "bytes": 4465,
+    "sha256": "23b6f46ac0f1aea2c5975a33142da00b145a68cdfdd8f6f65e0003b094793225"
+  },
+  {
+    "path": "reports/clean-rootfs.log",
+    "bytes": 1392,
+    "sha256": "bd5db1048c30efb7e410c434926c59491e91b81accc8bacbc11fab9b72bf8af2"
+  },
+  {
+    "path": "reports/distribution-exclusions.json",
+    "bytes": 11208,
+    "sha256": "ef1dd5a249d572570e369e558a0f7ade427ab5ffd697450e6b9f224d4c999f73"
+  },
+  {
+    "path": "reports/engine-first-attempt.log",
+    "bytes": 8231,
+    "sha256": "dbcdbd3be309624676407538b3e025407fed3389f4ec4051ee4cd09648da4fd6"
+  },
+  {
+    "path": "reports/engine-tests.log",
+    "bytes": 5584,
+    "sha256": "eb79e666f4c453b0fcf34375f841cb92d7869a1d4ee63ed8e52b338ddc4fcd81"
+  },
+  {
+    "path": "reports/environment.json",
+    "bytes": 290,
+    "sha256": "a3c7219701fd43d33c7276809ca56a2e44eb3a402f17ebcf9ddcadab38dd7993"
+  },
+  {
+    "path": "reports/examples.json",
+    "bytes": 8332,
+    "sha256": "2ed9854f4651e4dd07940441116bca4951dcdf67cb2880eba2c1e80c55e25e5c"
+  },
+  {
+    "path": "reports/modified-files.json",
+    "bytes": 746,
+    "sha256": "f3f635a030ce90a69db23411dbf213d6c362f6990f693e5947d466ab26e53174"
+  },
+  {
+    "path": "reports/npm-lock.log",
+    "bytes": 19,
+    "sha256": "154aca584552c83f475a4115b597d93e4d2726c4b717cd10d8897d079d87f5b6"
+  },
+  {
+    "path": "reports/original-manifest.json",
+    "bytes": 39751,
+    "sha256": "0b996dd3332888f0cd5af8ec7c9d908e7ffd609b9e31b69b0a73f1b1cc753662"
+  },
+  {
+    "path": "reports/release-gates.json",
+    "bytes": 377,
+    "sha256": "3aa3716e409a8de767d5bcad5a1a51a94720964449831a18f330e00678172f74"
+  },
+  {
+    "path": "reports/security-scan.json",
+    "bytes": 366,
+    "sha256": "e21e68a4192dabca1a75e86b22bc5d029115f08eb894ddf1868172d395942e3f"
+  },
+  {
+    "path": "reports/terminal-unicode.txt",
+    "bytes": 109,
+    "sha256": "0de78ab9e861c26ab351a7cbd604e1e1adf44d7be6c770762de0b85ee0be09d1"
+  },
+  {
+    "path": "reports/unit-tests.json",
+    "bytes": 25160,
+    "sha256": "e02df85f92100692c368c841a39ef488154b47d95b8e3cc89979dcaceaecf0da"
+  },
+  {
+    "path": "reports/unit-tests.log",
+    "bytes": 3511,
+    "sha256": "90435e095e7860ce96d4f427277d25f3186d4266f876f9774e55acac25832692"
+  },
+  {
+    "path": "reports/vscode-final.log",
+    "bytes": 34953,
+    "sha256": "6c61860f74ae0e67e46c59e57fb75374d3ebfad73f77deedf0a7c152bc4bf778"
+  },
+  {
+    "path": "reports/vscode-first-attempt.log",
+    "bytes": 34877,
+    "sha256": "fbe11a9d3e1cab0d56c3afc69d29c89348c2fd07d09436ae0d4cee28b0ff0693"
+  },
+  {
+    "path": "reports/vscode-integration.json",
+    "bytes": 4891,
+    "sha256": "a5e934d0f2baa6b394c72186005aa71032c978b41d3b2aa3b22202653fa26a80"
+  },
+  {
+    "path": "reports/vscode-second-attempt.log",
+    "bytes": 13577,
+    "sha256": "d464675575c63da7d6818dcbeca3508bfa159e29bca8523f706294332d9a8002"
+  },
+  {
+    "path": "reports/vscode-terminal.png",
+    "bytes": 73141,
+    "sha256": "e37c42dca9ac3ad2c6ca27686436debaa6612c785d30a0a20c0b86bd5ecfbb28"
+  },
+  {
+    "path": "reports/vscode-third-attempt.log",
+    "bytes": 34069,
+    "sha256": "c4b1b3b3a66dd1b02fc46c6a7d942ddbe5eb7c97bf5d4d78f27d74b0bd5a6f8c"
+  },
+  {
+    "path": "reports/vscode-welcome.png",
+    "bytes": 297207,
+    "sha256": "ddd4a4e057a388ac19ddcf4e09db419bb7be42f08aee1349a2d482dbf51c58b8"
+  },
+  {
+    "path": "reports/vsix-build.log",
+    "bytes": 864,
+    "sha256": "29bb1d03e3ff74416e510307db29fe5385c842440d9f7c533f9bf0c537f671f6"
+  },
+  {
+    "path": "reports/vsix-install.log",
+    "bytes": 420,
+    "sha256": "265ed8104f8434498191c9666206a1a6ca70aaf6140f6aad8f3b94ae8887f85a"
+  },
+  {
+    "path": "reports/vsix-inventory.json",
+    "bytes": 7571,
+    "sha256": "d0a9cea22703a6a7bc83534abc673c97131e6dbb213b61498c341d144e3d454c"
+  },
+  {
+    "path": "requirements-build.txt",
+    "bytes": 40,
+    "sha256": "88d298150fbd3294e34b629a00abc95a3bb3ee5d34df1714129223530a463db6"
+  },
+  {
+    "path": "requirements-optional.txt",
+    "bytes": 85,
+    "sha256": "52bd2b8673b02cab95cd1629af9f8aa55bc83f4cee371219227b20bff210f812"
+  },
+  {
+    "path": "requirements.txt",
+    "bytes": 20,
+    "sha256": "2038c40f9e43f0d8b0088ab7f23123eea7ab63ed05a4f6b4f0bfd805dcdc27c7"
+  },
+  {
+    "path": "runtime/linux-x64/_internal/base_library.zip",
+    "bytes": 1333413,
+    "sha256": "0c115f1e7d1d4c1908d26a8fdd57c3a253e738155cc8d7b16d204ad01fadd31a"
+  },
+  {
+    "path": "runtime/linux-x64/_internal/libbz2.so.1.0",
+    "bytes": 78944,
+    "sha256": "cc08c9f50a8009ffd6391e0116a100369b11ca9238fa52392c019e6645b122a1"
+  },
+  {
+    "path": "runtime/linux-x64/_internal/libcrypto.so.3",
+    "bytes": 5309400,
+    "sha256": "6866ed711dab8927e1bf82bf1cd30e828bdfc34f3cc1e83b1c9eb01ce6c37d9a"
+  },
+  {
+    "path": "runtime/linux-x64/_internal/libexpat.so.1",
+    "bytes": 186624,
+    "sha256": "286682ecbc5e59a638963b1a4e6351e65eb32fcf4bdcb9cb7569b6a61fe06a8d"
+  },
+  {
+    "path": "runtime/linux-x64/_internal/libffi.so.8",
+    "bytes": 47672,
+    "sha256": "00f593fe192f2851b8ce23b25cec2488d769beb5a8f63e8c9e563071e1075153"
+  },
+  {
+    "path": "runtime/linux-x64/_internal/liblzma.so.5",
+    "bytes": 202904,
+    "sha256": "26b37d25f7ca2a2d348de8ecabacda12e921cd933b21fa069a179760db77219d"
+  },
+  {
+    "path": "runtime/linux-x64/_internal/libpython3.12.so.1.0",
+    "bytes": 9061000,
+    "sha256": "1021f236227334ded6d1bbbc4bb6f5d933f793d8397c969896cfbdf03ce96223"
+  },
+  {
+    "path": "runtime/linux-x64/_internal/libsqlite3.so.0",
+    "bytes": 1468440,
+    "sha256": "85265a9d4afca6f4b325ceb078b669c754fb881abed4cafe91ccebe9d625d975"
+  },
+  {
+    "path": "runtime/linux-x64/_internal/libssl.so.3",
+    "bytes": 696512,
+    "sha256": "a40e7b67489bbd257e432c700ff8f6a1ad796425b5eccecdc2930127fdd86624"
+  },
+  {
+    "path": "runtime/linux-x64/_internal/libz.so.1",
+    "bytes": 113000,
+    "sha256": "f61677c7bdb7c2aa2a243ea781bfd16afcb361cede7b4ef76127a9d8eb9a5242"
+  },
+  {
+    "path": "runtime/linux-x64/_internal/python3.12/lib-dynload/_asyncio.cpython-312-x86_64-linux-gnu.so",
+    "bytes": 82184,
+    "sha256": "bf62de8aaab17955c9164e582ae7ea0aae3a704e2d8068ff6da12dbf29f784e5"
+  },
+  {
+    "path": "runtime/linux-x64/_internal/python3.12/lib-dynload/_bz2.cpython-312-x86_64-linux-gnu.so",
+    "bytes": 32112,
+    "sha256": "eff8df23cdc54d38ce9ca600d07c21ccfd7f22bd52a0720e599e6828d3e2eb76"
+  },
+  {
+    "path": "runtime/linux-x64/_internal/python3.12/lib-dynload/_codecs_cn.cpython-312-x86_64-linux-gnu.so",
+    "bytes": 154184,
+    "sha256": "0880c743db9191196306f48494598d900a87df9bf0d566f46762def13195cad3"
+  },
+  {
+    "path": "runtime/linux-x64/_internal/python3.12/lib-dynload/_codecs_hk.cpython-312-x86_64-linux-gnu.so",
+    "bytes": 162408,
+    "sha256": "61b28f65b6833f8f7a7853ecbf51372ce97d82340c10c96955f1130ccf44c97a"
+  },
+  {
+    "path": "runtime/linux-x64/_internal/python3.12/lib-dynload/_codecs_iso2022.cpython-312-x86_64-linux-gnu.so",
+    "bytes": 39528,
+    "sha256": "469273f41255ecd52b9ea04cd4557cdedbf6831d02e02a97b934d9e170be224c"
+  },
+  {
+    "path": "runtime/linux-x64/_internal/python3.12/lib-dynload/_codecs_jp.cpython-312-x86_64-linux-gnu.so",
+    "bytes": 277064,
+    "sha256": "6791fcb3fb05bf62140670da6578e08581b252271bad441046cfba3913e1cac5"
+  },
+  {
+    "path": "runtime/linux-x64/_internal/python3.12/lib-dynload/_codecs_kr.cpython-312-x86_64-linux-gnu.so",
+    "bytes": 141896,
+    "sha256": "e22ece67cb97d685f8a3a32a8f97b4d52775760b1bb16f86a8c137c4d6a7d29e"
+  },
+  {
+    "path": "runtime/linux-x64/_internal/python3.12/lib-dynload/_codecs_tw.cpython-312-x86_64-linux-gnu.so",
+    "bytes": 117320,
+    "sha256": "22f2a1c8301f4527f803aba3769dd712b1285303e03719ee09351d828c46824b"
+  },
+  {
+    "path": "runtime/linux-x64/_internal/python3.12/lib-dynload/_contextvars.cpython-312-x86_64-linux-gnu.so",
+    "bytes": 14560,
+    "sha256": "da24b21e136402103121806aa5b031bc50e1576a44cd4a0e1f60bc16fd936706"
+  },
+  {
+    "path": "runtime/linux-x64/_internal/python3.12/lib-dynload/_ctypes.cpython-312-x86_64-linux-gnu.so",
+    "bytes": 137968,
+    "sha256": "aad3e24f186e6c0a1c7efa8f16004f951f527db86f6451d30118657384a456c1"
+  },
+  {
+    "path": "runtime/linux-x64/_internal/python3.12/lib-dynload/_decimal.cpython-312-x86_64-linux-gnu.so",
+    "bytes": 372904,
+    "sha256": "20326fc4d39abff46814b64bf5304f8898d180ae58a66b5d60c0177ae317887d"
+  },
+  {
+    "path": "runtime/linux-x64/_internal/python3.12/lib-dynload/_hashlib.cpython-312-x86_64-linux-gnu.so",
+    "bytes": 64368,
+    "sha256": "8dc6cda6dd9495b95a2bfb5b26e8cf06b72f36dc0213d958b9277a958287f0fe"
+  },
+  {
+    "path": "runtime/linux-x64/_internal/python3.12/lib-dynload/_json.cpython-312-x86_64-linux-gnu.so",
+    "bytes": 48952,
+    "sha256": "ca8e35c58f7bc8e27258c4af43651c941413bc6318903621253485b0395758a3"
+  },
+  {
+    "path": "runtime/linux-x64/_internal/python3.12/lib-dynload/_lzma.cpython-312-x86_64-linux-gnu.so",
+    "bytes": 49256,
+    "sha256": "cb298120e40f064dc047e638d911f8b3b0abf625bf1d6bd07902b46efd820fd7"
+  },
+  {
+    "path": "runtime/linux-x64/_internal/python3.12/lib-dynload/_multibytecodec.cpython-312-x86_64-linux-gnu.so",
+    "bytes": 54664,
+    "sha256": "564968ab04f879409bbf8864dd0b7f3e9ebc4a2901072766486731e341f52a4f"
+  },
+  {
+    "path": "runtime/linux-x64/_internal/python3.12/lib-dynload/_multiprocessing.cpython-312-x86_64-linux-gnu.so",
+    "bytes": 24280,
+    "sha256": "d9194cd202544d7dc11b2d5c821c82d7f2b836059ebac0958f95881255c368d6"
+  },
+  {
+    "path": "runtime/linux-x64/_internal/python3.12/lib-dynload/_posixshmem.cpython-312-x86_64-linux-gnu.so",
+    "bytes": 15080,
+    "sha256": "bc7d2bf7f72457b50540feae0154d3a2ebf672017ff3642531023268622be2e5"
+  },
+  {
+    "path": "runtime/linux-x64/_internal/python3.12/lib-dynload/_queue.cpython-312-x86_64-linux-gnu.so",
+    "bytes": 23816,
+    "sha256": "6e253343c58e3d83d5aca52e85dcad640d6e332d48dc4ff9bd55fcfd8be55d2b"
+  },
+  {
+    "path": "runtime/linux-x64/_internal/python3.12/lib-dynload/_sqlite3.cpython-312-x86_64-linux-gnu.so",
+    "bytes": 144792,
+    "sha256": "ecf54958b24c533f5c8dc67ca82cdce236aeb322864140bfe93eb8a69b729f4d"
+  },
+  {
+    "path": "runtime/linux-x64/_internal/python3.12/lib-dynload/_ssl.cpython-312-x86_64-linux-gnu.so",
+    "bytes": 221360,
+    "sha256": "80c755c80688b92e0f32af9168a605f1283256077f35d30f6cf518252f2a6660"
+  },
+  {
+    "path": "runtime/linux-x64/_internal/python3.12/lib-dynload/mmap.cpython-312-x86_64-linux-gnu.so",
+    "bytes": 32600,
+    "sha256": "533b42ea7b719c129a0a02fda105c74a263d11a91945457a2c03bd6cd01065bc"
+  },
+  {
+    "path": "runtime/linux-x64/_internal/python3.12/lib-dynload/resource.cpython-312-x86_64-linux-gnu.so",
+    "bytes": 19432,
+    "sha256": "c8cc35580b497bf128cf8bb0e25efc36573a4f21a1c6877a91737fcd52e24907"
+  },
+  {
+    "path": "runtime/linux-x64/_internal/python3.12/lib-dynload/termios.cpython-312-x86_64-linux-gnu.so",
+    "bytes": 35520,
+    "sha256": "53fb6241c3b0a5177b5723a79eb0550fe2cd1867189cf9b1db0d12d272df3310"
+  },
+  {
+    "path": "runtime/linux-x64/arab",
+    "bytes": 2459208,
+    "sha256": "5054d2a74a6ee0464530f3c156878b37b4fe511423122f22084e0ef5b157cb0b"
+  },
+  {
+    "path": "runtime/linux-x64/runtime.json",
+    "bytes": 316,
+    "sha256": "4c479995f45eef89b91a91480764d58cb10137d5a52f1d4fb4694dd375aedd2d"
+  },
+  {
+    "path": "tests/run_tests.py",
+    "bytes": 2383,
+    "sha256": "08923303623cdbc1c02570114f3481f70c755f1a0ea2b4b66426c123db21f52b"
+  },
+  {
+    "path": "tests/test_distribution.py",
+    "bytes": 3473,
+    "sha256": "280200d3f45113aa8c8daec27c5ca4822519f5c314b08366f901f802007f3a56"
+  },
+  {
+    "path": "tests/test_engine.py",
+    "bytes": 7856,
+    "sha256": "1bd8035e35640db96ee639dd768b5d0e5777809ccdf05bda02507460601dd166"
+  },
+  {
+    "path": "tests/test_packages.py",
+    "bytes": 4947,
+    "sha256": "aaea867f07fb86bc682526b8fd04a83e5d56717367425d3930fdd48636b4137c"
+  },
+  {
+    "path": "tools/build_runtime.py",
+    "bytes": 1961,
+    "sha256": "95e31e55204a2baee9f2f0447f4b81e5a21aa4f601d95b3905323cc7fab5b141"
+  },
+  {
+    "path": "tools/sync_extension.py",
+    "bytes": 1106,
+    "sha256": "600ad52b7075da73615f4fd90543732a03c3336538dc80274e60711deecf7895"
+  },
+  {
+    "path": "tools/test_clean_rootfs.py",
+    "bytes": 2778,
+    "sha256": "41d09fa2467e717ff454f2a80d176fc81a2f084e6e9be7669f209a90b137bdc3"
+  },
+  {
+    "path": "vscode-extension/LICENSE",
+    "bytes": 1123,
+    "sha256": "27ea729554af53fc4c82f89b351a7e87c93c6642ad16384e30d1ff1c39eed3fe"
+  },
+  {
+    "path": "vscode-extension/README.md",
+    "bytes": 2186,
+    "sha256": "a57509060d75008aa93c2cfb1e43662c10a4556145378dc6d73c6bb66f0c5491"
+  },
+  {
+    "path": "vscode-extension/THIRD_PARTY_NOTICES.md",
+    "bytes": 2474,
+    "sha256": "51152db47f89bb545c9a65ff06e9db021ec9afb36d8754080c5cac14036b4f4f"
+  },
+  {
+    "path": "vscode-extension/docs/GUIDE_AR.md",
+    "bytes": 14287,
+    "sha256": "14e4c563192bc875623e375f0a063f088793e17c4ec73371334a43c7aa9f9002"
+  },
+  {
+    "path": "vscode-extension/docs/INSTALL_AR.md",
+    "bytes": 5361,
+    "sha256": "3a20ff6bcbb10c7f918e7fd0aefba8fbca1c541188598d4556a4daaafa958342"
+  },
+  {
+    "path": "vscode-extension/docs/RELEASE_STATUS_AR.md",
+    "bytes": 4611,
+    "sha256": "ceab93c2857f8306cce91f1ee2ab915be67cf65e3bc0408eaf795842c277ec1c"
+  },
+  {
+    "path": "vscode-extension/docs/TERMINAL_AR.md",
+    "bytes": 3678,
+    "sha256": "3a76cc8b0efae60168e6e30f6fb7d73af3576ba47a70d5c951c39dc06559749b"
+  },
+  {
+    "path": "vscode-extension/engine-source/arab/__init__.py",
+    "bytes": 114,
+    "sha256": "938d14988ac3d5d0c96f4ee7c27f9fb692c37850478be60721fe6e0c7a35f8a2"
+  },
+  {
+    "path": "vscode-extension/engine-source/arab/cli.py",
+    "bytes": 8603,
+    "sha256": "a31537373805fac2f22ff49ae3af34d89479cd225f74b55234808b30676256ff"
+  },
+  {
+    "path": "vscode-extension/engine-source/arab/interpreter.py",
+    "bytes": 23037,
+    "sha256": "ed075f057e367b513ff7f6c2ffe2710cabb10145d2cc0dfea4f500611b878fb7"
+  },
+  {
+    "path": "vscode-extension/engine-source/arab/lexer.py",
+    "bytes": 4918,
+    "sha256": "27842ca4ac230da3dbdf76282e87cbb9575cb468bec8bc00e2b9682e11e50cce"
+  },
+  {
+    "path": "vscode-extension/engine-source/arab/parser.py",
+    "bytes": 18690,
+    "sha256": "87976660ead4cdda0aa5ec76f64d132e1f2686dd00730d14501072361e0e88e6"
+  },
+  {
+    "path": "vscode-extension/engine-source/arab/pkm.py",
+    "bytes": 14285,
+    "sha256": "8cf02d0ad391a95d41bd4d02d488a631d72497dbf963f5f6fb6f2ce3df0df06c"
+  },
+  {
+    "path": "vscode-extension/engine-source/arab/stdlib/__init__.py",
+    "bytes": 74,
+    "sha256": "f5f19c98886e07032bb48cac022aadf9c0dca544e2740da9d7ac4d407a792064"
+  },
+  {
+    "path": "vscode-extension/engine-source/arab/stdlib/الرياضيات.py",
+    "bytes": 1045,
+    "sha256": "97efb9064c6634e11197dc72cb897ccd9e287b1eb4f76ac756386f0fb35c116d"
+  },
+  {
+    "path": "vscode-extension/engine-source/arab/stdlib/الزمن.py",
+    "bytes": 333,
+    "sha256": "774199e3663821b33a39b22db732005d768d4ca8cc0da134ff4047a2ed3a7fac"
+  },
+  {
+    "path": "vscode-extension/engine-source/arab/stdlib/الشبكات.py",
+    "bytes": 587,
+    "sha256": "3206491016e3478361c11d46d9fcc7eb5e9507f4a1e093c9369e84949b320492"
+  },
+  {
+    "path": "vscode-extension/engine-source/arab/stdlib/العشوائية.py",
+    "bytes": 437,
+    "sha256": "7f6038759440b7662d8d3cb935c69bc454e668255ec8fb71c6ae2507a0c372cb"
+  },
+  {
+    "path": "vscode-extension/engine-source/arab/stdlib/الملفات.py",
+    "bytes": 1500,
+    "sha256": "7aa8ec05e4236aa2feff2c2b70e2482fefb392d94f83e0a666b8eda3b38d4fa1"
+  },
+  {
+    "path": "vscode-extension/engine-source/arab/stdlib/النصوص.py",
+    "bytes": 853,
+    "sha256": "a551c19f302141c8c525ff4c466d2d8913a43520f025f6827bdd2a814dc0e5cd"
+  },
+  {
+    "path": "vscode-extension/engine-source/arab/stdlib/الواجهات.py",
+    "bytes": 1685,
+    "sha256": "5f9732eded35cb2b5c0c0f8c0f5033dd9b3ab0ab10361a053882b47c5f11f145"
+  },
+  {
+    "path": "vscode-extension/engine-source/arab/stdlib/قواعد_البيانات.py",
+    "bytes": 1121,
+    "sha256": "c33c9000d23a6539736dbefb718d83a505d5f575c3320ebc09477dd72eff5032"
+  },
+  {
+    "path": "vscode-extension/engine-source/arab/validation.py",
+    "bytes": 1179,
+    "sha256": "55eb5e94608c1f5e357808b430cdb9239126572d325caba1c75488481e478957"
+  },
+  {
+    "path": "vscode-extension/engine-source/arab.py",
+    "bytes": 583,
+    "sha256": "1ed0be2bde653b2a55a4cc7587bbef684536df2e5e32841386755050b01c39a1"
+  },
+  {
+    "path": "vscode-extension/engine-source/packaging/__init__.py",
+    "bytes": 494,
+    "sha256": "6e758cdd0028b2cad74c739b9adc9c9f06f054932306280b878bfe59d39219b5"
+  },
+  {
+    "path": "vscode-extension/engine-source/packaging/_elffile.py",
+    "bytes": 3236,
+    "sha256": "1f025f54c573f1a85740c4fbd908cc1d1fb0c177c14377ebf5f09d6cd5368780"
+  },
+  {
+    "path": "vscode-extension/engine-source/packaging/_manylinux.py",
+    "bytes": 10000,
+    "sha256": "5b6e84324c42538ab4cdb148e2430fdba36f04427b0efda55bea083a35fa6136"
+  },
+  {
+    "path": "vscode-extension/engine-source/packaging/_musllinux.py",
+    "bytes": 2774,
+    "sha256": "0328fb827b1170c77df4c107d49be8df8d37262103490a61e8acad8a2f9cadff"
+  },
+  {
+    "path": "vscode-extension/engine-source/packaging/_parser.py",
+    "bytes": 12639,
+    "sha256": "88a348115209327497e453b635e5db099fd592f9335d710c7313b29cdb30c50c"
+  },
+  {
+    "path": "vscode-extension/engine-source/packaging/_ranges.py",
+    "bytes": 30850,
+    "sha256": "b7b595f2e692aeb3697c545b85c24cbbcb4552f2adc6d9059aa82d0877e816b7"
+  },
+  {
+    "path": "vscode-extension/engine-source/packaging/_structures.py",
+    "bytes": 1109,
+    "sha256": "eb48d16c5efca7ccf930a9cd77a700a6b80e69d0891d5d03966526441a8565cb"
+  },
+  {
+    "path": "vscode-extension/engine-source/packaging/_tokenizer.py",
+    "bytes": 5573,
+    "sha256": "cc25e57c0d564c89e15073471d6e1c264299ca946fb17c0e1e4af54ef7713ee6"
+  },
+  {
+    "path": "vscode-extension/engine-source/packaging/dependency_groups.py",
+    "bytes": 11224,
+    "sha256": "5309cc564ca3022dfb594816e9d593bb09cdf34208c1fb8c5ec9afb6c670278c"
+  },
+  {
+    "path": "vscode-extension/engine-source/packaging/direct_url.py",
+    "bytes": 11645,
+    "sha256": "843baa95d04cbb49288de9d9fd77ee946e862cb603123e7e46a69e171fa7d06b"
+  },
+  {
+    "path": "vscode-extension/engine-source/packaging/errors.py",
+    "bytes": 2680,
+    "sha256": "ea17c461701ff2ffc817ae7e94569d24e30889e04fdb120ab721178c6d67188b"
+  },
+  {
+    "path": "vscode-extension/engine-source/packaging/licenses/__init__.py",
+    "bytes": 7859,
+    "sha256": "590d12eee73ddbec53b4e9ee5bfc64d9cb3aacb4940e8ebcba260757ce56740b"
+  },
+  {
+    "path": "vscode-extension/engine-source/packaging/licenses/_spdx.py",
+    "bytes": 51122,
+    "sha256": "596ec35e2ca0ebcba9fd8343ff0a51625af548786257815f24b41f7e08613314"
+  },
+  {
+    "path": "vscode-extension/engine-source/packaging/markers.py",
+    "bytes": 20554,
+    "sha256": "6cbe860d35d98d2b599e7f0ec73feab124e015711b30be9045e678c92940d9cc"
+  },
+  {
+    "path": "vscode-extension/engine-source/packaging/metadata.py",
+    "bytes": 42059,
+    "sha256": "934149f420a5449e6f376aa61d6f26a0823eb82cc7c6a1c8cde5aa7be43d0f63"
+  },
+  {
+    "path": "vscode-extension/engine-source/packaging/py.typed",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "vscode-extension/engine-source/packaging/pylock.py",
+    "bytes": 35232,
+    "sha256": "1bce0a9fe63e42b87e8ced05da272baf16a68aa704b3718405e2735a6112467c"
+  },
+  {
+    "path": "vscode-extension/engine-source/packaging/ranges.py",
+    "bytes": 83054,
+    "sha256": "b4781ce913e5dff9e07906f20585c54c3028e1f7ff56341828e79d522ddbfab6"
+  },
+  {
+    "path": "vscode-extension/engine-source/packaging/requirements.py",
+    "bytes": 7040,
+    "sha256": "459476eb2107fe30e6b1310051a5bdb44c7d3b7f78e0e87bada268282cba62f5"
+  },
+  {
+    "path": "vscode-extension/engine-source/packaging/specifiers.py",
+    "bytes": 52798,
+    "sha256": "661ad31ddf45ffb861d2626734f4e3d66966029b8fdb79586bb105825d8d9d59"
+  },
+  {
+    "path": "vscode-extension/engine-source/packaging/tags.py",
+    "bytes": 38302,
+    "sha256": "0e717a082a79620d79cf0321b420df15593c4916fcda03c27cb9d82e07ef5d6e"
+  },
+  {
+    "path": "vscode-extension/engine-source/packaging/utils.py",
+    "bytes": 12215,
+    "sha256": "a13742cd9994eeca5adfb0249d126408c478026eb1f48cb97afbf2fe9f28ecc6"
+  },
+  {
+    "path": "vscode-extension/engine-source/packaging/version.py",
+    "bytes": 39040,
+    "sha256": "558b2fb50fd198c660a4c082f96b8919c565911b6b4b6e07f34b6b60c074be97"
+  },
+  {
+    "path": "vscode-extension/examples/أصناف.arab",
+    "bytes": 388,
+    "sha256": "36aee9edb97b86d3e91af43f87f74205cdf82744313dc949588e11ec8eeac55c"
+  },
+  {
+    "path": "vscode-extension/examples/اختبار_الترميز.arab",
+    "bytes": 188,
+    "sha256": "771aec2f42a4489989b84bd55d35ec44355adb3eb9e23688ba265d5fcaf8fbf5"
+  },
+  {
+    "path": "vscode-extension/examples/القواعد_الجديدة.arab",
+    "bytes": 527,
+    "sha256": "f5e0404f272aa925278d8f5eeba19067dcc83f6f7765477c63b0ebd7559dc5a0"
+  },
+  {
+    "path": "vscode-extension/examples/برنامج_شامل.arab",
+    "bytes": 591,
+    "sha256": "5bee2a08fa44f4d0c77347931151bdfaf4cdd825a493b0b2c711a51910eaf937"
+  },
+  {
+    "path": "vscode-extension/examples/مكتبة_الإحصاء.arab",
+    "bytes": 126,
+    "sha256": "0f90721d1ced8154ca881ad7f8a7df04306d8cf57fce291a1352d57fd248529d"
+  },
+  {
+    "path": "vscode-extension/extension.js",
+    "bytes": 18313,
+    "sha256": "4f8fe584f41ed2c1cef6beedb56facfdd47172935095f7cdc07ba406581c38b9"
+  },
+  {
+    "path": "vscode-extension/icons/arab.svg",
+    "bytes": 237,
+    "sha256": "40e8674815cd95c1e5bb9667b07ac2998ef1fb78ba3506ff7abb000cf2a56eef"
+  },
+  {
+    "path": "vscode-extension/language-configuration.json",
+    "bytes": 838,
+    "sha256": "9e0198500d950c91dabe61b1182550da48d5122167c669db0f2235890af44736"
+  },
+  {
+    "path": "vscode-extension/licenses/libbz2-1.0-copyright.txt",
+    "bytes": 2228,
+    "sha256": "832ed535ff3c3d025a8d2348eb1b697b89addcf2eaadbc17650262040b9145e2"
+  },
+  {
+    "path": "vscode-extension/licenses/libexpat1-copyright.txt",
+    "bytes": 1756,
+    "sha256": "60919fe1a156395ff14511bb6ff79756c50ade2fff59ac60c9bae1d8a7fe6292"
+  },
+  {
+    "path": "vscode-extension/licenses/libffi8-copyright.txt",
+    "bytes": 10165,
+    "sha256": "737ff68f0eb104d3b0d96b291c3a8f40a775a3ec2b53f9b2e4bcfe3188bde118"
+  },
+  {
+    "path": "vscode-extension/licenses/liblzma5-copyright.txt",
+    "bytes": 15465,
+    "sha256": "a2dc8fac0f496e1c58aff67018cf0c6b88336316afa5642f9335b71642e28aa8"
+  },
+  {
+    "path": "vscode-extension/licenses/libsqlite3-0-copyright.txt",
+    "bytes": 1833,
+    "sha256": "78e9df8f8153c91c762ec970b82d224ac4d30f05aa7773e7e17e268141e53873"
+  },
+  {
+    "path": "vscode-extension/licenses/libssl3t64-copyright.txt",
+    "bytes": 2543,
+    "sha256": "6a7da622fe0637a334d2a8fc470852d2ffb77d9a2b2f930f854e32a41ad6ef35"
+  },
+  {
+    "path": "vscode-extension/licenses/packaging/LICENSE",
+    "bytes": 197,
+    "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48"
+  },
+  {
+    "path": "vscode-extension/licenses/packaging/LICENSE.APACHE",
+    "bytes": 10174,
+    "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+  },
+  {
+    "path": "vscode-extension/licenses/packaging/LICENSE.BSD",
+    "bytes": 1344,
+    "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+  },
+  {
+    "path": "vscode-extension/licenses/packaging/__init__.py",
+    "bytes": 7859,
+    "sha256": "590d12eee73ddbec53b4e9ee5bfc64d9cb3aacb4940e8ebcba260757ce56740b"
+  },
+  {
+    "path": "vscode-extension/licenses/packaging/_spdx.py",
+    "bytes": 51122,
+    "sha256": "596ec35e2ca0ebcba9fd8343ff0a51625af548786257815f24b41f7e08613314"
+  },
+  {
+    "path": "vscode-extension/licenses/pyinstaller/COPYING.txt",
+    "bytes": 32604,
+    "sha256": "0598064c7d2718e38d7914a7d08343b2fa008e3bea9ebba2aa7a6ffa5900dd64"
+  },
+  {
+    "path": "vscode-extension/licenses/pyinstaller-hooks-contrib/LICENSE",
+    "bytes": 27666,
+    "sha256": "91d0baaff00773038e72c0a1fc9d5d2d38706b7a2b9c04f34296608f931b9cd0"
+  },
+  {
+    "path": "vscode-extension/licenses/python3.12-copyright.txt",
+    "bytes": 49855,
+    "sha256": "f1cbf908e1daa8789b389fdcf17811ed36b675d736b39a103591399861350382"
+  },
+  {
+    "path": "vscode-extension/licenses/typing_extensions/LICENSE",
+    "bytes": 13936,
+    "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+  },
+  {
+    "path": "vscode-extension/licenses/zlib1g-copyright.txt",
+    "bytes": 2927,
+    "sha256": "9e5b96d63773a5d177ba264254390f792be07e41748ebd94730981c6cac31cc6"
+  },
+  {
+    "path": "vscode-extension/media/welcome.html",
+    "bytes": 9765,
+    "sha256": "315f4a5e3a92b932270655fc26bbd8cf5291f827c9d1216caaa67962105fe6ce"
+  },
+  {
+    "path": "vscode-extension/package-lock.json",
+    "bytes": 153497,
+    "sha256": "aee6db18dcc9557482b5ff237437f7666c54e3f7c5524d926daf3c1dfe72db9e"
+  },
+  {
+    "path": "vscode-extension/package.json",
+    "bytes": 5812,
+    "sha256": "dd9b70ba19230caa92df9a2f6fc81c1c1c53773b1cebcff79b1e197cde742c20"
+  },
+  {
+    "path": "vscode-extension/runtime/linux-x64/_internal/base_library.zip",
+    "bytes": 1333413,
+    "sha256": "0c115f1e7d1d4c1908d26a8fdd57c3a253e738155cc8d7b16d204ad01fadd31a"
+  },
+  {
+    "path": "vscode-extension/runtime/linux-x64/_internal/libbz2.so.1.0",
+    "bytes": 78944,
+    "sha256": "cc08c9f50a8009ffd6391e0116a100369b11ca9238fa52392c019e6645b122a1"
+  },
+  {
+    "path": "vscode-extension/runtime/linux-x64/_internal/libcrypto.so.3",
+    "bytes": 5309400,
+    "sha256": "6866ed711dab8927e1bf82bf1cd30e828bdfc34f3cc1e83b1c9eb01ce6c37d9a"
+  },
+  {
+    "path": "vscode-extension/runtime/linux-x64/_internal/libexpat.so.1",
+    "bytes": 186624,
+    "sha256": "286682ecbc5e59a638963b1a4e6351e65eb32fcf4bdcb9cb7569b6a61fe06a8d"
+  },
+  {
+    "path": "vscode-extension/runtime/linux-x64/_internal/libffi.so.8",
+    "bytes": 47672,
+    "sha256": "00f593fe192f2851b8ce23b25cec2488d769beb5a8f63e8c9e563071e1075153"
+  },
+  {
+    "path": "vscode-extension/runtime/linux-x64/_internal/liblzma.so.5",
+    "bytes": 202904,
+    "sha256": "26b37d25f7ca2a2d348de8ecabacda12e921cd933b21fa069a179760db77219d"
+  },
+  {
+    "path": "vscode-extension/runtime/linux-x64/_internal/libpython3.12.so.1.0",
+    "bytes": 9061000,
+    "sha256": "1021f236227334ded6d1bbbc4bb6f5d933f793d8397c969896cfbdf03ce96223"
+  },
+  {
+    "path": "vscode-extension/runtime/linux-x64/_internal/libsqlite3.so.0",
+    "bytes": 1468440,
+    "sha256": "85265a9d4afca6f4b325ceb078b669c754fb881abed4cafe91ccebe9d625d975"
+  },
+  {
+    "path": "vscode-extension/runtime/linux-x64/_internal/libssl.so.3",
+    "bytes": 696512,
+    "sha256": "a40e7b67489bbd257e432c700ff8f6a1ad796425b5eccecdc2930127fdd86624"
+  },
+  {
+    "path": "vscode-extension/runtime/linux-x64/_internal/libz.so.1",
+    "bytes": 113000,
+    "sha256": "f61677c7bdb7c2aa2a243ea781bfd16afcb361cede7b4ef76127a9d8eb9a5242"
+  },
+  {
+    "path": "vscode-extension/runtime/linux-x64/_internal/python3.12/lib-dynload/_asyncio.cpython-312-x86_64-linux-gnu.so",
+    "bytes": 82184,
+    "sha256": "bf62de8aaab17955c9164e582ae7ea0aae3a704e2d8068ff6da12dbf29f784e5"
+  },
+  {
+    "path": "vscode-extension/runtime/linux-x64/_internal/python3.12/lib-dynload/_bz2.cpython-312-x86_64-linux-gnu.so",
+    "bytes": 32112,
+    "sha256": "eff8df23cdc54d38ce9ca600d07c21ccfd7f22bd52a0720e599e6828d3e2eb76"
+  },
+  {
+    "path": "vscode-extension/runtime/linux-x64/_internal/python3.12/lib-dynload/_codecs_cn.cpython-312-x86_64-linux-gnu.so",
+    "bytes": 154184,
+    "sha256": "0880c743db9191196306f48494598d900a87df9bf0d566f46762def13195cad3"
+  },
+  {
+    "path": "vscode-extension/runtime/linux-x64/_internal/python3.12/lib-dynload/_codecs_hk.cpython-312-x86_64-linux-gnu.so",
+    "bytes": 162408,
+    "sha256": "61b28f65b6833f8f7a7853ecbf51372ce97d82340c10c96955f1130ccf44c97a"
+  },
+  {
+    "path": "vscode-extension/runtime/linux-x64/_internal/python3.12/lib-dynload/_codecs_iso2022.cpython-312-x86_64-linux-gnu.so",
+    "bytes": 39528,
+    "sha256": "469273f41255ecd52b9ea04cd4557cdedbf6831d02e02a97b934d9e170be224c"
+  },
+  {
+    "path": "vscode-extension/runtime/linux-x64/_internal/python3.12/lib-dynload/_codecs_jp.cpython-312-x86_64-linux-gnu.so",
+    "bytes": 277064,
+    "sha256": "6791fcb3fb05bf62140670da6578e08581b252271bad441046cfba3913e1cac5"
+  },
+  {
+    "path": "vscode-extension/runtime/linux-x64/_internal/python3.12/lib-dynload/_codecs_kr.cpython-312-x86_64-linux-gnu.so",
+    "bytes": 141896,
+    "sha256": "e22ece67cb97d685f8a3a32a8f97b4d52775760b1bb16f86a8c137c4d6a7d29e"
+  },
+  {
+    "path": "vscode-extension/runtime/linux-x64/_internal/python3.12/lib-dynload/_codecs_tw.cpython-312-x86_64-linux-gnu.so",
+    "bytes": 117320,
+    "sha256": "22f2a1c8301f4527f803aba3769dd712b1285303e03719ee09351d828c46824b"
+  },
+  {
+    "path": "vscode-extension/runtime/linux-x64/_internal/python3.12/lib-dynload/_contextvars.cpython-312-x86_64-linux-gnu.so",
+    "bytes": 14560,
+    "sha256": "da24b21e136402103121806aa5b031bc50e1576a44cd4a0e1f60bc16fd936706"
+  },
+  {
+    "path": "vscode-extension/runtime/linux-x64/_internal/python3.12/lib-dynload/_ctypes.cpython-312-x86_64-linux-gnu.so",
+    "bytes": 137968,
+    "sha256": "aad3e24f186e6c0a1c7efa8f16004f951f527db86f6451d30118657384a456c1"
+  },
+  {
+    "path": "vscode-extension/runtime/linux-x64/_internal/python3.12/lib-dynload/_decimal.cpython-312-x86_64-linux-gnu.so",
+    "bytes": 372904,
+    "sha256": "20326fc4d39abff46814b64bf5304f8898d180ae58a66b5d60c0177ae317887d"
+  },
+  {
+    "path": "vscode-extension/runtime/linux-x64/_internal/python3.12/lib-dynload/_hashlib.cpython-312-x86_64-linux-gnu.so",
+    "bytes": 64368,
+    "sha256": "8dc6cda6dd9495b95a2bfb5b26e8cf06b72f36dc0213d958b9277a958287f0fe"
+  },
+  {
+    "path": "vscode-extension/runtime/linux-x64/_internal/python3.12/lib-dynload/_json.cpython-312-x86_64-linux-gnu.so",
+    "bytes": 48952,
+    "sha256": "ca8e35c58f7bc8e27258c4af43651c941413bc6318903621253485b0395758a3"
+  },
+  {
+    "path": "vscode-extension/runtime/linux-x64/_internal/python3.12/lib-dynload/_lzma.cpython-312-x86_64-linux-gnu.so",
+    "bytes": 49256,
+    "sha256": "cb298120e40f064dc047e638d911f8b3b0abf625bf1d6bd07902b46efd820fd7"
+  },
+  {
+    "path": "vscode-extension/runtime/linux-x64/_internal/python3.12/lib-dynload/_multibytecodec.cpython-312-x86_64-linux-gnu.so",
+    "bytes": 54664,
+    "sha256": "564968ab04f879409bbf8864dd0b7f3e9ebc4a2901072766486731e341f52a4f"
+  },
+  {
+    "path": "vscode-extension/runtime/linux-x64/_internal/python3.12/lib-dynload/_multiprocessing.cpython-312-x86_64-linux-gnu.so",
+    "bytes": 24280,
+    "sha256": "d9194cd202544d7dc11b2d5c821c82d7f2b836059ebac0958f95881255c368d6"
+  },
+  {
+    "path": "vscode-extension/runtime/linux-x64/_internal/python3.12/lib-dynload/_posixshmem.cpython-312-x86_64-linux-gnu.so",
+    "bytes": 15080,
+    "sha256": "bc7d2bf7f72457b50540feae0154d3a2ebf672017ff3642531023268622be2e5"
+  },
+  {
+    "path": "vscode-extension/runtime/linux-x64/_internal/python3.12/lib-dynload/_queue.cpython-312-x86_64-linux-gnu.so",
+    "bytes": 23816,
+    "sha256": "6e253343c58e3d83d5aca52e85dcad640d6e332d48dc4ff9bd55fcfd8be55d2b"
+  },
+  {
+    "path": "vscode-extension/runtime/linux-x64/_internal/python3.12/lib-dynload/_sqlite3.cpython-312-x86_64-linux-gnu.so",
+    "bytes": 144792,
+    "sha256": "ecf54958b24c533f5c8dc67ca82cdce236aeb322864140bfe93eb8a69b729f4d"
+  },
+  {
+    "path": "vscode-extension/runtime/linux-x64/_internal/python3.12/lib-dynload/_ssl.cpython-312-x86_64-linux-gnu.so",
+    "bytes": 221360,
+    "sha256": "80c755c80688b92e0f32af9168a605f1283256077f35d30f6cf518252f2a6660"
+  },
+  {
+    "path": "vscode-extension/runtime/linux-x64/_internal/python3.12/lib-dynload/mmap.cpython-312-x86_64-linux-gnu.so",
+    "bytes": 32600,
+    "sha256": "533b42ea7b719c129a0a02fda105c74a263d11a91945457a2c03bd6cd01065bc"
+  },
+  {
+    "path": "vscode-extension/runtime/linux-x64/_internal/python3.12/lib-dynload/resource.cpython-312-x86_64-linux-gnu.so",
+    "bytes": 19432,
+    "sha256": "c8cc35580b497bf128cf8bb0e25efc36573a4f21a1c6877a91737fcd52e24907"
+  },
+  {
+    "path": "vscode-extension/runtime/linux-x64/_internal/python3.12/lib-dynload/termios.cpython-312-x86_64-linux-gnu.so",
+    "bytes": 35520,
+    "sha256": "53fb6241c3b0a5177b5723a79eb0550fe2cd1867189cf9b1db0d12d272df3310"
+  },
+  {
+    "path": "vscode-extension/runtime/linux-x64/arab",
+    "bytes": 2459208,
+    "sha256": "5054d2a74a6ee0464530f3c156878b37b4fe511423122f22084e0ef5b157cb0b"
+  },
+  {
+    "path": "vscode-extension/runtime/linux-x64/runtime.json",
+    "bytes": 316,
+    "sha256": "4c479995f45eef89b91a91480764d58cb10137d5a52f1d4fb4694dd375aedd2d"
+  },
+  {
+    "path": "vscode-extension/snippets/arab.json",
+    "bytes": 1265,
+    "sha256": "85d132f9187c6e5f6b7813f488da1789584feba93823e12b2ea47fea2e78383c"
+  },
+  {
+    "path": "vscode-extension/syntaxes/arab.tmLanguage.json",
+    "bytes": 2832,
+    "sha256": "36dd7de37794de84aa1b457ea34f0bc57270258c9ee0eae5bc2d2193826488e7"
+  },
+  {
+    "path": "vscode-extension/tests/integration.js",
+    "bytes": 10986,
+    "sha256": "f0483f2b88990812ab9b1693867250e54baf4e0f3cd90925474507ebbbadab6f"
+  },
+  {
+    "path": "vscode-extension/tests/run-vscode.js",
+    "bytes": 894,
+    "sha256": "0807f07ac6233991b26c11737f7c211a4328b99414c4f030a69b9419319666f0"
+  },
+  {
+    "path": "vscode-extension/welcome.js",
+    "bytes": 4411,
+    "sha256": "638fc891e270a2cdce0cf17295f8319f4b1724071c4bf42f47251c174889d756"
+  },
+  {
+    "path": "مساهمة.md",
+    "bytes": 1050,
+    "sha256": "8c4acee68d054b7a0987c063ed9672b542da0a1bb9adfca210eac3d6801240c4"
+  }
+]

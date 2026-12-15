@@ -1,0 +1,170 @@
+[
+  {
+    "test": "تثبيت متطلبات المحرك من الفهرس الحقيقي",
+    "method": "actual subprocess in new venv; real pip resolver/download/install/import/uninstall",
+    "expected": {
+      "exit": 0,
+      "contains": null
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "Collecting packaging<27,>=23.2\n  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)\nDownloading packaging-26.4-py3-none-any.whl (140 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 140.0/140.0 kB 7.0 MB/s eta 0:00:00\nInstalling collected packages: packaging\nSuccessfully installed packaging-26.4\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "معاينة اعتماديات قبل التثبيت",
+    "method": "actual subprocess in new venv; real pip resolver/download/install/import/uninstall",
+    "expected": {
+      "exit": 0,
+      "contains": "colorama"
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "Collecting colorama==0.4.6\n  Using cached colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)\nUsing cached colorama-0.4.6-py2.py3-none-any.whl (25 kB)\nWould install colorama-0.4.6\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "تثبيت حزمة PyPI فعلية",
+    "method": "actual subprocess in new venv; real pip resolver/download/install/import/uninstall",
+    "expected": {
+      "exit": 0,
+      "contains": "colorama"
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "Collecting colorama==0.4.6\n  Using cached colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)\nUsing cached colorama-0.4.6-py2.py3-none-any.whl (25 kB)\nInstalling collected packages: colorama\nSuccessfully installed colorama-0.4.6\nNo broken requirements found.\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "استيراد الحزمة الحقيقية من برنامج عرب",
+    "method": "actual subprocess in new venv; real pip resolver/download/install/import/uninstall",
+    "expected": {
+      "exit": 0,
+      "contains": "0.4.6"
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "0.4.6\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "معلومات حزمة فعلية",
+    "method": "actual subprocess in new venv; real pip resolver/download/install/import/uninstall",
+    "expected": {
+      "exit": 0,
+      "contains": "0.4.6"
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "Name: colorama\nVersion: 0.4.6\nSummary: Cross-platform colored terminal text.\nHome-page: \nAuthor: \nAuthor-email: Jonathan Hartley <tartley@tartley.com>\nLicense: \nLocation: /tmp/arab-real-pip-2xo05p3q/venv/lib/python3.12/site-packages\nRequires: \nRequired-by: \n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "تحديث حزمة مثبتة",
+    "method": "actual subprocess in new venv; real pip resolver/download/install/import/uninstall",
+    "expected": {
+      "exit": 0,
+      "contains": "colorama"
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "Requirement already satisfied: colorama==0.4.6 in /tmp/arab-real-pip-2xo05p3q/venv/lib/python3.12/site-packages (0.4.6)\nNo broken requirements found.\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "تحقق الاعتماديات الفعلية",
+    "method": "actual subprocess in new venv; real pip resolver/download/install/import/uninstall",
+    "expected": {
+      "exit": 0,
+      "contains": "No broken requirements"
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "No broken requirements found.\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "تثبيت NumPy حقيقياً من غلاف عربي داخل venv",
+    "method": "actual subprocess in new venv; real pip resolver/download/install/import/uninstall",
+    "expected": {
+      "exit": 0,
+      "contains": "تم تثبيت"
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "Collecting numpy<3,>=1.26\n  Using cached numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)\nUsing cached numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)\nInstalling collected packages: numpy\nSuccessfully installed numpy-2.5.5\nتثبيت اعتماديات اختيارية معزولة: numpy>=1.26,<3\nتم تثبيت مكتبة \"مكتبة_المصفوفات\" الإصدار 1.0.0\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "تثبيت Pillow حقيقياً من غلاف عربي داخل venv",
+    "method": "actual subprocess in new venv; real pip resolver/download/install/import/uninstall",
+    "expected": {
+      "exit": 0,
+      "contains": "تم تثبيت"
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "Collecting Pillow<14,>=10\n  Using cached pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)\nUsing cached pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)\nInstalling collected packages: Pillow\nSuccessfully installed Pillow-13.0.0\nتثبيت اعتماديات اختيارية معزولة: Pillow>=10,<14\nتم تثبيت مكتبة \"مكتبة_الصور\" الإصدار 1.0.0\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "استخدام NumPy وPillow المثبتتين من برنامج عرب",
+    "method": "actual subprocess in new venv; real pip resolver/download/install/import/uninstall",
+    "expected": {
+      "exit": 0,
+      "contains": "6.0\n6"
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "6.0\n6\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "حذف حزمة فعلية",
+    "method": "actual subprocess in new venv; real pip resolver/download/install/import/uninstall",
+    "expected": {
+      "exit": 0,
+      "contains": "Successfully uninstalled"
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "Found existing installation: colorama 0.4.6\nUninstalling colorama-0.4.6:\n  Successfully uninstalled colorama-0.4.6\nNo broken requirements found.\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "إثبات زوال الحزمة",
+    "method": "actual subprocess in new venv; real pip resolver/download/install/import/uninstall",
+    "expected": {
+      "exit": 0,
+      "contains": null
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "status": "PASS"
+  }
+]

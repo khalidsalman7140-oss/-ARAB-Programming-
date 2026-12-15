@@ -1,0 +1,14 @@
+{
+  "version": "1.1.7-preview",
+  "platform": "linux",
+  "arch": "x64",
+  "runtime": "CPython 3.12.3",
+  "pythonIndependent": false,
+  "separatePythonInstallRequired": false,
+  "buildSystem": "Linux-6.18.15-x86_64-with-glibc2.39",
+  "glibc": [
+    "glibc",
+    "2.39"
+  ],
+  "optionalScientificPackagesBundled": false
+}

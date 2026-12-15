@@ -1,0 +1,123 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "عرب",
+  "scopeName": "source.arab",
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#constants"
+    },
+    {
+      "include": "#builtins"
+    },
+    {
+      "include": "#functions"
+    },
+    {
+      "include": "#operators"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.number-sign.arab",
+          "match": "#.*$"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.arab",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.arab",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.arab",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            {
+              "name": "constant.character.escape.arab",
+              "match": "\\\\."
+            }
+          ]
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.arab",
+          "match": "(?<![\\p{L}\\p{M}\\p{N}_])[0-9٠-٩۰-۹]+([.٫][0-9٠-٩۰-۹]+)?(?![\\p{L}\\p{M}\\p{N}_])"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.arab",
+          "match": "\\\b(إذا|كان|وإلا|طالما|لكل|في|حاول|التقط|توقف|تابع|أرجع|دالة|صنف|استورد|من|جديد|اجعل|كرر|مرات|باسم|مكتبة)\\\b"
+        },
+        {
+          "name": "keyword.operator.word.arab",
+          "match": "\\\b(و|أو|ليس|أس)\\\b"
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        {
+          "name": "constant.language.arab",
+          "match": "\\\b(صحيح|خطأ|فارغ)\\\b"
+        }
+      ]
+    },
+    "builtins": {
+      "patterns": [
+        {
+          "name": "support.function.builtin.arab",
+          "match": "\\\b(اطبع|اسأل|طول|نوع|مدى|قائمة|نص|عدد|فرز)\\\b"
+        }
+      ]
+    },
+    "functions": {
+      "patterns": [
+        {
+          "name": "entity.name.function.arab",
+          "match": "\\\b[\\p{L}_][\\p{L}\\p{M}\\p{N}_]*(?=\\s*\\()"
+        },
+        {
+          "name": "support.function.library.arab",
+          "match": "(?<=\\.)\\\b[\\p{L}_][\\p{L}\\p{M}\\p{N}_]*\\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.arab",
+          "match": "\\+|-|\\*|/|%|==|!=|<=|>=|<|>|="
+        }
+      ]
+    }
+  }
+}

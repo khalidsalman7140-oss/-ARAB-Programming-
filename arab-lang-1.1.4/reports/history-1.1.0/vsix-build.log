@@ -1,0 +1,25 @@
+ INFO  Files included in the VSIX:
+arab-lang-1.1.0-rc.1.vsix
+├─ [Content_Types].xml 
+├─ extension.vsixmanifest 
+└─ extension/
+   ├─ LICENSE.txt [1.1 KB]
+   ├─ THIRD_PARTY_NOTICES.md [2.42 KB]
+   ├─ extension.js [17.88 KB]
+   ├─ language-configuration.json [0.82 KB]
+   ├─ package.json [5.68 KB]
+   ├─ readme.md 
+   ├─ welcome.js [4.31 KB]
+   ├─ docs/ (4 files) [27.28 KB]
+   ├─ engine-source/ (40 files) [547.41 KB]
+   ├─ examples/ (5 files) [1.78 KB]
+   ├─ icons/ (1 file) [0.23 KB]
+   ├─ licenses/ (16 files) [226.24 KB]
+   ├─ media/ (1 file) [9.54 KB]
+   ├─ runtime/ (35 files) [22.15 MB]
+   ├─ snippets/ (1 file) [1.24 KB]
+   └─ syntaxes/ (1 file) [2.77 KB]
+
+=> Run vsce ls --tree to see all included files.
+
+ DONE  Packaged: ../release/arab-lang-1.1.0-rc.1.vsix (113 files, 9.87 MB)

@@ -1,0 +1,31 @@
+[
+  {
+    "test": "قواعد موجودة",
+    "args": [
+      "شغل",
+      "examples/القواعد_الجديدة.arab"
+    ],
+    "code": 0,
+    "stdout": "العمر مناسب\nلغة عرب\nلغة عرب\nلغة عرب\nالنتيجة: 30\n",
+    "stderr": ""
+  },
+  {
+    "test": "أصناف موجودة",
+    "args": [
+      "شغل",
+      "examples/أصناف.arab"
+    ],
+    "code": 0,
+    "stdout": "الطالب: خالد عمره: 20\n",
+    "stderr": ""
+  },
+  {
+    "test": "معامل CLI مفقود",
+    "args": [
+      "افحص"
+    ],
+    "code": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/home/user/arab-audit/original/arab-lang/arab.py\", line 11, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/home/user/arab-audit/original/arab-lang/arab/cli.py\", line 147, in main\n    return _فحص(وسائط[1])\n                ~~~~~^^^\nIndexError: list index out of range\n"
+  }
+]

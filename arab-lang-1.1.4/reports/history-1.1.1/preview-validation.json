@@ -1,0 +1,17 @@
+{
+  "manifest": "PASS",
+  "version": "1.1.1",
+  "icon": [
+    256,
+    256
+  ],
+  "commands": 15,
+  "source_sync": "PASS",
+  "production_ready": false,
+  "limits": [
+    "CPython dependency",
+    "Arabic Terminal shaping/RTL",
+    "Windows local acceptance not executed",
+    "No live publication"
+  ]
+}

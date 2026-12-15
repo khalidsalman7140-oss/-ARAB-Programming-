@@ -1,0 +1,13 @@
+{
+  "vscode": "1.146.0",
+  "platform": "linux",
+  "realRunClick": true,
+  "iterations": 24,
+  "reused": true,
+  "clear": true,
+  "restart": true,
+  "stop": true,
+  "fileAndLine": true,
+  "brandLoaded": true,
+  "newTerminals": 0
+}

@@ -1,0 +1,404 @@
+{
+  "name": "arab-lang-pythonarabic",
+  "displayName": "عرب • ARAB Programming Language",
+  "description": "عَرَب ARAB — تشغيل وإدخال تفاعلي بالعربية وإدارة مشاريع متعددة الملفات.",
+  "version": "1.1.7",
+  "publisher": "PythonArabic",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/khalidsalman7140-oss/arab-lang-1.1.4-source"
+  },
+  "homepage": "https://github.com/khalidsalman7140-oss/arab-lang-1.1.4-source",
+  "bugs": {
+    "url": "https://github.com/khalidsalman7140-oss/arab-lang-1.1.4-source/issues"
+  },
+  "keywords": [
+    "Arabic",
+    "Programming Language",
+    "Arab",
+    "Arabic Programming",
+    "عرب",
+    "يمن",
+    "لغة برمجة عربية"
+  ],
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets",
+    "Linters"
+  ],
+  "activationEvents": [
+    "onLanguage:arab",
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "files": [
+    "extension.js",
+    "welcome.js",
+    "media/**",
+    "docs/**",
+    "examples/**",
+    "engine-source/**",
+    "runtime/**",
+    "language-configuration.json",
+    "syntaxes/**",
+    "snippets/**",
+    "icons/**",
+    "LICENSE",
+    "README.md",
+    "THIRD_PARTY_NOTICES.md",
+    "licenses/**",
+    "environment.js",
+    "engine-resolution.js",
+    "CHANGELOG.md",
+    "run-view.js"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "arab",
+        "aliases": [
+          "عرب — ARAB",
+          "عرب",
+          "ARAB",
+          "لغة عرب"
+        ],
+        "extensions": [
+          ".arab",
+          ".يمن",
+          ".خالد"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/arab.png",
+          "dark": "./icons/arab.png"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "arab",
+        "scopeName": "source.arab",
+        "path": "./syntaxes/arab.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "arab",
+        "path": "./snippets/arab.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "arab.run",
+        "title": "تشغيل عَرَب (Run)",
+        "category": "لغة عرب",
+        "icon": "$(play)"
+      },
+      {
+        "command": "arab.check",
+        "title": "فحص أخطاء برنامج عرب",
+        "category": "لغة عرب"
+      },
+      {
+        "command": "arab.welcome",
+        "title": "مرحباً بك في عرب",
+        "category": "لغة عرب"
+      },
+      {
+        "command": "arab.newFile",
+        "title": "إنشاء أول ملف عرب",
+        "category": "لغة عرب"
+      },
+      {
+        "command": "arab.examples",
+        "title": "فتح أمثلة عرب",
+        "category": "لغة عرب"
+      },
+      {
+        "command": "arab.guide",
+        "title": "دليل الاستخدام",
+        "category": "لغة عرب"
+      },
+      {
+        "command": "arab.variables",
+        "title": "شرح المتغيرات",
+        "category": "لغة عرب"
+      },
+      {
+        "command": "arab.libraries",
+        "title": "شرح المكتبات",
+        "category": "لغة عرب"
+      },
+      {
+        "command": "arab.firstRun",
+        "title": "تشغيل المثال الأول",
+        "category": "لغة عرب"
+      },
+      {
+        "command": "arab.terminalHelp",
+        "title": "حل مشكلات العربية في الطرفية",
+        "category": "لغة عرب"
+      },
+      {
+        "command": "arab.setupPython",
+        "title": "إعداد بيئة Python",
+        "category": "لغة عرب"
+      },
+      {
+        "command": "arab.manageLibraries",
+        "title": "إدارة المكتبات بالعربية",
+        "category": "لغة عرب"
+      },
+      {
+        "command": "arab.environment",
+        "title": "إظهار بيئة التشغيل",
+        "category": "لغة عرب"
+      },
+      {
+        "command": "arab.doctor",
+        "title": "فحص بيئة عرب",
+        "category": "لغة عرب"
+      },
+      {
+        "command": "arab.guideEnglish",
+        "title": "English guide",
+        "category": "لغة عرب"
+      },
+      {
+        "command": "arab.runArabic",
+        "title": "تشغيل مع عرض عربي",
+        "category": "لغة عرب"
+      },
+      {
+        "command": "arab.lastOutput",
+        "title": "عرض آخر مخرجات عربية",
+        "category": "لغة عرب"
+      },
+      {
+        "command": "arab.setupFarouq",
+        "title": "إعداد مكتبة الفاروق المحلية",
+        "category": "لغة عرب"
+      },
+      {
+        "command": "arab.engineReport",
+        "title": "التقرير الهندسي ومواصفات اللغة",
+        "category": "لغة عرب"
+      },
+      {
+        "command": "arab.runTerminal",
+        "title": "عَرَب: تشغيل في الطرفية"
+      },
+      {
+        "command": "arab.runProject",
+        "title": "عَرَب: تشغيل المشروع"
+      },
+      {
+        "command": "arab.pipeline.build",
+        "title": "عَرَب: بناء المنصة"
+      },
+      {
+        "command": "arab.pipeline.test",
+        "title": "عَرَب: اختبار المنصة"
+      },
+      {
+        "command": "arab.pipeline.preview",
+        "title": "عَرَب: تشغيل معاينة المنصة"
+      },
+      {
+        "command": "arab.pipeline.plan",
+        "title": "عَرَب: عرض خطة المنصة"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "when": "editorLangId == arab",
+          "command": "arab.run",
+          "group": "navigation@1"
+        },
+        {
+          "when": "editorLangId == arab",
+          "command": "arab.check",
+          "group": "navigation@2"
+        }
+      ],
+      "editor/context": [
+        {
+          "when": "editorLangId == arab",
+          "command": "arab.run",
+          "group": "arab@1"
+        },
+        {
+          "when": "editorLangId == arab",
+          "command": "arab.check",
+          "group": "arab@2"
+        },
+        {
+          "when": "editorLangId == arab",
+          "command": "arab.runArabic",
+          "group": "arab@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "arab.pipeline.build",
+          "when": "resourceFilename == تنسيق.json",
+          "group": "arab@22"
+        },
+        {
+          "command": "arab.pipeline.test",
+          "when": "resourceFilename == تنسيق.json",
+          "group": "arab@23"
+        },
+        {
+          "command": "arab.pipeline.preview",
+          "when": "resourceFilename == تنسيق.json",
+          "group": "arab@24"
+        },
+        {
+          "command": "arab.pipeline.plan",
+          "when": "resourceFilename == تنسيق.json",
+          "group": "arab@25"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "إعدادات لغة عرب",
+      "properties": {
+        "arab.executablePath": {
+          "type": "string",
+          "default": "",
+          "description": "مسار المحرك التنفيذي الاختياري. يستخدم المحرك المضمّن تلقائياً عند توفره.",
+          "scope": "machine-overridable"
+        },
+        "arab.pythonPath": {
+          "type": "string",
+          "default": "",
+          "description": "مسار ملف Python التنفيذي، وليس كوداً أو سلسلة أوامر. يُكتشف venv ومفسر Python تلقائياً عند تركه فارغاً.",
+          "scope": "machine-overridable"
+        },
+        "arab.enginePath": {
+          "type": "string",
+          "default": "",
+          "description": "اختيار مصدر محرك arab.py؛ له أولوية على المحرك المضمّن.",
+          "scope": "machine-overridable"
+        },
+        "arab.showWelcome": {
+          "type": "boolean",
+          "default": true,
+          "description": "عرض صفحة الترحيب مرة واحدة عند أول تفعيل للإضافة."
+        },
+        "arab.runtimeMode": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "python",
+            "bundled"
+          ],
+          "default": "auto",
+          "description": "auto: يبحث عن Python 3.10+ أولاً ثم الحزمة المضمّنة. python للتكامل العلمي. bundled للمحرك المضمّن فقط."
+        }
+      }
+    },
+    "configurationDefaults": {
+      "[arab]": {
+        "editor.insertSpaces": true,
+        "editor.tabSize": 4,
+        "files.encoding": "utf8",
+        "editor.unicodeHighlight.nonBasicASCII": false
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "arab.start",
+        "title": "عرب — من التثبيت إلى أول برنامج",
+        "description": "متطلبات صريحة، تشغيل تفاعلي، ومكتبات حقيقية. CPython مطلوب تقنياً.",
+        "steps": [
+          {
+            "id": "requirements",
+            "title": "١. تحقق من البيئة قبل التشغيل",
+            "description": "للتكامل العلمي استخدم Python 3.10+ وبيئة افتراضية. لا يلزم إضافة Python الأخرى.\n[فحص البيئة](command:arab.environment)",
+            "completionEvents": [
+              "onCommand:arab.environment"
+            ]
+          },
+          {
+            "id": "python",
+            "title": "٢. أنشئ بيئة معزولة",
+            "description": "يُنشئ الأمر .arab-venv دون تعديل Python النظام.\n[إعداد Python](command:arab.setupPython)",
+            "completionEvents": [
+              "onCommand:arab.setupPython"
+            ]
+          },
+          {
+            "id": "first",
+            "title": "٣. احفظ أول برنامج .arab",
+            "description": "اكتب كوداً وفق القواعد، لا كلاماً حراً.\n[ملف جديد](command:arab.newFile)",
+            "completionEvents": [
+              "onCommand:arab.newFile"
+            ]
+          },
+          {
+            "id": "run",
+            "title": "٤. شغّل وتفاعل في Terminal",
+            "description": "اضغط ▷ أعلى الملف المحفوظ. اكتب الإجابات ثم Enter.\n[التشغيل](command:arab.run)",
+            "completionEvents": [
+              "onCommand:arab.run"
+            ]
+          },
+          {
+            "id": "libraries",
+            "title": "٥. افهم المكتبة ثم ثبّتها",
+            "description": "راجع الوظيفة والاعتماديات أولاً؛ لا تثبيت صامت.\n[إدارة المكتبات](command:arab.manageLibraries)",
+            "completionEvents": [
+              "onCommand:arab.manageLibraries"
+            ]
+          },
+          {
+            "id": "guide",
+            "title": "٦. اقرأ الحدود والتوثيق",
+            "description": "العربية في Terminal تتأثر بالتشكيل وRTL؛ Windows غير مختبر محلياً.\n[العربية](command:arab.guide) · [English](command:arab.guideEnglish)",
+            "completionEvents": [
+              "onCommand:arab.guide"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "التشغيل والفحص يتطلبان مساحة عمل موثوقة.",
+      "restrictedConfigurations": [
+        "arab.pythonPath",
+        "arab.enginePath",
+        "arab.executablePath"
+      ]
+    },
+    "virtualWorkspaces": false
+  },
+  "scripts": {
+    "test:integration": "node tests/run-vscode.js",
+    "package": "vsce package --pre-release",
+    "test:resolver": "node --test tests/resolution.test.js"
+  },
+  "devDependencies": {
+    "@vscode/test-electron": "^2.5.2",
+    "@vscode/vsce": "^3.6.0",
+    "playwright": "^1.56.0"
+  },
+  "preview": true,
+  "icon": "icons/arab.png",
+  "galleryBanner": {
+    "color": "#0e1b24",
+    "theme": "dark"
+  },
+  "extensionKind": [
+    "workspace"
+  ]
+}

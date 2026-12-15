@@ -1,0 +1,1687 @@
+--- original/README.md
++++ revised/README.md
+@@ -1,38 +1,27 @@
+-# عرب — ARAB | لغة برمجة عربية مستقلة
++# لغة البرمجة العربية «عرب» — ARAB
+ 
+-لغة برمجة حقيقية بقواعد وأوامر ومكتبات عربية بالكامل.
++**1.1.0-rc.1 — مرشح إصلاح هندسي، ليس إصداراً جاهزاً للنشر العام.**
+ 
+-**المالك والمؤسس:** المهندس خالد سلمان — مهندس حلول الذكاء الاصطناعي، مؤسس شركة الفاروق
+-**التواصل:** واتساب 783701365 | khalidsalman7140@gmail.com | تيليجرام @tqgskek
+-**الحقوق:** 2027 — ترخيص MIT (انظر ملف LICENSE)
++حُفظت ملكية المشروع وملفات LICENSE كما وردت. لا يستبدل هذا المرشح المحرك من الصفر؛ يصلح Lexer/Parser/Interpreter وCLI ومدير المكتبات والإضافة الموجودة.
+ 
+-## التثبيت
++- [دليل الاستخدام العربي](docs/GUIDE_AR.md)
++- [التثبيت والتشغيل](docs/INSTALL_AR.md)
++- [حالة الإصدار والقيود](docs/RELEASE_STATUS_AR.md)
++- [تشخيص الأصل](reports/DIAGNOSIS_AR.md)
++- [الطرفية والعربية](docs/TERMINAL_AR.md)
++- [تقارير الاختبارات](reports/TEST_REPORT_AR.md)
++- [التغييرات](CHANGELOG.md)
+ 
+-### ويندوز
+-شغّل `install/مثبت_ويندوز.bat` بالنقر المزدوج — كل الرسائل عربية ويُضاف الأمر `عرب` تلقائياً إلى PATH.
+-أو يدوياً: انسخ المجلد في أي مكان، ثم أضف مجلد `bin` إلى PATH.
++## الحقيقة التقنية
++هذا مفسر شجرة AST بعربية خاصة، مكتوب بـ Python، وليس محركاً مستقلاً عن CPython. الملف التنفيذي Linux x64 يضم Python داخله؛ ليس دليلاً على استقلال تقني. Windows وmacOS لهما ملفات بناء لكن لا ملفات تنفيذية جديدة معتمدة في هذه الحزمة. لا تستخدم الملفات التنفيذية القديمة من النسخة الاحتياطية على أنها مخرجات هذا الإصدار.
+ 
+-### لينكس / macOS
++## بداية سريعة من المصدر
++```sh
++python3 -m pip install -r requirements.txt
++python3 arab.py شغل examples/القواعد_الجديدة.arab
++python3 arab.py شغل examples/برنامج_شامل.arab
++python3 -m unittest discover -s tests -v
+ ```
+-bash install/مثبت_لينكس.sh
+-```
++أو استخدم bin/arab إن كانت حزمة النظام موجودة. في VS Code ثبّت ملف VSIX من مجلد release وافتح ملف .arab ثم اضغط ▷. صفحة الترحيب متاحة بأمر «لغة عرب: مرحباً بك في عرب».
+ 
+-## أول برنامج
+-```
+-عرب شغل examples/مرحبا.arab
+-```
+-
+-## هل تحتاج بايثون؟
+-في الإصدار 1.0 نعم — اللغة تحتاج Python 3 مثبتاً (يستخدم كمحرك تشغيل داخلي).
+-الاستقلال الكامل بملف تنفيذي بدون بايثون هو هدف الإصدار القادم (PyInstaller).
+-
+-## بنية المشروع
+-- `arab/lexer.py` — المحلل المعجمي
+-- `arab/parser.py` — المحلل النحوي + شجرة AST
+-- `arab/interpreter.py` — المفسر وبيئة التشغيل
+-- `arab/pkm.py` — مدير المكتبات العربي
+-- `arab/stdlib/` — المكتبات القياسية العربية
+-- `vscode-extension/` — إضافة Visual Studio Code (+ حزمة VSIX جاهزة)
+-- `install/` — المثبتات العربية
+-- `examples/` — أمثلة جاهزة
+-- `docs/` — الدليل العربي الكامل وصفحة المالك
++لا تحذف ملفاتك السابقة: الأرشيف الأصلي الكامل موجود في backups مع بصمته، ولا يُثبت كمحرك نشط. ملفات build/cache القديمة مستبعدة من التوزيع النشط، وليست وظائف محذوفة.
+--- original/README_EN.md
++++ revised/README_EN.md
+@@ -1,24 +1,3 @@
+-# ARAB — An Arabic Programming Language
++# ARAB 1.1.0-rc.1
+ 
+-A real programming language with fully Arabic syntax, keywords, libraries, and error messages.
+-
+-Owner: Eng. Khaled Salman (khalidsalman7140@gmail.com) — Copyright 2027, MIT License.
+-
+-## Quick start
+-Requires Python 3.8+.
+-```
+-python arab.py شغل examples/مرحبا.arab
+-```
+-The CLI, docs, installer messages, and standard library interfaces are in Arabic by design.
+-
+-## Architecture for developers
+-- `arab/lexer.py` — tokenizer (Arabic keywords, Arabic-Indic digits, RTL-friendly, UTF-8)
+-- `arab/parser.py` — recursive-descent parser producing an Arabic-labelled AST
+-- `arab/interpreter.py` — tree-walking interpreter, environments, classes, exceptions
+-- `arab/pkm.py` — package manager with Arabic commands; Arabic interface modules over NumPy/Pandas/Matplotlib/Pillow/Scikit-learn
+-- `vscode-extension/` — VS Code extension (syntax highlight, completion, diagnostics, run button)
+-
+-## Roadmap
+-- Standalone runtime (no Python dependency)
+-- More Arabic interface libraries (PyTorch, OpenCV, FastAPI...)
+-- Self-hosting compiler
++Engineering candidate, NOT a production-ready independent runtime. The original AST interpreter is written in Python. The Linux bundle embeds CPython. Windows is untested and terminal Arabic bidi/shaping remains a release blocker. Read docs/RELEASE_STATUS_AR.md and reports/TEST_REPORT_AR.md. Original ownership and LICENSE are preserved.
+--- original/arab/__init__.py
++++ revised/arab/__init__.py
+@@ -1,3 +1,3 @@
+ # -*- coding: utf-8 -*-
+ # لغة عرب — لغة برمجة عربية مستقلة
+-__نسخة__ = "1.0.0"
++__نسخة__ = "1.1.0-rc.1"
+--- original/arab/cli.py
++++ revised/arab/cli.py
+@@ -7,10 +7,10 @@
+ 
+ from arab.interpreter import مفسر, خطأ_تشغيل, إشارة_أرجع
+ 
+-النسخة = '1.0.0'
++النسخة = '1.1.0-rc.1'
+ 
+ مساعدة = (
+-    'عرب — لغة برمجة عربية مستقلة (الإصدار ' + النسخة + ')\n'
++    'عرب — لغة برمجة عربية — محرك CPython (الإصدار ' + النسخة + ')\n'
+     '\n'
+     '== أوامر البرامج ==\n'
+     '  عرب شغل <ملف.arab>              تشغيل برنامج عربي\n'
+@@ -52,11 +52,14 @@
+     if not os.path.exists(مسار):
+         print('خطأ: الملف "' + مسار + '" غير موجود', file=sys.stderr)
+         return 1
+-    with open(مسار, 'r', encoding='utf-8') as ملف:
+-        مصدر = ملف.read()
+     م = مفسر()
+     try:
++        with open(مسار, 'r', encoding='utf-8-sig') as ملف:
++            مصدر = ملف.read()
+         م.نفذ_مصدر(مصدر, مسار)
++    except (OSError, UnicodeError) as error:
++        print('خطأ في قراءة الملف UTF-8: ' + str(error), file=sys.stderr)
++        return 1
+     except خطأ_تشغيل as خطأ:
+         print('خطأ في السطر ' + str(خطأ.سطر) + ': ' + خطأ.رسالة, file=sys.stderr)
+         return 1
+@@ -70,16 +73,20 @@
+     مسار = _طابق_مسار(مسار)
+     نتيجة = {'أخطاء': []}
+     try:
+-        with open(مسار, 'r', encoding='utf-8') as ملف:
+-            مصدر = ملف.read()
+-    except OSError as خطأ:
++        if مسار == '-':
++            مصدر = sys.stdin.read()
++        else:
++            with open(مسار, 'r', encoding='utf-8-sig') as ملف:
++                مصدر = ملف.read()
++    except (OSError, UnicodeError) as خطأ:
+         نتيجة['أخطاء'].append({'سطر': 1, 'رسالة': 'تعذر قراءة الملف: ' + str(خطأ)})
+         print(json.dumps(نتيجة, ensure_ascii=False))
+         return 1
+     from arab.lexer import tokenize, خطأ_معجمي
+     from arab.parser import parse, خطأ_نحوي
+     try:
+-        parse(tokenize(مصدر))
++        from arab.validation import validate
++        validate(parse(tokenize(مصدر)))
+     except (خطأ_معجمي, خطأ_نحوي) as خطأ:
+         نتيجة['أخطاء'].append({'سطر': خطأ.سطر, 'رسالة': خطأ.رسالة})
+         print(json.dumps(نتيجة, ensure_ascii=False))
+@@ -115,7 +122,10 @@
+ 
+ def _أنشئ(اسم):
+     مجلد = os.path.abspath(اسم)
+-    os.makedirs(مجلد, exist_ok=True)
++    if os.path.exists(مجلد):
++        print('خطأ: المجلد موجود؛ لن تُستبدل ملفاتك', file=sys.stderr)
++        return 1
++    os.makedirs(مجلد)
+     برنامج = os.path.join(مجلد, 'الرئيسي.arab')
+     with open(برنامج, 'w', encoding='utf-8') as ملف:
+         ملف.write('# مشروع ' + اسم + ' — بلغة عرب\nاجعل الاسم = اسأل("ما اسمك؟ ")\nاطبع("أهلاً بك يا", الاسم)\n\nكرر 3 مرات:\n    اطبع("لغة عرب")\n')
+@@ -126,7 +136,19 @@
+     return 0
+ 
+ 
++def _configure_unicode():
++    # Console handles and redirected pipes both use real Unicode, never legacy guessing.
++    for stream in (sys.stdin, sys.stdout, sys.stderr):
++        if hasattr(stream, 'reconfigure'):
++            stream.reconfigure(encoding='utf-8', errors='strict')
++    if os.name == 'nt':
++        import ctypes
++        ctypes.windll.kernel32.SetConsoleCP(65001)
++        ctypes.windll.kernel32.SetConsoleOutputCP(65001)
++
++
+ def main(وسائط=None):
++    _configure_unicode()
+     وسائط = list(وسائط) if وسائط is not None else sys.argv[1:]
+     if not وسائط or وسائط[0] in ('ساعدني', 'مساعدة', '--help', '-h'):
+         print(مساعدة)
+@@ -144,6 +166,9 @@
+         return _تشغيل_ملف(وسائط[1])
+ 
+     if أمر == 'افحص':
++        if len(وسائط) != 2:
++            print('الاستخدام: عرب افحص <ملف.arab أو ->', file=sys.stderr)
++            return 2
+         return _فحص(وسائط[1])
+ 
+     if أمر == 'تفاعلي':
+--- original/arab/interpreter.py
++++ revised/arab/interpreter.py
+@@ -1,6 +1,10 @@
+ # -*- coding: utf-8 -*-
+ # المفسر (Interpreter) وبيئة التشغيل (Runtime) ونظام الأنواع للغة عرب
+ import importlib
++import os
++from pathlib import Path
++from types import SimpleNamespace
++from arab.validation import validate
+ 
+ 
+ class خطأ_تشغيل(Exception):
+@@ -114,19 +118,22 @@
+ 
+ 
+ class مفسر:
+-    def __init__(self):
++    def __init__(self, module_cache=None, module_stack=None):
++        self.module_dir = Path.cwd()
++        self.module_cache = module_cache if module_cache is not None else {}
++        self.module_stack = module_stack if module_stack is not None else set()
+         self.عالم = بيئة()
+         self._ثبت_المدمجات()
+ 
+     def _ثبت_المدمجات(self):
+         def اطبع(*وسائط):
+-            print(*وسائط)
++            print(*وسائط, flush=True)
+ 
+         def اسأل(رسالة=''):
+             try:
+                 return input(رسالة)
+             except EOFError:
+-                return ''
++                raise خطأ_تشغيل('انتهى الإدخال قبل استلام البيانات')
+ 
+         def طول(قيمة):
+             try:
+@@ -155,7 +162,9 @@
+         from arab.lexer import tokenize, خطأ_معجمي
+         from arab.parser import parse, خطأ_نحوي
+         try:
+-            شجرة = parse(tokenize(مصدر))
++            شجرة = validate(parse(tokenize(مصدر)))
++            if اسم_ملف != '<برنامج>' and not اسم_ملف.startswith('<'):
++                self.module_dir = Path(اسم_ملف).resolve().parent
+         except خطأ_معجمي as خطأ:
+             raise خطأ_تشغيل(خطأ.رسالة, خطأ.سطر)
+         except خطأ_نحوي as خطأ:
+@@ -171,7 +180,17 @@
+         طريقة = getattr(self, '_نفذ_' + نوع_عقدة, None)
+         if طريقة is None:
+             raise خطأ_تشغيل('عقدة غير مدعومة: ' + نوع_عقدة)
+-        return طريقة(عقدة, بيئة_محلية)
++        try:
++            return طريقة(عقدة, بيئة_محلية)
++        except خطأ_تشغيل as error:
++            if not error.سطر and isinstance(عقدة[-1], int):
++                error.سطر = عقدة[-1]
++            raise
++        except (إشارة_أرجع, إشارة_توقف, إشارة_تابع):
++            raise
++        except Exception as error:
++            line = عقدة[-1] if isinstance(عقدة[-1], int) else 0
++            raise خطأ_تشغيل('تعذر تنفيذ العملية: ' + str(error), line) from error
+ 
+     def _نفذ_برنامج(self, عقدة, بيئة_محلية):
+         return self.نفذ_جمل(عقدة[1], بيئة_محلية)
+@@ -211,6 +230,18 @@
+             كائن[اسم] = قيمة
+         else:
+             raise خطأ_تشغيل('لا يمكن الإسناد إلى سمة لـ ' + نوع(كائن), سطر)
++        return فادح_فارغ
++
++    def _نفذ_إسناد_فهرس(self, عقدة, بيئة_محلية):
++        _, target, index, value, line = عقدة
++        obj = self.نفذ(target, بيئة_محلية)
++        key = self.نفذ(index, بيئة_محلية)
++        if not isinstance(obj, (list, dict)):
++            raise خطأ_تشغيل('الإسناد بالفهرس يتطلب قائمة أو قاموساً', line)
++        try:
++            obj[key] = self.نفذ(value, بيئة_محلية)
++        except (IndexError, TypeError):
++            raise خطأ_تشغيل('فهرس غير صالح', line)
+         return فادح_فارغ
+ 
+     def _نفذ_إذا(self, عقدة, بيئة_محلية):
+@@ -288,8 +319,27 @@
+         _, مكتبة, عنصر, سطر = عقدة[0], عقدة[1], عقدة[2], عقدة[3]
+         اسم_بديل = عقدة[4] if len(عقدة) > 4 else None
+         وحدة = None
+-        try:
+-            وحدة = importlib.import_module('arab.stdlib.' + مكتبة)
++        local = self.module_dir / (مكتبة + '.arab')
++        standard = {'الرياضيات','الزمن','الملفات','النصوص','العشوائية','الشبكات','الواجهات','قواعد_البيانات'}
++        from arab import pkm
++        if مكتبة not in standard and not pkm.مثبتة(مكتبة) and local.is_file():
++            resolved = str(local.resolve())
++            if resolved in self.module_stack:
++                raise خطأ_تشغيل('استيراد دائري: ' + مكتبة, سطر)
++            if resolved not in self.module_cache:
++                self.module_stack.add(resolved)
++                try:
++                    child = مفسر(self.module_cache, self.module_stack)
++                    builtins = set(child.عالم.قيم)
++                    child.نفذ_مصدر(local.read_text(encoding='utf-8-sig'), resolved)
++                    self.module_cache[resolved] = SimpleNamespace(**{
++                        k:v for k,v in child.عالم.قيم.items() if k not in builtins and not k.startswith('_')})
++                finally:
++                    self.module_stack.discard(resolved)
++            وحدة = self.module_cache[resolved]
++        try:
++            if وحدة is None:
++                وحدة = importlib.import_module('arab.stdlib.' + مكتبة)
+         except ImportError:
+             from arab import pkm
+             if pkm.مثبتة(مكتبة):
+@@ -422,6 +472,8 @@
+         if hasattr(كائن, اسم):
+             دالة = getattr(كائن, اسم)
+             try:
++                if isinstance(دالة, كائن_دالة):
++                    return دالة.اناد(وسائط, self)
+                 return دالة(*وسائط)
+             except خطأ_تشغيل:
+                 raise
+@@ -442,6 +494,8 @@
+             بانية = المندوع.طرق.get('بناء')
+             if بانية is not None:
+                 بانية.اناد([مثال] + وسائط, self)
++            elif وسائط:
++                raise خطأ_تشغيل('الصنف دون بناء لا يقبل معاملات', سطر)
+             return مثال
+         if callable(المندوع):
+             try:
+--- original/arab/lexer.py
++++ revised/arab/lexer.py
+@@ -1,5 +1,7 @@
+ # -*- coding: utf-8 -*-
+ # المحلل المعجمي (Lexer) للغة عرب — يحول النص العربي إلى رموز Tokens
++
++import unicodedata
+ 
+ DIGITS_MAP = str.maketrans('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹', '01234567890123456789')
+ 
+@@ -38,7 +40,7 @@
+     n = len(نص)
+     while i < n:
+         ch = نص[i]
+-        if ch == ' ':
++        if ch.isspace():
+             i += 1
+             continue
+         if ch == '#':
+@@ -49,9 +51,9 @@
+             continue
+         if ch.isdigit() or ch in '٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹':
+             j = i
+-            while j < n and (نص[j].isdigit() or نص[j] == '.' or نص[j] in '٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹'):
++            while j < n and (نص[j].isdigit() or نص[j] in '.٫' or نص[j] in '٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹'):
+                 j += 1
+-            قيمة = نص[i:j].translate(DIGITS_MAP)
++            قيمة = نص[i:j].translate(DIGITS_MAP).replace('٫', '.')
+             if قيمة.count('.') > 1:
+                 raise خطأ_معجمي('رقم غير صحيح: ' + قيمة, رقم)
+             رموز.append(Token('عدد', قيمة, رقم))
+@@ -76,9 +78,9 @@
+             continue
+         if ch.isalpha() or ch == '_':
+             j = i
+-            while j < n and (نص[j].isalnum() or نص[j] == '_'):
++            while j < n and (نص[j].isalnum() or نص[j] == '_' or unicodedata.category(نص[j]).startswith('M')):
+                 j += 1
+-            كلمة = نص[i:j]
++            كلمة = unicodedata.normalize('NFC', نص[i:j])
+             if كلمة in KEYWORDS:
+                 رموز.append(Token(كلمة, كلمة, رقم))
+             else:
+@@ -99,7 +101,7 @@
+ 
+ 
+ def tokenize(مصدر):
+-    أسطر = مصدر.replace('\r\n', '\n').replace('\r', '\n').split('\n')
++    أسطر = مصدر.lstrip('\ufeff').replace('\r\n', '\n').replace('\r', '\n').split('\n')
+     رموز = []
+     مستويات = [0]
+     for رقم, خام in enumerate(أسطر, 1):
+--- original/arab/parser.py
++++ revised/arab/parser.py
+@@ -62,6 +62,13 @@
+         return جمل
+ 
+     def جملة(self):
++        عقدة = self._جملة()
++        if عقدة[0] not in ('إذا', 'طالما', 'لكل', 'دالة', 'صنف', 'حاول', 'كرر'):
++            if self.الحالي().نوع not in ('سطر_جديد', 'نهاية', 'تراجع'):
++                raise خطأ_نحوي('يتوقع نهاية السطر بعد الجملة', self.الحالي().سطر)
++        return عقدة
++
++    def _جملة(self):
+         نوع = self.الحالي().نوع
+         سطر = self.الحالي().سطر
+         if نوع == 'إذا':
+@@ -112,6 +119,8 @@
+             self.موضع += 1
+             قيمة_جديدة = self.تعبير()
+             return ('إسناد_سمة', قيمة[1], قيمة[2], قيمة_جديدة, سطر)
++        if قيمة[0] == 'فهرس' and self.تطابق_رمز('='):
++            return ('إسناد_فهرس', قيمة[1], قيمة[2], self.تعبير(), سطر)
+         return ('تعبير', قيمة, سطر)
+ 
+     def جملة_إذا(self):
+@@ -234,7 +243,11 @@
+         self.توقع('من', '')
+         مكتبة = self.توقع('اسم', 'يتوقع اسم المكتبة').قيمة
+         self.توقع('استورد', 'يتوقع "استورد" في جملة الاستيراد')
+-        اسم = self.توقع('اسم', 'يتوقع اسم العنصر المستورد').قيمة
++        if isinstance(self.الحالي().قيمة, str) and self.الحالي().قيمة.isidentifier():
++            اسم = self.الحالي().قيمة
++            self.موضع += 1
++        else:
++            اسم = self.توقع('اسم', 'يتوقع اسم العنصر المستورد').قيمة
+         اسم_بديل = None
+         if self.تطابق('باسم'):
+             اسم_بديل = self.توقع('اسم', 'يتوقع اسمًا بعد باسم').قيمة
+@@ -289,10 +302,10 @@
+ 
+     def أس(self):
+         عقدة = self.أحادي()
+-        while self.الحالي().نوع == 'أس' or (self.الحالي().نوع == 'رمز' and self.الحالي().قيمة == '**'):
+-            سطر = self.الحالي().سطر
+-            self.موضع += 1
+-            عقدة = ('عامل', 'أس', عقدة, self.أحادي(), سطر)
++        if self.الحالي().نوع == 'أس' or (self.الحالي().نوع == 'رمز' and self.الحالي().قيمة == '**'):
++            سطر = self.الحالي().سطر
++            self.موضع += 1
++            عقدة = ('عامل', 'أس', عقدة, self.أس(), سطر)
+         return عقدة
+ 
+     def أحادي(self):
+@@ -314,7 +327,11 @@
+                 عقدة = ('نداء', عقدة, وسائط, رمز.سطر)
+             elif رمز.نوع == 'رمز' and رمز.قيمة == '.':
+                 self.موضع += 1
+-                اسم = self.توقع('اسم', 'يتوقع اسم السمة بعد "."').قيمة
++                if isinstance(self.الحالي().قيمة, str) and self.الحالي().قيمة.isidentifier():
++                    اسم = self.الحالي().قيمة
++                    self.موضع += 1
++                else:
++                    اسم = self.توقع('اسم', 'يتوقع اسم السمة بعد "."').قيمة
+                 if self.الحالي().نوع == 'رمز' and self.الحالي().قيمة == '(':
+                     وسائط = self.وسائط()
+                     عقدة = ('نداء_سمة', عقدة, اسم, وسائط, رمز.سطر)
+--- original/arab/pkm.py
++++ revised/arab/pkm.py
+@@ -6,9 +6,37 @@
+ import os
+ import subprocess
+ import sys
++import tempfile
++import shutil
++import hashlib
++from importlib import metadata
++from packaging.specifiers import SpecifierSet
++from pathlib import Path
+ 
+ بيت_عرب = os.environ.get('ARAB_HOME') or os.path.join(os.path.expanduser('~'), '.عرب')
+ مجلد_المكتبات = os.path.join(بيت_عرب, 'مكتبات')
++مجلد_الاعتماديات = os.path.join(بيت_عرب, 'dependencies')
++if مجلد_الاعتماديات not in sys.path:
++    sys.path.insert(0, مجلد_الاعتماديات)
++DISTRIBUTIONS = {
++ 'numpy': ('numpy','>=1.26,<3'), 'pandas': ('pandas','>=2.1,<4'),
++ 'matplotlib': ('matplotlib','>=3.8,<4'), 'PIL': ('Pillow','>=10,<14'),
++ 'sklearn': ('scikit-learn','>=1.4,<2')}
++NATIVE = {
++ 'مكتبة_الإحصاء': {
++  'إصدار':'1.0.0','وصف':'إحصاء بقواعد عرب؛ لا اعتماديات خارجية',
++  'اعتماديات': [], 'لغة':'arab',
++  'المصدر': '''دالة مجموع(قيم):
++    اجعل الناتج = ٠
++    لكل قيمة في قيم:
++        الناتج += قيمة
++    أرجع الناتج
++
++دالة متوسط(قيم):
++    أرجع مجموع(قيم) / طول(قيم)
++'''}
++}
++
+ 
+ 
+ 
+@@ -184,62 +212,105 @@
+ }
+ 
+ 
++السجل.update(NATIVE)
++
++
+ def _تأكد_مجلد():
+     os.makedirs(مجلد_المكتبات, exist_ok=True)
+ 
+ 
+ def _مسار(اسم):
+-    return os.path.join(مجلد_المكتبات, اسم + '.py')
++    if اسم not in السجل:
++        raise ValueError('اسم مكتبة غير مسموح: ' + اسم)
++    return os.path.join(مجلد_المكتبات, اسم + ('.arab' if اسم in NATIVE else '.py'))
+ 
+ 
+ def _مسار_بطاقة(اسم):
++    if اسم not in السجل:
++        raise ValueError('اسم مكتبة غير مسموح: ' + اسم)
+     return os.path.join(مجلد_المكتبات, اسم + '.json')
+ 
+ 
+ def مثبتة(اسم):
+-    return os.path.exists(_مسار(اسم))
++    return اسم in السجل and os.path.isfile(_مسار(اسم)) and os.path.isfile(_مسار_بطاقة(اسم))
++
++
++def source_path(name):
++    return Path(_مسار(name)) if name in NATIVE and مثبتة(name) else None
+ 
+ 
+ def حمّل(اسم):
+-    توقيع = 'arab_pkg_' + اسم
+-    if توقيع in sys.modules:
+-        return sys.modules[توقيع]
+-    spec = importlib.util.spec_from_file_location(توقيع, _مسار(اسم))
++    if اسم in NATIVE:
++        from arab.interpreter import مفسر
++        from types import SimpleNamespace
++        engine=مفسر()
++        old=set(engine.عالم.قيم)
++        engine.نفذ_مصدر(Path(_مسار(اسم)).read_text(encoding='utf-8'), _مسار(اسم))
++        return SimpleNamespace(**{k:v for k,v in engine.عالم.قيم.items() if k not in old})
++    importlib.invalidate_caches()
++    spec = importlib.util.spec_from_file_location('arab_pkg_' + اسم, _مسار(اسم))
+     وحدة = importlib.util.module_from_spec(spec)
+-    sys.modules[توقيع] = وحدة
+     spec.loader.exec_module(وحدة)
+     return وحدة
+ 
+ 
+ def _الاعتماديات_جاهزة(اعتماديات):
+-    return [س for س in اعتماديات if importlib.util.find_spec(س) is None]
++    ناقصة=[]
++    for module in اعتماديات:
++        dist,version_range=DISTRIBUTIONS[module]
++        try:
++            if not metadata.version(dist) in SpecifierSet(version_range): ناقصة.append(module)
++            elif importlib.util.find_spec(module) is None: ناقصة.append(module)
++        except (metadata.PackageNotFoundError, ImportError, ValueError): ناقصة.append(module)
++    return ناقصة
+ 
+ 
+ def ثبت(اسم):
+     if اسم not in السجل:
+-        print('خطأ: المكتبة "' + اسم + '" غير موجودة في السجل الرسمي.')
+-        print('المتاح: ' + '، '.join(sorted(السجل)))
++        print('خطأ: المكتبة غير موجودة في السجل: ' + اسم)
+         return 1
+     _تأكد_مجلد()
+-    بيانات_م = السجل[اسم]
+-    ناقصة = _الاعتماديات_جاهزة(بيانات_م['اعتماديات'])
++    بيانات_م=السجل[اسم]
++    ناقصة=_الاعتماديات_جاهزة(بيانات_م['اعتماديات'])
+     if ناقصة:
+-        print('جارٍ تجهيز الاعتماديات الداخلية: ' + '، '.join(ناقصة) + ' ...')
+-        نتيجة = subprocess.run([sys.executable, '-m', 'pip', 'install', *ناقصة])
+-        if نتيجة.returncode != 0:
+-            print('فشل تجهيز الاعتماديات — تحقق من الإنترنت.')
++        if getattr(sys, 'frozen', False):
++            print('هذه مكتبة Python اختيارية لا يمكن تثبيتها في الحزمة التنفيذية الحالية. استخدم بيئة تطوير Python، أو مكتبة_الإحصاء المكتوبة بعرب.')
+             return 1
+-    with open(_مسار(اسم), 'w', encoding='utf-8') as ملف:
+-        ملف.write(بيانات_م['المصدر'])
+-    with open(_مسار_بطاقة(اسم), 'w', encoding='utf-8') as ملف:
+-        json.dump({'اسم': اسم, 'إصدار': بيانات_م['إصدار'], 'وصف': بيانات_م['وصف'], 'اعتماديات': بيانات_م['اعتماديات']}, ملف, ensure_ascii=False, indent=2)
++        specs=[DISTRIBUTIONS[x][0] + DISTRIBUTIONS[x][1] for x in ناقصة]
++        print('تثبيت اعتماديات اختيارية معزولة: ' + '، '.join(specs))
++        result=subprocess.run([sys.executable,'-m','pip','install','--disable-pip-version-check',
++            '--no-input','--target',مجلد_الاعتماديات,'--upgrade',*specs])
++        if result.returncode:
++            print('فشل تثبيت الاعتماديات؛ لم تتغير المكتبة.')
++            return 1
++        importlib.invalidate_caches()
++        if _الاعتماديات_جاهزة(بيانات_م['اعتماديات']):
++            print('الاعتماديات غير متوافقة؛ أعد تشغيل المحرك وتحقق من الإصدارات.')
++            return 1
++    target=Path(_مسار(اسم)); card=Path(_مسار_بطاقة(اسم))
++    previous=target.read_bytes() if target.exists() else None
++    oldcard=card.read_bytes() if card.exists() else None
++    data=بيانات_م['المصدر'].encode('utf-8')
+     try:
+-        حمّل(اسم)
+-    except Exception as خطأ:
+-        os.remove(_مسار(اسم))
+-        print('فشل التحقق من التثبيت: ' + str(خطأ))
+-        return 1
+-    print('تم تثبيت مكتبة "' + اسم + '" الإصدار ' + بيانات_م['إصدار'] + ' بنجاح.')
++        with tempfile.NamedTemporaryFile(dir=مجلد_المكتبات,delete=False) as f:
++            temp=Path(f.name);f.write(data)
++        os.replace(temp,target)
++        حمّل(اسم)  # execute import before accepting a library, never fixed results
++        versions={DISTRIBUTIONS[m][0]:metadata.version(DISTRIBUTIONS[m][0]) for m in بيانات_م['اعتماديات']}
++        details={'اسم':اسم,'إصدار':بيانات_م['إصدار'],'وصف':بيانات_م['وصف'],
++            'اعتماديات':versions,'sha256':hashlib.sha256(data).hexdigest()}
++        with tempfile.NamedTemporaryFile(mode='w',encoding='utf-8',dir=مجلد_المكتبات,delete=False) as f:
++            temp=Path(f.name);json.dump(details,f,ensure_ascii=False,indent=2)
++        os.replace(temp,card)
++    except Exception as error:
++        if previous is None: target.unlink(missing_ok=True)
++        else: target.write_bytes(previous)
++        if oldcard is None: card.unlink(missing_ok=True)
++        else: card.write_bytes(oldcard)
++        if 'temp' in locals(): temp.unlink(missing_ok=True)
++        print('فشل التحقق وتراجع التثبيت: ' + str(error))
++        return 1
++    print('تم تثبيت مكتبة "' + اسم + '" الإصدار ' + بيانات_م['إصدار'])
+     return 0
+ 
+ 
+@@ -308,6 +379,9 @@
+             نجاح = False
+             continue
+         try:
++            card=json.loads(Path(_مسار_بطاقة(اسم)).read_text(encoding='utf-8'))
++            actual=hashlib.sha256(Path(_مسار(اسم)).read_bytes()).hexdigest()
++            if card.get('sha256') != actual: raise ValueError('بصمة المكتبة غير مطابقة؛ أعد التثبيت')
+             حمّل(اسم)
+             print('[سليمة] ' + اسم + ' — ' + السجل[اسم]['إصدار'])
+         except Exception as خطأ:
+--- original/arab/stdlib/الشبكات.py
++++ revised/arab/stdlib/الشبكات.py
+@@ -5,9 +5,9 @@
+ 
+ 
+ def احصل(رابط):
+-    طلب = urllib.request.Request(رابط, headers={'User-Agent': 'عرب/1.0'})
++    طلب = urllib.request.Request(رابط, headers={'User-Agent': 'ARAB/1.1'})
+     with urllib.request.urlopen(طلب, timeout=20) as استجابة:
+-        return استجابة.read().decode('utf-8', errors='replace')
++        return استجابة.read().decode('utf-8', errors='strict')
+ 
+ 
+ def جيسون_من_نص(نص):
+--- original/arab/stdlib/الواجهات.py
++++ revised/arab/stdlib/الواجهات.py
+@@ -7,7 +7,7 @@
+         import tkinter as tk
+         self._tk = tk
+         self._جذر = tk.Tk()
+-        self._جذر.title(العنوان)
++        self._جذر.title(عنوان)
+         self._جذر.geometry(str(عرض) + 'x' + str(ارتفاع))
+         self._عناصر = []
+ 
+--- original/arab.py
++++ revised/arab.py
+@@ -8,4 +8,11 @@
+ from arab.cli import main
+ 
+ if __name__ == '__main__':
+-    sys.exit(main())
++    try:
++        sys.exit(main())
++    except KeyboardInterrupt:
++        print('\nأُوقف البرنامج بواسطة المستخدم.', file=sys.stderr)
++        sys.exit(130)
++    except (OSError, UnicodeError) as error:
++        print('خطأ في الملفات أو الترميز: ' + str(error), file=sys.stderr)
++        sys.exit(1)
+--- original/bin/arab
++++ revised/bin/arab
+@@ -1,2 +1,15 @@
+ #!/usr/bin/env bash
+-exec "$(dirname "$0")/عرب" "$@"
++set -euo pipefail
++SOURCE="${BASH_SOURCE[0]}"
++while [[ -h "$SOURCE" ]]; do
++ DIR="$(cd -P "$(dirname "$SOURCE")" && pwd)"; SOURCE="$(readlink "$SOURCE")"
++ [[ "$SOURCE" == /* ]] || SOURCE="$DIR/$SOURCE"
++done
++ROOT="$(cd -P "$(dirname "$SOURCE")/.." && pwd)"
++case "$(uname -s)" in Linux) PLATFORM=linux;; Darwin) PLATFORM=darwin;; *) echo 'نظام غير مدعوم بهذا المشغل' >&2; exit 1;; esac
++case "$(uname -m)" in x86_64) ARCH=x64;; aarch64|arm64) ARCH=arm64;; *) ARCH="$(uname -m)";; esac
++RUNTIME="$ROOT/runtime/$PLATFORM-$ARCH/arab"
++if [[ -x "$RUNTIME" && -f "$(dirname "$RUNTIME")/runtime.json" ]]; then exec "$RUNTIME" "$@"; fi
++if command -v python3 >/dev/null; then export PYTHONUTF8=1 PYTHONIOENCODING=utf-8 PYTHONUNBUFFERED=1; exec python3 -X utf8 -u "$ROOT/arab.py" "$@"; fi
++echo 'لا توجد حزمة تنفيذية مناسبة ولا Python 3.10+. راجع دليل التثبيت؛ المحرك ليس مستقلاً عن CPython.' >&2
++exit 127
+--- original/bin/arab.bat
++++ revised/bin/arab.bat
+@@ -1,2 +1,11 @@
+ @echo off
+-%~dp0عرب.bat %*
++setlocal
++set "PYTHONUTF8=1"
++set "PYTHONIOENCODING=utf-8"
++set "PYTHONUNBUFFERED=1"
++if exist "%~dp0..\runtime\win32-x64\arab.exe" goto bundled
++python -X utf8 -u "%~dp0..\arab.py" %*
++exit /b %errorlevel%
++:bundled
++"%~dp0..\runtime\win32-x64\arab.exe" %*
++exit /b %errorlevel%
+--- original/bin/عرب
++++ revised/bin/عرب
+@@ -1,4 +1,2 @@
+ #!/usr/bin/env bash
+-# مشغل لغة عرب — أنظمة Linux وmacOS
+-سكربت="$(cd "$(dirname "$0")" && pwd)"
+-exec python3 "$سكربت/../arab.py" "$@"
++exec "$(dirname "${BASH_SOURCE[0]}")/arab" "$@"
+--- original/bin/عرب.bat
++++ revised/bin/عرب.bat
+@@ -1,4 +1,3 @@
+ @echo off
+-rem مشغل لغة عرب — ويندوز
+-set سكربت=%~dp0
+-python "%سكربت%..\arab.py" %*
++call "%~dp0arab.bat" %*
++exit /b %errorlevel%
+--- original/build_engine.bat
++++ revised/build_engine.bat
+@@ -1,87 +1,4 @@
+-
+ @echo off
+ chcp 65001 >nul
+-setlocal
+-title ARAB Engine Builder
+-
+-cd /d "%~dp0"
+-
+-echo ==========================================
+-echo       ARAB - Build Standalone Engine
+-echo ==========================================
+-
+-if not exist "arab.py" (
+-    echo ERROR: arab.py not found in project root.
+-    pause
+-    exit /b 1
+-)
+-
+-echo.
+-echo [1/4] Checking Python...
+-
+-python --version
+-if errorlevel 1 (
+-    echo ERROR: Python is not available on the developer machine.
+-    pause
+-    exit /b 1
+-)
+-
+-echo.
+-echo [2/4] Installing PyInstaller...
+-
+-python -m pip install pyinstaller
+-if errorlevel 1 (
+-    echo ERROR: PyInstaller installation failed.
+-    pause
+-    exit /b 1
+-)
+-
+-echo.
+-echo [3/4] Preparing output directory...
+-
+-if not exist "vscode-extension\bin\win32-x64" (
+-    mkdir "vscode-extension\bin\win32-x64"
+-)
+-
+-if not exist "build\pyinstaller" (
+-    mkdir "build\pyinstaller"
+-)
+-
+-echo.
+-echo [4/4] Building ARAB executable...
+-
+-python -m PyInstaller ^
+-    --noconfirm ^
+-    --clean ^
+-    --onefile ^
+-    --console ^
+-    --name arab ^
+-    --collect-all arab ^
+-    --distpath "vscode-extension\bin\win32-x64" ^
+-    --workpath "build\pyinstaller" ^
+-    --specpath "build\pyinstaller" ^
+-    "arab.py"
+-
+-if errorlevel 1 (
+-    echo.
+-    echo BUILD FAILED.
+-    pause
+-    exit /b 1
+-)
+-
+-if not exist "vscode-extension\bin\win32-x64\arab.exe" (
+-    echo ERROR: arab.exe was not created.
+-    pause
+-    exit /b 1
+-)
+-
+-echo.
+-echo ==========================================
+-echo BUILD SUCCESSFUL
+-echo ==========================================
+-echo Output:
+-echo vscode-extension\bin\win32-x64\arab.exe
+-echo.
+-
+-pause
+--+python "%~dp0tools\build_runtime.py" %*
++exit /b %errorlevel%
+--- original/docs/تقرير_الاختبارات.md
++++ revised/docs/تقرير_الاختبارات.md
+@@ -1,3 +1,5 @@
++> مستند تاريخي من النسخة الأصلية؛ لا يُعتمد كتقرير لهذا الإصدار. راجع GUIDE_AR.md و../reports/TEST_REPORT_AR.md.
++
+ 
+ # تقرير الاختبارات الفعلية — لغة عرب 1.0.0
+ 
+--- original/docs/دليل_اللغة_عرب.md
++++ revised/docs/دليل_اللغة_عرب.md
+@@ -1,3 +1,5 @@
++> مستند تاريخي من النسخة الأصلية؛ لا يُعتمد كتقرير لهذا الإصدار. راجع GUIDE_AR.md و../reports/TEST_REPORT_AR.md.
++
+ # دليل لغة عرب الكامل
+ 
+ ## 1. التثبيت
+--- original/install/إزالة_التثبيت.bat
++++ revised/install/إزالة_التثبيت.bat
+@@ -1,6 +1,4 @@
+ @echo off
+ chcp 65001 >nul
+-echo جارٍ حذف لغة عرب...
+-rmdir /S /Q "%LOCALAPPDATA%\arab-lang" 2>nul
+-echo تم الحذف. يمكنك إزالة المجلد من PATH يدوياً من إعدادات النظام.
+-pause
++powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0uninstall.ps1" %*
++exit /b %errorlevel%
+--- original/install/مثبت_لينكس.sh
++++ revised/install/مثبت_لينكس.sh
+@@ -1,12 +1,2 @@
+ #!/usr/bin/env bash
+-# مثبت لغة عرب لـ Linux وmacOS
+-set -e
+-echo "مرحباً بك في مثبت لغة عرب"
+-DEST="$HOME/.local/share/arab-lang"
+-mkdir -p "$DEST"
+-cp -r "$(dirname "$0")/.."/* "$DEST/"
+-mkdir -p "$HOME/.local/bin"
+-ln -sf "$DEST/bin/عرب" "$HOME/.local/bin/عرب"
+-ln -sf "$DEST/bin/عرب" "$HOME/.local/bin/arab"
+-grep -q '.local/bin' ~/.bashrc 2>/dev/null || echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+-echo "تم التثبيت — أعد فتح الطرفية ثم اكتب: عرب ساعدني"
++exec bash "$(dirname "$0")/install.sh" "$@"
+--- original/install/مثبت_ويندوز.bat
++++ revised/install/مثبت_ويندوز.bat
+@@ -1,38 +1,4 @@
+ @echo off
+ chcp 65001 >nul
+-title مثبت لغة عرب - ARAB
+-echo ==========================================
+-echo   مرحباً بك في مثبت لغة عرب
+-echo   لغة البرمجة العربية المستقلة
+-echo   الإصدار 1.0.0
+-echo   المالك: المهندس خالد سلمان
+-echo ==========================================
+-echo.
+-set DEST=%LOCALAPPDATA%\arab-lang
+-if not exist "%DEST%" mkdir "%DEST%"
+-echo [1/4] جارٍ نسخ ملفات المحرك...
+-xcopy /E /I /Y "%~dp0..\*" "%DEST%" >nul
+-echo [2/4] جارٍ إعداد أمر "عرب"...
+-(
+-  echo @echo off
+-  echo python "%DEST%\arab.py" %%*
+-) > "%DEST%\bin\عرب.bat"
+-(
+-  echo @echo off
+-  echo call "%DEST%\bin\عرب.bat" %%*
+-) > "%DEST%\bin\arab.bat"
+-echo [3/4] جارٍ إضافة عرب إلى PATH...
+-setx PATH "%PATH%;%DEST%\bin" >nul
+-echo [4/4] جارٍ اختبار التثبيت...
+-"%DEST%\bin\عرب.bat" اعرض الإصدار
+-if %errorlevel%==0 (
+-  echo.
+-  echo ==========================================
+-  echo   تم التثبيت بنجاح!
+-  echo   أعد فتح الطرفية ثم اكتب: عرب ساعدني
+-  echo ==========================================
+-) else (
+-  echo.
+-  echo فشل الاختبار — تأكد من تثبيت Python 3.
+-)
+-pause
++powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0install.ps1" %*
++exit /b %errorlevel%
+--- original/vscode-extension/extension.js
++++ revised/vscode-extension/extension.js
+@@ -11,7 +11,7 @@
+ const { TextDecoder } = require('util');
+ 
+ const LANGUAGE_ID = 'arab';
+-const SUPPORTED_EXTENSIONS = ['.يمن', '.arab'];
++const SUPPORTED_EXTENSIONS = ['.يمن', '.arab', '.خالد'];
+ 
+ const KEYWORDS = [
+     'اطبع', 'اسأل', 'إذا', 'كان', 'وإلا', 'طالما', 'لكل', 'في',
+@@ -25,7 +25,7 @@
+     'الرياضيات', 'الملفات', 'قواعد_البيانات', 'الواجهات',
+     'الشبكات', 'النصوص', 'الزمن', 'العشوائية',
+     'مكتبة_المصفوفات', 'مكتبة_البيانات',
+-    'مكتبة_الرسوم', 'مكتبة_الصور', 'مكتبة_التعلم'
++    'مكتبة_الرسوم', 'مكتبة_الصور', 'مكتبة_التعلم', 'مكتبة_الإحصاء'
+ ];
+ 
+ let output;
+@@ -52,19 +52,7 @@
+         return '';
+     }
+ 
+-    // المحاولة الأولى: UTF-8 الصارم.
+-    try {
+-        return new TextDecoder('utf-8', {
+-            fatal: true
+-        }).decode(value);
+-    } catch (_) {
+-        // المحاولة الثانية: Windows-1256 للنصوص العربية القديمة.
+-        try {
+-            return new TextDecoder('windows-1256').decode(value);
+-        } catch (error) {
+-            return value.toString('utf8');
+-        }
+-    }
++    return new TextDecoder('utf-8', { fatal: true }).decode(value);
+ }
+ 
+ function isArabFile(document) {
+@@ -82,81 +70,31 @@
+ }
+ 
+ function getEngine() {
+-    const extensionRoot = getExtensionRoot();
+     const config = vscode.workspace.getConfiguration('arab');
+-
+-    const platform = process.platform;
+-    const architecture = process.arch;
+-
+-    const executableName =
+-        platform === 'win32' ? 'arab.exe' : 'arab';
+-
+-    const candidates = [
+-        path.join(
+-            extensionRoot,
+-            'bin',
+-            `${platform}-${architecture}`,
+-            executableName
+-        ),
+-        path.join(
+-            extensionRoot,
+-            'bin',
+-            executableName
+-        )
+-    ];
+-
+-    for (const candidate of candidates) {
+-        try {
+-            if (
+-                fs.existsSync(candidate) &&
+-                fs.statSync(candidate).isFile()
+-            ) {
+-                return {
+-                    executable: candidate,
+-                    args: [],
+-                    cwd: extensionRoot
+-                };
+-            }
+-        } catch (_) {
+-            // الانتقال إلى المسار التالي.
+-        }
+-    }
+-
+     const configuredExe = config.get('executablePath', '');
+-
+-    if (
+-        configuredExe &&
+-        fs.existsSync(configuredExe)
+-    ) {
+-        return {
+-            executable: configuredExe,
+-            args: [],
+-            cwd: path.dirname(configuredExe)
+-        };
+-    }
+-
+-    const enginePath = config.get('enginePath', '');
+-
+-    if (
+-        enginePath &&
+-        fs.existsSync(enginePath)
+-    ) {
+-        return {
+-            executable: config.get(
+-                'pythonPath',
+-                process.platform === 'win32'
+-                    ? 'python'
+-                    : 'python3'
+-            ),
+-            args: [enginePath],
+-            cwd: path.dirname(enginePath)
+-        };
+-    }
+-
++    if (configuredExe) {
++        if (!fs.existsSync(configuredExe)) { return null; }
++        return { executable: configuredExe, args: [], cwd: path.dirname(configuredExe) };
++    }
++    const source = config.get('enginePath', '');
++    if (source && fs.existsSync(source)) {
++        return { executable: config.get('pythonPath') || (process.platform === 'win32' ? 'python' : 'python3'),
++            args: ['-X', 'utf8', '-u', source], cwd: path.dirname(source) };
++    }
++    const folder = path.join(__dirname, 'runtime', `${process.platform}-${process.arch}`);
++    const bundled = path.join(folder, process.platform === 'win32' ? 'arab.exe' : 'arab');
++    if (fs.existsSync(bundled) && fs.existsSync(path.join(folder, 'runtime.json'))) {
++        return { executable: bundled, args: [], cwd: folder };
++    }
++    const entry = path.join(__dirname, 'engine-source', 'arab.py');
++    if (fs.existsSync(entry)) {
++        return { executable: config.get('pythonPath') || (process.platform === 'win32' ? 'python' : 'python3'),
++            args: ['-X', 'utf8', '-u', entry], cwd: path.dirname(entry) };
++    }
+     return null;
+ }
+ 
+-function executeEngine(argumentsList, filePath) {
++function executeEngine(argumentsList, filePath, sourceText) {
+     return new Promise((resolve, reject) => {
+         const engine = getEngine();
+ 
+@@ -181,17 +119,18 @@
+                     filePath
+                 ],
+                 {
+-                    cwd: engine.cwd,
++                    cwd: filePath === '-' ? engine.cwd : path.dirname(filePath),
+ 
+                     // استقبال البيانات الخام لمنع تلف العربية.
+                     encoding: 'buffer',
+ 
+                     windowsHide: true,
+                     maxBuffer: 20 * 1024 * 1024,
+-                    timeout: 120000,
++                    timeout: 15000,
+ 
+                     env: {
+                         ...process.env,
++                        PYTHONUNBUFFERED: '1',
+                         PYTHONUTF8: '1',
+                         PYTHONIOENCODING: 'utf-8'
+                     }
+@@ -206,7 +145,7 @@
+                         stderr: decodeProcessOutput(stderr)
+                     };
+ 
+-                    if (error) {
++                    if (error && !(error.code === 1 && result.stdout.trim().startsWith('{'))) {
+                         error.stdout = result.stdout;
+                         error.stderr = result.stderr;
+ 
+@@ -219,6 +158,8 @@
+             );
+ 
+             activeProcesses.add(child);
++            child.stdin.on('error', () => {});
++            child.stdin.end(sourceText === undefined ? undefined : sourceText, 'utf8');
+ 
+         } catch (error) {
+             reject(error);
+@@ -298,6 +239,7 @@
+ }
+ 
+ async function checkDocument(document) {
++    if (!vscode.workspace.isTrusted) return false;
+     if (!isArabFile(document)) {
+         return;
+     }
+@@ -312,7 +254,8 @@
+     try {
+         const result = await executeEngine(
+             ['افحص'],
+-            document.fileName
++            '-',
++            document.getText()
+         );
+ 
+         if (
+@@ -322,7 +265,7 @@
+                 document.uri.toString()
+             ) !== version
+         ) {
+-            return;
++            return false;
+         }
+ 
+         const text = result.stdout.trim();
+@@ -404,6 +347,7 @@
+                 `نتيجة الفحص: لا توجد أخطاء، ويوجد ${warnings.length} تحذير.`
+             );
+         }
++        return true;
+ 
+     } catch (error) {
+         if (
+@@ -418,6 +362,7 @@
+                 `تعذر فحص الملف ${path.basename(document.fileName)}: ${error.message}`
+             );
+         }
++        return false;
+     }
+ }
+ 
+@@ -442,80 +387,38 @@
+     diagnosticTimers.set(key, timer);
+ }
+ 
+-async function run() {
+-    const editor = vscode.window.activeTextEditor;
+-
+-    if (!editor) {
+-        showWarning('افتح ملفاً برمجياً بلغة عرب أولاً.');
++let runCounter = 0;
++async function run(uri) {
++    if (!vscode.workspace.isTrusted) {
++        showWarning('التشغيل متاح في مساحة عمل موثوقة فقط.');
+         return;
+     }
+-
+-    const document = editor.document;
+-
+-    if (!isArabFile(document)) {
+-        showWarning(
+-            'امتداد الملف غير مدعوم. استخدم الامتداد .يمن.'
+-        );
+-        return;
+-    }
+-
+-    const saved = await document.save();
+-
+-    if (!saved) {
+-        showError('تعذر حفظ الملف. لم يتم تشغيل البرنامج.');
+-        return;
+-    }
+-
+-    output.clear();
+-    output.show(true);
+-
+-    writeOutput('========================================');
+-    writeOutput('          تشغيل برنامج بلغة عرب');
+-    writeOutput('========================================');
+-    writeOutput(`اسم الملف: ${path.basename(document.fileName)}`);
+-    writeOutput('');
+-
+-    try {
+-        const result = await executeEngine(
+-            ['شغل'],
+-            document.fileName
+-        );
+-
+-        if (result.stdout.trim()) {
+-            writeOutput(result.stdout.trimEnd());
+-        }
+-
+-        if (result.stderr.trim()) {
+-            writeOutput('');
+-            writeOutput('رسائل المحرك:');
+-            writeOutput(result.stderr.trimEnd());
+-        }
+-
+-        writeOutput('');
+-        writeOutput('========================================');
+-        writeOutput('انتهى تشغيل البرنامج.');
+-        writeOutput('========================================');
+-
+-        vscode.window.showInformationMessage(
+-            'تم تشغيل برنامج عرب بنجاح.'
+-        );
+-
+-    } catch (error) {
+-        if (error.stdout) {
+-            writeOutput(error.stdout.trimEnd());
+-        }
+-
+-        if (error.stderr) {
+-            writeOutput(error.stderr.trimEnd());
+-        }
+-
+-        writeOutput('');
+-        writeOutput(`فشل تشغيل البرنامج: ${error.message}`);
+-
+-        showError(
+-            'تعذر تشغيل البرنامج. افتح مخرجات لغة عرب لمعرفة التفاصيل.'
+-        );
+-    }
++    let document = uri instanceof vscode.Uri ? await vscode.workspace.openTextDocument(uri) : vscode.window.activeTextEditor?.document;
++    if (!document) { showWarning('افتح ملف .arab أولاً.'); return; }
++    if (document.isUntitled || document.isDirty) {
++        if (!(await document.save())) { showWarning('لم يُحفظ الملف؛ أُلغي التشغيل.'); return; }
++        document = vscode.window.activeTextEditor?.document || document;
++    }
++    if (!isArabFile(document)) { showWarning('احفظ البرنامج بامتداد .arab.'); return; }
++    const engine = getEngine();
++    if (!engine) { showError('تعذر العثور على المحرك. افتح دليل التثبيت من صفحة الترحيب.'); return; }
++    // ProcessExecution creates a real integrated Task Terminal. Unlike a raw
++    // short-lived shellPath process, it retains output after the program exits.
++    // No shell command string or pipes: arguments are separate and stdin is a PTY.
++    const execution = new vscode.ProcessExecution(engine.executable,
++        [...engine.args, 'شغل', document.fileName], {
++            cwd: path.dirname(document.fileName),
++            env: { PYTHONUTF8: '1', PYTHONIOENCODING: 'utf-8', PYTHONUNBUFFERED: '1' }
++        });
++    const task = new vscode.Task({ type: 'arab', file: document.fileName, run: ++runCounter },
++        vscode.workspace.getWorkspaceFolder(document.uri) || vscode.TaskScope.Global,
++        `عرب ${runCounter} — ${path.basename(document.fileName)}`, 'ARAB', execution);
++    task.presentationOptions = {
++        reveal: vscode.TaskRevealKind.Always, focus: true,
++        panel: vscode.TaskPanelKind.New, echo: false, showReuseMessage: false,
++        clear: false, close: false
++    };
++    return vscode.tasks.executeTask(task);
+ }
+ 
+ async function checkCurrentFile() {
+@@ -529,7 +432,7 @@
+     const document = editor.document;
+ 
+     if (!isArabFile(document)) {
+-        showWarning('افتح ملفاً بامتداد .يمن للفحص.');
++        showWarning('افتح ملفاً بامتداد .arab للفحص.');
+         return;
+     }
+ 
+@@ -540,7 +443,8 @@
+         return;
+     }
+ 
+-    await checkDocument(document);
++    const checked = await checkDocument(document);
++    if (!checked) { showError('تعذر إكمال الفحص؛ راجع سجل تشخيص الإضافة.'); return; }
+ 
+     const current = diagnostics.get(document.uri) || [];
+ 
+@@ -577,7 +481,7 @@
+                         vscode.CompletionItemKind.Keyword
+                     );
+ 
+-                    item.detail = 'كلمة أو مكتبة في لغة عرب';
++                    item.detail = LIBRARIES.includes(word) ? (word.startsWith('مكتبة_') ? 'مكتبة اختيارية: تحتاج تثبيتاً؛ العلمية تتطلب Python' : 'مكتبة قياسية') : 'كلمة في لغة عرب';
+                     item.insertText = word;
+ 
+                     return item;
+@@ -591,7 +495,7 @@
+ 
+ function activate(context) {
+     output = vscode.window.createOutputChannel(
+-        'مخرجات لغة عرب'
++        'عرب — تشخيص الإضافة فقط'
+     );
+ 
+     diagnostics =
+@@ -645,6 +549,16 @@
+     );
+ 
+     registerCompletions(context);
++    require('./welcome').register(context);
++    context.subscriptions.push(vscode.languages.registerHoverProvider(LANGUAGE_ID, {
++        provideHover(document, position) {
++            const range = document.getWordRangeAtPosition(position, /[\p{L}\p{M}_][\p{L}\p{M}\p{N}_]*/u);
++            if (!range) return;
++            const word = document.getText(range);
++            const help = { 'اطبع': 'اطبع(قيمة، ...) — طباعة مباشرة إلى الطرفية.', 'اسأل': 'اسأل(رسالة) — قراءة إدخال تفاعلي من الطرفية.', 'اجعل': 'اجعل الاسم = قيمة — إسناد متغير.', 'دالة': 'دالة الاسم(معاملات): ثم كتلة مزاحة بأربع مسافات.', 'استورد': 'استيراد مكتبة قياسية أو وحدة .arab محلية.' };
++            if (help[word]) return new vscode.Hover(help[word], range);
++        }
++    }));
+ 
+     const engine = getEngine();
+ 
+@@ -656,7 +570,7 @@
+         writeOutput('تعذر العثور على محرك اللغة.');
+     }
+ 
+-    writeOutput('امتداد الملفات الأساسي: .يمن');
++    writeOutput('امتداد الملفات الأساسي: .arab');
+     writeOutput('الإضافة جاهزة للعمل داخل VS Code.');
+ 
+     if (vscode.window.activeTextEditor) {
+@@ -687,5 +601,6 @@
+ 
+ module.exports = {
+     activate,
+-    deactivate
++    deactivate,
++    getEngine
+ };
+--- original/vscode-extension/language-configuration.json
++++ revised/vscode-extension/language-configuration.json
+@@ -1,16 +1,69 @@
+ {
+-  "comments": { "lineComment": "#" },
+-  "brackets": [["(", ")"], ["[", "]"], ["{", "}"]],
++  "comments": {
++    "lineComment": "#"
++  },
++  "brackets": [
++    [
++      "(",
++      ")"
++    ],
++    [
++      "[",
++      "]"
++    ],
++    [
++      "{",
++      "}"
++    ]
++  ],
+   "autoClosingPairs": [
+-    { "open": "(", "close": ")" },
+-    { "open": "[", "close": "]" },
+-    { "open": "{", "close": "}" },
+-    { "open": "\"", "close": "\"", "notIn": ["string"] },
+-    { "open": "'", "close": "'", "notIn": ["string"] }
++    {
++      "open": "(",
++      "close": ")"
++    },
++    {
++      "open": "[",
++      "close": "]"
++    },
++    {
++      "open": "{",
++      "close": "}"
++    },
++    {
++      "open": "\"",
++      "close": "\"",
++      "notIn": [
++        "string"
++      ]
++    },
++    {
++      "open": "'",
++      "close": "'",
++      "notIn": [
++        "string"
++      ]
++    }
+   ],
+-  "surroundingPairs": [["(", ")"], ["[", "]"], ["\"", "\""], ["'", "'"]],
++  "surroundingPairs": [
++    [
++      "(",
++      ")"
++    ],
++    [
++      "[",
++      "]"
++    ],
++    [
++      "\"",
++      "\""
++    ],
++    [
++      "'",
++      "'"
++    ]
++  ],
+   "indentationRules": {
+-    "increaseIndentPattern": ":\s*$",
+-    "decreaseIndentPattern": "^\s*(وإلا|التقط)\b.*:"
++    "increaseIndentPattern": ":\\s*$",
++    "decreaseIndentPattern": "^\\s*(وإلا|التقط)\\\b.*:"
+   }
+-}
++}--- original/vscode-extension/package.json
++++ revised/vscode-extension/package.json
+@@ -1,9 +1,8 @@
+-
+ {
+   "name": "arab-lang",
+   "displayName": "لغة عرب — ARAB",
+-  "description": "لغة برمجة عربية مستقلة. اكتب برامجك بالعربية وشغّلها وافحص أخطاءها مباشرة داخل Visual Studio Code.",
+-  "version": "1.0.3",
++  "description": "لغة عرب: تشغيل تفاعلي في Terminal، ترحيب عربي وتوثيق. إصدار مرشح بمحرك CPython؛ ليس محركاً مستقلاً.",
++  "version": "1.1.0",
+   "publisher": "KhalidSalman",
+   "license": "MIT",
+   "repository": {
+@@ -32,17 +31,26 @@
+     "Linters"
+   ],
+   "activationEvents": [
+-    "onLanguage:arab"
++    "onLanguage:arab",
++    "onStartupFinished"
+   ],
+   "main": "./extension.js",
+   "files": [
+     "extension.js",
++    "welcome.js",
++    "media/**",
++    "docs/**",
++    "examples/**",
++    "engine-source/**",
++    "runtime/**",
+     "language-configuration.json",
+     "syntaxes/**",
+     "snippets/**",
+     "icons/**",
+-    "bin/**",
+-    "LICENSE"
++    "LICENSE",
++    "README.md",
++    "THIRD_PARTY_NOTICES.md",
++    "licenses/**"
+   ],
+   "contributes": {
+     "languages": [
+@@ -89,6 +97,46 @@
+         "command": "arab.check",
+         "title": "فحص أخطاء برنامج عرب",
+         "category": "لغة عرب"
++      },
++      {
++        "command": "arab.welcome",
++        "title": "مرحباً بك في عرب",
++        "category": "لغة عرب"
++      },
++      {
++        "command": "arab.newFile",
++        "title": "إنشاء أول ملف عرب",
++        "category": "لغة عرب"
++      },
++      {
++        "command": "arab.examples",
++        "title": "فتح أمثلة عرب",
++        "category": "لغة عرب"
++      },
++      {
++        "command": "arab.guide",
++        "title": "دليل الاستخدام",
++        "category": "لغة عرب"
++      },
++      {
++        "command": "arab.variables",
++        "title": "شرح المتغيرات",
++        "category": "لغة عرب"
++      },
++      {
++        "command": "arab.libraries",
++        "title": "شرح المكتبات",
++        "category": "لغة عرب"
++      },
++      {
++        "command": "arab.firstRun",
++        "title": "تشغيل المثال الأول",
++        "category": "لغة عرب"
++      },
++      {
++        "command": "arab.terminalHelp",
++        "title": "حل مشكلات العربية في الطرفية",
++        "category": "لغة عرب"
+       }
+     ],
+     "menus": {
+@@ -127,16 +175,45 @@
+         },
+         "arab.pythonPath": {
+           "type": "string",
+-          "default": "python",
+-          "description": "مسار Python المخصص لتطوير محرك اللغة فقط."
++          "default": "",
++          "description": "Python 3.10+ للتشغيل من المصدر عند غياب حزمة تنفيذية مناسبة. يختار python في Windows وpython3 في Linux/macOS."
+         },
+         "arab.enginePath": {
+           "type": "string",
+           "default": "",
+-          "description": "مسار ملف arab.py المخصص لتطوير اللغة فقط."
+-        }
++          "description": "اختيار مصدر محرك arab.py؛ له أولوية على المحرك المضمّن."
++        },
++        "arab.showWelcome": {
++          "type": "boolean",
++          "default": true,
++          "description": "عرض الترحيب عند أول تفعيل لهذا الإصدار."
++        }
++      }
++    },
++    "configurationDefaults": {
++      "[arab]": {
++        "editor.insertSpaces": true,
++        "editor.tabSize": 4,
++        "files.encoding": "utf8",
++        "editor.unicodeHighlight.nonBasicASCII": false
+       }
+     }
+-  }
+-}
+-
++  },
++  "capabilities": {
++    "untrustedWorkspaces": {
++      "supported": "limited",
++      "description": "التشغيل والفحص يتطلبان مساحة عمل موثوقة."
++    },
++    "virtualWorkspaces": false
++  },
++  "scripts": {
++    "test:integration": "node tests/run-vscode.js",
++    "package": "vsce package --pre-release"
++  },
++  "devDependencies": {
++    "@vscode/test-electron": "^2.5.2",
++    "@vscode/vsce": "^3.6.0",
++    "playwright": "^1.56.0"
++  },
++  "preview": true
++}--- original/vscode-extension/snippets/arab.json
++++ revised/vscode-extension/snippets/arab.json
+@@ -1,7 +1,7 @@
+ {
+   "دالة": {
+     "prefix": "دالة",
+-    "body": ["دالة ${1:الاسم}(${2:المعاملات}):", "    ${3:أرجع None}"],
++    "body": ["دالة ${1:الاسم}(${2:المعاملات}):", "    ${3:أرجع فارغ}"],
+     "description": "تعريف دالة عربية"
+   },
+   "إذا": {
+--- original/vscode-extension/syntaxes/arab.tmLanguage.json
++++ revised/vscode-extension/syntaxes/arab.tmLanguage.json
+@@ -3,58 +3,121 @@
+   "name": "عرب",
+   "scopeName": "source.arab",
+   "patterns": [
+-    { "include": "#comments" },
+-    { "include": "#strings" },
+-    { "include": "#numbers" },
+-    { "include": "#keywords" },
+-    { "include": "#constants" },
+-    { "include": "#builtins" },
+-    { "include": "#functions" },
+-    { "include": "#operators" }
++    {
++      "include": "#comments"
++    },
++    {
++      "include": "#strings"
++    },
++    {
++      "include": "#numbers"
++    },
++    {
++      "include": "#keywords"
++    },
++    {
++      "include": "#constants"
++    },
++    {
++      "include": "#builtins"
++    },
++    {
++      "include": "#functions"
++    },
++    {
++      "include": "#operators"
++    }
+   ],
+   "repository": {
+     "comments": {
+       "patterns": [
+-        { "name": "comment.line.number-sign.arab", "match": "#.*$" }
++        {
++          "name": "comment.line.number-sign.arab",
++          "match": "#.*$"
++        }
+       ]
+     },
+     "strings": {
+       "patterns": [
+-        { "name": "string.quoted.double.arab", "begin": "\"", "end": "\"", "patterns": [{ "name": "constant.character.escape.arab", "match": "\\\\." }] },
+-        { "name": "string.quoted.single.arab", "begin": "'", "end": "'", "patterns": [{ "name": "constant.character.escape.arab", "match": "\\\\." }] }
++        {
++          "name": "string.quoted.double.arab",
++          "begin": "\"",
++          "end": "\"",
++          "patterns": [
++            {
++              "name": "constant.character.escape.arab",
++              "match": "\\\\."
++            }
++          ]
++        },
++        {
++          "name": "string.quoted.single.arab",
++          "begin": "'",
++          "end": "'",
++          "patterns": [
++            {
++              "name": "constant.character.escape.arab",
++              "match": "\\\\."
++            }
++          ]
++        }
+       ]
+     },
+     "numbers": {
+       "patterns": [
+-        { "name": "constant.numeric.arab", "match": "\b[0-9٠-٩]+(\.[0-9٠-٩]+)?\b" }
++        {
++          "name": "constant.numeric.arab",
++          "match": "(?<![\\p{L}\\p{M}\\p{N}_])[0-9٠-٩۰-۹]+([.٫][0-9٠-٩۰-۹]+)?(?![\\p{L}\\p{M}\\p{N}_])"
++        }
+       ]
+     },
+     "keywords": {
+       "patterns": [
+-        { "name": "keyword.control.arab", "match": "\b(إذا|كان|وإلا|طالما|لكل|في|حاول|التقط|توقف|تابع|أرجع|دالة|صنف|استورد|من|جديد)\b" },
+-        { "name": "keyword.operator.word.arab", "match": "\b(و|أو|ليس|أس)\b" }
++        {
++          "name": "keyword.control.arab",
++          "match": "\\\b(إذا|كان|وإلا|طالما|لكل|في|حاول|التقط|توقف|تابع|أرجع|دالة|صنف|استورد|من|جديد|اجعل|كرر|مرات|باسم|مكتبة)\\\b"
++        },
++        {
++          "name": "keyword.operator.word.arab",
++          "match": "\\\b(و|أو|ليس|أس)\\\b"
++        }
+       ]
+     },
+     "constants": {
+       "patterns": [
+-        { "name": "constant.language.arab", "match": "\b(صحيح|خطأ|فارغ)\b" }
++        {
++          "name": "constant.language.arab",
++          "match": "\\\b(صحيح|خطأ|فارغ)\\\b"
++        }
+       ]
+     },
+     "builtins": {
+       "patterns": [
+-        { "name": "support.function.builtin.arab", "match": "\b(اطبع|اسأل|طول|نوع|مدى|قائمة|نص|عدد|فرز)\b" }
++        {
++          "name": "support.function.builtin.arab",
++          "match": "\\\b(اطبع|اسأل|طول|نوع|مدى|قائمة|نص|عدد|فرز)\\\b"
++        }
+       ]
+     },
+     "functions": {
+       "patterns": [
+-        { "name": "entity.name.function.arab", "match": "\b[\p{L}_][\p{L}0-9_]*(?=\s*\()" },
+-        { "name": "support.function.library.arab", "match": "(?<=\.)\b[\p{L}_][\p{L}0-9_]*\b" }
++        {
++          "name": "entity.name.function.arab",
++          "match": "\\\b[\\p{L}_][\\p{L}\\p{M}\\p{N}_]*(?=\\s*\\()"
++        },
++        {
++          "name": "support.function.library.arab",
++          "match": "(?<=\\.)\\\b[\\p{L}_][\\p{L}\\p{M}\\p{N}_]*\\\b"
++        }
+       ]
+     },
+     "operators": {
+       "patterns": [
+-        { "name": "keyword.operator.arab", "match": "\+|-|\*|/|%|==|!=|<=|>=|<|>|=" }
++        {
++          "name": "keyword.operator.arab",
++          "match": "\\+|-|\\*|/|%|==|!=|<=|>=|<|>|="
++        }
+       ]
+     }
+   }
+-}
++}

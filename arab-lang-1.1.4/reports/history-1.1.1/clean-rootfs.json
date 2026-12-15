@@ -1,0 +1,133 @@
+{
+  "rootfs_contains_system_python": false,
+  "contains_bundled_CPython": true,
+  "system_libraries": [
+    "/lib/x86_64-linux-gnu/libbz2.so.1.0",
+    "/lib/x86_64-linux-gnu/libc.so.6",
+    "/lib/x86_64-linux-gnu/libcrypto.so.3",
+    "/lib/x86_64-linux-gnu/libdl.so.2",
+    "/lib/x86_64-linux-gnu/libexpat.so.1",
+    "/lib/x86_64-linux-gnu/libffi.so.8",
+    "/lib/x86_64-linux-gnu/liblzma.so.5",
+    "/lib/x86_64-linux-gnu/libm.so.6",
+    "/lib/x86_64-linux-gnu/libpthread.so.0",
+    "/lib/x86_64-linux-gnu/libsqlite3.so.0",
+    "/lib/x86_64-linux-gnu/libssl.so.3",
+    "/lib/x86_64-linux-gnu/libz.so.1",
+    "/lib64/ld-linux-x86-64.so.2"
+  ],
+  "tests": [
+    {
+      "test": "الإصدار دون Python مثبت",
+      "method": "sudo chroot: minimal rootfs; no system Python executable/site-packages; bundled libpython retained",
+      "expected": {
+        "code": 0,
+        "contains": "1.1.1-preview"
+      },
+      "actual": {
+        "code": 0,
+        "stdout": "عرب 1.1.1-preview\n",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "test": "برنامج شامل داخل rootfs نظيف",
+      "method": "sudo chroot: minimal rootfs; no system Python executable/site-packages; bundled libpython retained",
+      "expected": {
+        "code": 0,
+        "contains": "المجموع: 15"
+      },
+      "actual": {
+        "code": 0,
+        "stdout": "اسمك: أدخل حداً صحيحاً موجباً: أهلاً خالد المجموع: 15\n1 عرب\n",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "test": "UTF-8 مع locale=C",
+      "method": "sudo chroot: minimal rootfs; no system Python executable/site-packages; bundled libpython retained",
+      "expected": {
+        "code": 0,
+        "contains": "وصل: عرب English ١۲"
+      },
+      "actual": {
+        "code": 0,
+        "stdout": "العربية English 123 ١٢٣ ۱۲۳ ؟ ، ! 😀\n9\nأدخل نصاً عربياً: وصل: عرب English ١۲\n",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "test": "تثبيت مكتبة عرب في rootfs",
+      "method": "sudo chroot: minimal rootfs; no system Python executable/site-packages; bundled libpython retained",
+      "expected": {
+        "code": 0,
+        "contains": "تم تثبيت"
+      },
+      "actual": {
+        "code": 0,
+        "stdout": "تم تثبيت مكتبة \"مكتبة_الإحصاء\" الإصدار 1.0.0\n",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "test": "استيراد مكتبة عرب في rootfs",
+      "method": "sudo chroot: minimal rootfs; no system Python executable/site-packages; bundled libpython retained",
+      "expected": {
+        "code": 0,
+        "contains": "6\n5.0"
+      },
+      "actual": {
+        "code": 0,
+        "stdout": "6\n5.0\n",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "test": "فحص المكتبات في rootfs",
+      "method": "sudo chroot: minimal rootfs; no system Python executable/site-packages; bundled libpython retained",
+      "expected": {
+        "code": 0,
+        "contains": "سليمة"
+      },
+      "actual": {
+        "code": 0,
+        "stdout": "[سليمة] مكتبة_الإحصاء — 1.0.0\nكل المكتبات المثبتة سليمة.\n",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "test": "SQLite في rootfs",
+      "method": "sudo chroot: minimal rootfs; no system Python executable/site-packages; bundled libpython retained",
+      "expected": {
+        "code": 0,
+        "contains": "سارة"
+      },
+      "actual": {
+        "code": 0,
+        "stdout": "الطالب: خالد - العمر: 20\nالطالب: سارة - العمر: 19\n",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "test": "علمية غير مضمّنة تفشل بوضوح",
+      "method": "sudo chroot: minimal rootfs; no system Python executable/site-packages; bundled libpython retained",
+      "expected": {
+        "code": 1,
+        "contains": "لا يمكن تثبيتها"
+      },
+      "actual": {
+        "code": 1,
+        "stdout": "هذه مكتبة Python اختيارية لا يمكن تثبيتها في الحزمة التنفيذية الحالية. استخدم بيئة تطوير Python، أو مكتبة_الإحصاء المكتوبة بعرب.\n",
+        "stderr": ""
+      },
+      "status": "PASS"
+    }
+  ]
+}

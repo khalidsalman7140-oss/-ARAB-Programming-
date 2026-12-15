@@ -1,0 +1,496 @@
+[
+  {
+    "test": "examples/أخطاء.arab",
+    "method": "actual CLI subprocess",
+    "expected": {
+      "exit": 0
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "تم التقاط الخطأ: خطأ في السطر 3: قسمة على صفر\nخطأ متوقع: خطأ في السطر 9: الاسم \"متغير_غير_موجود\" غير معرّف\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "examples/أصناف.arab",
+    "method": "actual CLI subprocess",
+    "expected": {
+      "exit": 0
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "الطالب: خالد عمره: 20\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "examples/اختبار.يمن",
+    "method": "actual CLI subprocess",
+    "expected": {
+      "exit": 0
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "السلام عليكم\nأهلاً بك يا أحمد\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "examples/اختبار_الترميز.arab",
+    "method": "actual CLI subprocess",
+    "expected": {
+      "exit": 0
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "العربية English 123 ١٢٣ ۱۲۳ ؟ ، ! 😀\n9\nأدخل نصاً عربياً: وصل: نص عربي English ١۲\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "examples/القواعد_الجديدة.arab",
+    "method": "actual CLI subprocess",
+    "expected": {
+      "exit": 0
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "العمر مناسب\nلغة عرب\nلغة عرب\nلغة عرب\nالنتيجة: 30\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "examples/برنامج_شامل.arab",
+    "method": "actual CLI subprocess",
+    "expected": {
+      "exit": 0
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "اسمك: أدخل حداً صحيحاً موجباً: أهلاً خالد المجموع: 15\n1 عرب\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "examples/تعلم_آلي.arab",
+    "method": "actual CLI subprocess",
+    "expected": {
+      "exit": 0
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "النموذج المتعلم: ص = 2.0096969696969706 * س + 0.9763636363636309\nتنبؤ عند س=20: 41.170303030303046\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "examples/تكامل_بايثون.arab",
+    "method": "actual CLI subprocess",
+    "expected": {
+      "exit": 0
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "9.0 120\n3.12.3\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "examples/حاسبة.arab",
+    "method": "actual CLI subprocess",
+    "expected": {
+      "exit": 0
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "10 + 20 = 30\nمضروب 5 = 120\nعدّ: 0\nعدّ: 1\nعدّ: 2\nرقم: 1\nرقم: 3\nجذر 25 = 5.0\n2 أس 10 = 1024\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "examples/قاعدة_بيانات.arab",
+    "method": "actual CLI subprocess",
+    "expected": {
+      "exit": 0
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "الطالب: خالد - العمر: 20\nالطالب: سارة - العمر: 19\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "examples/مرحبا.arab",
+    "method": "actual CLI subprocess",
+    "expected": {
+      "exit": 0
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "السلام عليكم\nأهلاً بك يا أحمد\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "examples/مكتبات_عالمية.arab",
+    "method": "actual CLI subprocess",
+    "expected": {
+      "exit": 0
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "المتوسط: 2.5\nالمجموع: 10.0\nالأكبر: 4.0\nمجموع الأعمار: 39.0\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "examples/مكتبة_الإحصاء.arab",
+    "method": "actual CLI subprocess",
+    "expected": {
+      "exit": 0
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "6\n5.0\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "examples/ملفات.arab",
+    "method": "actual CLI subprocess",
+    "expected": {
+      "exit": 0
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "محتوى الملف:\nمرحبا من لغة عرب\nسطر ثانٍ\nالملف موجود: True\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "examples/وحدات/الرئيسي.arab",
+    "method": "actual CLI subprocess",
+    "expected": {
+      "exit": 0
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "18\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "examples/وحدات/حساب.arab",
+    "method": "actual CLI subprocess",
+    "expected": {
+      "exit": 0
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "docs/GUIDE_AR.md block 1",
+    "method": "actual CLI subprocess",
+    "expected": {
+      "exit": 0
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "ما اسمك؟ مرحباً يا ٥\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "docs/GUIDE_AR.md block 2",
+    "method": "actual CLI subprocess",
+    "expected": {
+      "exit": 0
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "9.0 120\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "docs/GUIDE_AR.md block 3",
+    "method": "actual CLI subprocess",
+    "expected": {
+      "exit": 0
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "{\"اسم\": \"عرب\"}\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "docs/GUIDE_AR.md block 4",
+    "method": "actual CLI subprocess",
+    "expected": {
+      "exit": 0
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "ما اسمك؟ مرحباً يا ٥\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "docs/GUIDE_AR.md block 5",
+    "method": "actual CLI subprocess",
+    "expected": {
+      "exit": 0
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "عرب 22 عدد منطقي\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "docs/GUIDE_AR.md block 6",
+    "method": "actual CLI subprocess",
+    "expected": {
+      "exit": 0
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "العربية English 123 ١٢٣ ۱۲۳ ؟ ، !\nأدخل رقماً: 6\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "docs/GUIDE_AR.md block 7",
+    "method": "actual CLI subprocess",
+    "expected": {
+      "exit": 0
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "ناجح\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "docs/GUIDE_AR.md block 8",
+    "method": "actual CLI subprocess",
+    "expected": {
+      "exit": 0
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "1\n2\n3\n1\n3\nعرب\nعرب\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "docs/GUIDE_AR.md block 9",
+    "method": "actual CLI subprocess",
+    "expected": {
+      "exit": 0
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "30\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "docs/GUIDE_AR.md block 10",
+    "method": "actual CLI subprocess",
+    "expected": {
+      "exit": 0
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "9 خالد 3\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "docs/GUIDE_AR.md block 11",
+    "method": "actual CLI subprocess",
+    "expected": {
+      "exit": 0
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "مرحباً خالد\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "docs/GUIDE_AR.md block 12",
+    "method": "actual CLI subprocess",
+    "expected": {
+      "exit": 0
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "خطأ في السطر 2: قسمة على صفر\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "docs/GUIDE_AR.md block 13",
+    "method": "actual CLI subprocess",
+    "expected": {
+      "exit": 0
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "9.0 لغة عرب\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "docs/GUIDE_EN.md block 1",
+    "method": "actual CLI subprocess",
+    "expected": {
+      "exit": 0
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "ما اسمك؟ مرحباً يا ٥\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "docs/GUIDE_EN.md block 2",
+    "method": "actual CLI subprocess",
+    "expected": {
+      "exit": 0
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "75 منطقي\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "docs/GUIDE_EN.md block 3",
+    "method": "actual CLI subprocess",
+    "expected": {
+      "exit": 0
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "ناجح\n0\n1\n2\nعرب\nعرب\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "docs/GUIDE_EN.md block 4",
+    "method": "actual CLI subprocess",
+    "expected": {
+      "exit": 0
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "16 سارة\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "docs/GUIDE_EN.md block 5",
+    "method": "actual CLI subprocess",
+    "expected": {
+      "exit": 0
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "أهلاً خالد\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "docs/GUIDE_EN.md block 6",
+    "method": "actual CLI subprocess",
+    "expected": {
+      "exit": 0
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "خطأ في السطر 2: قسمة على صفر\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "docs/GUIDE_EN.md block 7",
+    "method": "actual CLI subprocess",
+    "expected": {
+      "exit": 0
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "9.0 120\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "vscode-extension/README.md block 1",
+    "method": "actual CLI subprocess",
+    "expected": {
+      "exit": 0
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "ما اسمك؟ مرحباً يا ٥\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "vscode-extension/README.md block 2",
+    "method": "actual CLI subprocess",
+    "expected": {
+      "exit": 0
+    },
+    "actual": {
+      "exit": 0,
+      "stdout": "9.0\n",
+      "stderr": ""
+    },
+    "status": "PASS"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "ready_for_public_release": false,
+  "original_preserved": true,
+  "automated_tests_pass": true,
+  "python_independent": false,
+  "arabic_terminal_visual_acceptance": false,
+  "windows_tested": false,
+  "blocking_issues": [
+    "CPython runtime dependency",
+    "Arabic bidi/shaping in actual integrated terminal",
+    "Windows and cross-platform acceptance untested"
+  ]
+}

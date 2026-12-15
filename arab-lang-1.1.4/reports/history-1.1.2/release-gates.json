@@ -1,0 +1,16 @@
+{
+  "version": "1.1.2-preview",
+  "production_ready": false,
+  "python_independent": false,
+  "windows_tested": false,
+  "marketplace_published": false,
+  "terminal_full_rtl": false,
+  "optional_reading_panel_tested": true,
+  "tests": {
+    "اختبارات المحرك والتوزيع والمكتبات": 55,
+    "تكامل VS Code": 16,
+    "اختبارات pip الفعلية": 12,
+    "أمثلة وتوثيق": 38,
+    "حزمة Linux المعزولة": 8
+  }
+}

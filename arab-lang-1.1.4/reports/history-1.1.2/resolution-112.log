@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: real Python version and path are probed, not assumed
+ok 1 - real Python version and path are probed, not assumed
+  ---
+  duration_ms: 29.00498
+  type: 'test'
+  ...
+# Subtest: bad configured interpreter fails instead of silently choosing a different runtime
+ok 2 - bad configured interpreter fails instead of silently choosing a different runtime
+  ---
+  duration_ms: 2.02783
+  type: 'test'
+  ...
+# Subtest: command arguments cannot be injected via pythonPath
+ok 3 - command arguments cannot be injected via pythonPath
+  ---
+  duration_ms: 1.663675
+  type: 'test'
+  ...
+# Subtest: workspace virtualenv is found and actually executed
+ok 4 - workspace virtualenv is found and actually executed
+  ---
+  duration_ms: 2731.009177
+  type: 'test'
+  ...
+# Subtest: directory-to-interpreter path is platform-specific
+ok 5 - directory-to-interpreter path is platform-specific
+  ---
+  duration_ms: 0.383831
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2825.984665

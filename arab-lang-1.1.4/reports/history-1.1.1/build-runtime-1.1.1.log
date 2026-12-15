@@ -1,0 +1,83 @@
+48 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.10
+48 INFO: Python: 3.12.3
+49 INFO: Platform: Linux-6.18.15-x86_64-with-glibc2.39
+49 INFO: Python environment: /usr
+50 INFO: wrote /home/user/arab-next/runtime-build/arab.spec
+50 INFO: Removing temporary files and cleaning cache in /home/user/.cache/pyinstaller
+213 INFO: Module search paths (PYTHONPATH):
+['/home/user/arab-next/arab-lang',
+ '/usr/lib/python312.zip',
+ '/usr/lib/python3.12',
+ '/usr/lib/python3.12/lib-dynload',
+ '/usr/local/lib/python3.12/dist-packages',
+ '/usr/lib/python3/dist-packages',
+ '/home/user/arab-next/arab-lang']
+631 INFO: checking Analysis
+631 INFO: Building Analysis because Analysis-00.toc is non existent
+631 INFO: Looking for Python shared library...
+641 INFO: Using Python shared library: /lib/x86_64-linux-gnu/libpython3.12.so.1.0
+641 INFO: Running Analysis Analysis-00.toc
+641 INFO: Target bytecode optimization level: 0
+641 INFO: Initializing module dependency graph...
+642 INFO: Initializing module graph hook caches...
+649 INFO: Analyzing modules for base_library.zip ...
+1210 INFO: Processing standard module hook 'hook-heapq.py' from '/usr/local/lib/python3.12/dist-packages/PyInstaller/hooks'
+1289 INFO: Processing standard module hook 'hook-encodings.py' from '/usr/local/lib/python3.12/dist-packages/PyInstaller/hooks'
+2416 INFO: Processing standard module hook 'hook-math.py' from '/usr/local/lib/python3.12/dist-packages/PyInstaller/hooks'
+2768 INFO: Processing standard module hook 'hook-pickle.py' from '/usr/local/lib/python3.12/dist-packages/PyInstaller/hooks'
+4007 INFO: Caching module dependency graph...
+4069 INFO: Analyzing /home/user/arab-next/arab-lang/arab.py
+4171 INFO: Processing standard module hook 'hook-platform.py' from '/usr/local/lib/python3.12/dist-packages/PyInstaller/hooks'
+4191 INFO: Processing standard module hook 'hook-sysconfig.py' from '/usr/local/lib/python3.12/dist-packages/PyInstaller/hooks'
+4196 INFO: Processing pre-safe-import-module hook 'hook-packaging.py' from '/usr/local/lib/python3.12/dist-packages/PyInstaller/hooks/pre_safe_import_module'
+4197 INFO: SetuptoolsInfo: initializing cached setuptools info...
+4466 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from '/usr/local/lib/python3.12/dist-packages/PyInstaller/hooks/pre_safe_import_module'
+4673 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from '/usr/local/lib/python3.12/dist-packages/PyInstaller/hooks'
+4830 INFO: Processing standard module hook 'hook-xml.py' from '/usr/local/lib/python3.12/dist-packages/PyInstaller/hooks'
+5062 INFO: Processing standard module hook 'hook-_ctypes.py' from '/usr/local/lib/python3.12/dist-packages/PyInstaller/hooks'
+5477 INFO: Analyzing hidden import 'arab.stdlib.الرياضيات'
+5479 INFO: Analyzing hidden import 'arab.stdlib.الزمن'
+5479 INFO: Analyzing hidden import 'arab.stdlib.الشبكات'
+5637 INFO: Analyzing hidden import 'arab.stdlib.العشوائية'
+5637 INFO: Analyzing hidden import 'arab.stdlib.الملفات'
+5639 INFO: Analyzing hidden import 'arab.stdlib.النصوص'
+5641 INFO: Analyzing hidden import 'arab.stdlib.الواجهات'
+5643 INFO: Processing pre-find-module-path hook 'hook-tkinter.py' from '/usr/local/lib/python3.12/dist-packages/PyInstaller/hooks/pre_find_module_path'
+5644 INFO: TclTkInfo: initializing cached Tcl/Tk info...
+5671 WARNING: tkinter installation is broken. It will be excluded from the application
+5672 INFO: Analyzing hidden import 'arab.stdlib.قواعد_البيانات'
+5674 INFO: Processing standard module hook 'hook-sqlite3.py' from '/usr/local/lib/python3.12/dist-packages/PyInstaller/hooks'
+5813 INFO: Processing module hooks (post-graph stage)...
+5884 INFO: Performing binary vs. data reclassification (1 entries)
+5892 INFO: Looking for ctypes DLLs
+5901 INFO: Analyzing run-time hooks ...
+5903 INFO: Including run-time hook 'pyi_rth_inspect.py' from '/usr/local/lib/python3.12/dist-packages/PyInstaller/hooks/rthooks'
+5905 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from '/usr/local/lib/python3.12/dist-packages/PyInstaller/hooks/rthooks'
+5907 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from '/usr/local/lib/python3.12/dist-packages/PyInstaller/hooks/rthooks'
+5911 INFO: Creating base_library.zip...
+5926 INFO: Looking for dynamic libraries
+6104 INFO: Warnings written to /home/user/arab-next/runtime-build/temp/arab/warn-arab.txt
+6118 INFO: Graph cross-reference written to /home/user/arab-next/runtime-build/temp/arab/xref-arab.html
+6129 INFO: checking PYZ
+6129 INFO: Building PYZ because PYZ-00.toc is non existent
+6129 INFO: Building PYZ (ZlibArchive) /home/user/arab-next/runtime-build/temp/arab/PYZ-00.pyz
+6375 INFO: Building PYZ (ZlibArchive) /home/user/arab-next/runtime-build/temp/arab/PYZ-00.pyz completed successfully.
+6384 INFO: checking PKG
+6384 INFO: Building PKG because PKG-00.toc is non existent
+6384 INFO: Building PKG (CArchive) arab.pkg
+6396 INFO: Building PKG (CArchive) arab.pkg completed successfully.
+6397 INFO: Bootloader /usr/local/lib/python3.12/dist-packages/PyInstaller/bootloader/Linux-64bit-intel/run
+6397 INFO: checking EXE
+6397 INFO: Building EXE because EXE-00.toc is non existent
+6397 INFO: Building EXE from EXE-00.toc
+6397 INFO: Copying bootloader EXE to /home/user/arab-next/runtime-build/temp/arab/arab
+6398 INFO: Appending PKG archive to custom ELF section in EXE
+6408 INFO: Building EXE from EXE-00.toc completed successfully.
+6410 INFO: checking COLLECT
+6410 INFO: Building COLLECT because COLLECT-00.toc is non existent
+6410 INFO: Removing dir /home/user/arab-next/runtime-build/dist/arab
+6412 INFO: Building COLLECT COLLECT-00.toc
+6431 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+6432 INFO: Build complete! The results are available in: /home/user/arab-next/runtime-build/dist
+عرب 1.1.1-preview
+/home/user/arab-next/arab-lang/runtime/linux-x64

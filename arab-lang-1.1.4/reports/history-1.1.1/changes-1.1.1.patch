@@ -1,0 +1,1310 @@
+--- 1.1.0/.gitignore
++++ 1.1.1/.gitignore
+@@ -8,3 +8,10 @@
+ node_modules/
+ *.pem
+ *.key
++
++.arab-venv/
++.venv/
++.build-runtime/
++.test-vscode-user/
++*.pyc
++__pycache__/
+--- 1.1.0/CHANGELOG.md
++++ 1.1.1/CHANGELOG.md
+@@ -1,3 +1,20 @@
++# Changelog | سجل التغييرات
++
++## 1.1.1-preview / VSIX 1.1.1 — 2026-11-18
++- الحفاظ على المحرك والإضافة والاختبارات السابقة، ونسخة احتياطية للشيفرة قبل التغيير.
++- اكتشاف Python 3.10+ والتحقق الحقيقي من الإصدار والمسار وvenv/pip، مع منع fallback صامت للمسار المخصص التالف.
++- أمر إعداد .arab-venv وإدارة المكتبات وفحص البيئة وشريط حالة.
++- جسر بايثون: استورد، حمّل_ملف، اربط أسماء عربية، استدع بمعاملات موضعية ومسماة، وبيئة.
++- مدير PyPI فعلي عبر pip في venv: خطة، ثبت، حدث، احذف، معلومات، اعرض، تحقق؛ يحمي بيئة النظام ويسجل لقطة إصدارات.
++- فصل اعتماديات الأغلفة العلمية حسب ABI/platform؛ لا دعم وهمي لكل مكتبة.
++- شعار PNG من SVG الأصلي، galleryBanner، README ثنائي اللغة قبل التثبيت، تحسينات الترحيب وWalkthrough، وتوثيق عربي/إنجليزي شامل.
++- workflow بناء واختبار Linux/Windows ونشر preview عبر OIDC بعد تفويض مالك الحساب؛ لم ينفذ على حساب المستخدم هنا.
++- اختبارات إضافية لاستيراد Python الفعلي وalias وkwargs وملفات .py واكتشاف venv وتثبيت PyPI/حذفه.
++- قيود معلنة باقية: RTL/shaping الطرفية، Windows المحلي، النشر الحقيقي، وعدم الاستقلال عن Python.
++
++
++---
++
+ # سجل التغييرات
+ 
+ ## 1.1.0-rc.1 — 2026-11-14 (VSIX 1.1.0 prerelease)
+--- 1.1.0/README.md
++++ 1.1.1/README.md
+@@ -1,27 +1,65 @@
+-# لغة البرمجة العربية «عرب» — ARAB
++# عرب · ARAB Programming Language
+ 
+-**1.1.0-rc.1 — مرشح إصلاح هندسي، ليس إصداراً جاهزاً للنشر العام.**
+ 
+-حُفظت ملكية المشروع وملفات LICENSE كما وردت. لا يستبدل هذا المرشح المحرك من الصفر؛ يصلح Lexer/Parser/Interpreter وCLI ومدير المكتبات والإضافة الموجودة.
++**1.1.1 · PREVIEW — برمجة عربية، تشغيل تفاعلي، وتكامل Python حقيقي.**
+ 
+-- [دليل الاستخدام العربي](docs/GUIDE_AR.md)
+-- [التثبيت والتشغيل](docs/INSTALL_AR.md)
+-- [حالة الإصدار والقيود](docs/RELEASE_STATUS_AR.md)
+-- [تشخيص الأصل](reports/DIAGNOSIS_AR.md)
+-- [الطرفية والعربية](docs/TERMINAL_AR.md)
+-- [تقارير الاختبارات](reports/TEST_REPORT_AR.md)
+-- [التغييرات](CHANGELOG.md)
++عرب لغة بقواعد ومحلل ومفسّر AST خاص بها، مكتوب بـ Python. ليست محركاً مستقلاً عن CPython، ولا تحول الكلام الحر إلى برامج. راجع القيود قبل التثبيت.
+ 
+-## الحقيقة التقنية
+-هذا مفسر شجرة AST بعربية خاصة، مكتوب بـ Python، وليس محركاً مستقلاً عن CPython. الملف التنفيذي Linux x64 يضم Python داخله؛ ليس دليلاً على استقلال تقني. Windows وmacOS لهما ملفات بناء لكن لا ملفات تنفيذية جديدة معتمدة في هذه الحزمة. لا تستخدم الملفات التنفيذية القديمة من النسخة الاحتياطية على أنها مخرجات هذا الإصدار.
++## قبل التثبيت | Before installing
+ 
+-## بداية سريعة من المصدر
+-```sh
+-python3 -m pip install -r requirements.txt
+-python3 arab.py شغل examples/القواعد_الجديدة.arab
+-python3 arab.py شغل examples/برنامج_شامل.arab
+-python3 -m unittest discover -s tests -v
++| العربية | English |
++|---|---|
++| VS Code 1.80+ وفق المانيفست؛ الإصدار المختبر في التقرير | VS Code 1.80+ declared; actual test version in reports |
++| Python 3.10+ وvenv/pip للمكتبات العلمية | Python 3.10+ with venv/pip for scientific packages |
++| حزمة Linux تضم CPython كخيار احتياطي | Linux bundle embeds CPython as fallback |
++| Windows وmacOS غير معتمدين باختبار محلي شامل | Windows/macOS not locally acceptance-tested |
++| مشكلة تشكيل/اتجاه العربية في Terminal لم تُحل كلياً | Integrated Terminal Arabic shaping/RTL remains a blocker |
++| مساحة عمل موثوقة وإنترنت لتثبيت المكتبات | Trusted workspace; internet for package installation |
++
++## خطوات البداية | Quick start
++
++1. ثبّت الإضافة ثم افتح مجلد مشروع موثوق. / Install, then open a trusted project folder.
++2. شغّل **لغة عرب: إعداد بيئة Python**؛ ينشئ `.arab-venv` ويتحقق من البيئة. / Create and verify an isolated environment.
++3. أنشئ واحفظ `hello.arab`، ثم اضغط ▷ في شريط المحرر. / Save a file and press Run.
++4. أدخل إجاباتك في **Terminal**، وليس Output. / Input/output use a real integrated Task Terminal.
++
++```arab
++اجعل الاسم = اسأل("ما اسمك؟ ")
++اطبع("مرحباً يا", الاسم)
+ ```
+-أو استخدم bin/arab إن كانت حزمة النظام موجودة. في VS Code ثبّت ملف VSIX من مجلد release وافتح ملف .arab ثم اضغط ▷. صفحة الترحيب متاحة بأمر «لغة عرب: مرحباً بك في عرب».
+ 
+-لا تحذف ملفاتك السابقة: الأرشيف الأصلي الكامل موجود في backups مع بصمته، ولا يُثبت كمحرك نشط. ملفات build/cache القديمة مستبعدة من التوزيع النشط، وليست وظائف محذوفة.
++## تكامل فعلي | Actual interoperability
++
++```arab
++استورد بايثون باسم ب
++اجعل ر = ب.اربط(ب.استورد("math")، {"جذر": "sqrt"})
++اطبع(ر.جذر(٨١))
++```
++
++يعيد `9.0` من math.sqrt الحقيقي. لا يُعلن دعم API لم تُنفذ. / Calls real Python math.sqrt; no fabricated output.
++
++## المكتبات قبل تثبيتها | Understand libraries first
++
++أمر **إدارة المكتبات بالعربية** يعرض الوظيفة والمتطلبات ثم معلومات/تثبيت/تحديث/حذف. NumPy للمصفوفات، Pandas للجداول، Matplotlib لرسوم PNG، Pillow للصور، scikit-learn للانحدار الخطي، والإحصاء مصدر عرب بلا اعتماديات. تحتاج العلمية Python افتراضياً؛ الحزمة frozen ليست بيئة pip.
++
++The library picker describes each wrapper before installation. General PyPI management uses the selected venv and real pip, not a simulated registry. Compatibility with every third-party package is **not** claimed.
++
++## التعليم والتوثيق | Documentation
++
++- [الدليل العربي الكامل](docs/GUIDE_AR.md)
++- [Complete English guide](docs/GUIDE_EN.md)
++- [مرجع عربي وإنجليزي في ملف واحد](docs/GUIDE_BILINGUAL.md)
++- [النشر والتحديث / Publishing & updates](docs/PUBLISH_AR_EN.md)
++- [حالة الإصدار والقيود / Release status](docs/RELEASE_STATUS_AR.md)
++
++بعد التثبيت تظهر صفحة عربية بتصميم RTL، أزرار البداية والبيئة والمكتبات، وWalkthrough. لا يمكن للإضافة تنفيذ إشعار قبل تثبيتها؛ هذه الصفحة هي تعليمات ما قبل التثبيت. لا تغيّر الإضافة خلفية المحرر العامة أو خط الطرفية دون إذن.
++
++## التحديث والأمان | Updates & safety
++
++الهوية محفوظة `KhalidSalman.arab-lang`. لا يحدث نشر دون تفويض الناشر، ولا يُضمن وصول preview تلقائياً لجميع المستخدمين. البرامج والمكتبات تعمل بصلاحياتك؛ ليست sandbox. لا تثبيت صامت لمكتبات ولا telemetry في صفحة الترحيب.
++
++Publisher authorization, a higher published version, channel and user auto-update settings govern updates. This candidate has **not been published** by this session. Original ownership and LICENSE remain unchanged. Third-party projects retain their licenses.
++
++
++## Source build
++`python -m pip install -r requirements-build.txt` → `python tools/build_runtime.py` → `python tools/sync_extension.py`. Then `npm ci` and `npm run package -- --out ../release/arab-lang-1.1.1.vsix` in vscode-extension.
+--- 1.1.0/README_EN.md
++++ 1.1.1/README_EN.md
+@@ -1,3 +1,147 @@
+-# ARAB 1.1.0-rc.1
++# ARAB Programming Language — Complete User & Maintainer Guide
+ 
+-Engineering candidate, NOT a production-ready independent runtime. The original AST interpreter is written in Python. The Linux bundle embeds CPython. Windows is untested and terminal Arabic bidi/shaping remains a release blocker. Read docs/RELEASE_STATUS_AR.md and reports/TEST_REPORT_AR.md. Original ownership and LICENSE are preserved.
++**1.1.1 preview.** ARAB retains its existing lexer, parser, AST interpreter, library wrappers, terminal execution and tests. Its interpreter is implemented in Python. It is not a Python-independent native VM, and it does not turn arbitrary Arabic prose into working code. This update explicitly improves real Python integration.
++
++## 1. Before installation
++VS Code displays the extension README on its details page before installation. Extension code cannot run a custom notification before it is installed. The manifest provides the original logo rendered as a 256px PNG and a dark green gallery banner. The extension does not replace the editor wallpaper or change global terminal fonts.
++
++Requirements: VS Code >=1.80 as declared; the actual tested version is recorded in reports. Python >=3.10, venv, pip and an internet connection are needed for optional scientific/PyPI packages. A Linux x64 CPython bundle is available as a fallback, not as a Python-independent runtime. Other platforms require a suitable Python until platform bundles have been built and verified. Microsoft’s Python extension is optional.
++
++## 2. Installation and first run
++Open Extensions → More Actions → Install from VSIX. Select `arab-lang-1.1.1.vsix`. Open a trusted project folder. Run `لغة عرب: إعداد بيئة Python`. The command discovers a real interpreter, creates `.arab-venv`, verifies that the interpreter is a virtualenv with pip, and selects it in project settings. Missing Python opens the official python.org page; the extension does not falsely report installation. Some Linux distributions require `python3-venv` first.
++
++Create and save `hello.arab`. Press the editor’s Run triangle. A genuine integrated **Task Terminal** runs the interpreter with separate process arguments, with stdin, stdout and stderr attached. Type answers and press Enter. A new terminal is used per run so a second command cannot be mistaken for data expected by a running program. Completed output remains visible. Ctrl+C stops the process. Output Channel contains extension diagnostics only.
++
++```arab
++اجعل الاسم = اسأل("ما اسمك؟ ")
++اطبع("مرحباً يا", الاسم)
++```
++
++## 3. Runtime selection and environment inspection
++`arab.executablePath` selects an explicit executable. Otherwise a configured `arab.pythonPath` is verified using a real Python JSON probe; a broken configured path is reported, not silently ignored. Optional `python.defaultInterpreterPath`, project `.arab-venv`, `.venv`, `venv`, Windows `py -3` / `python`, or Unix `python3` are considered. Auto prefers Python then a platform bundle. Python mode requires Python. Bundled mode requires a matching platform bundle. `arab.enginePath` selects a source entry point with Python.
++
++Use the environment command/status bar or `python arab.py بيئة` to inspect the actual executable and version. Paths are passed as process arguments, not shell command strings. Workspace trust is required. Settings never grant sandbox isolation: running ARAB/Python code can read files and use the network as your user.
++
++## 4. Creating a project and CLI
++From the source root: `python -m pip install -r requirements.txt`, then `python arab.py أنشئ my_project`. Existing directories are never overwritten. Run `python arab.py شغل my_project/الرئيسي.arab`. When a launcher is installed, `arab` replaces `python arab.py`. File suffix `.arab` is primary; `.يمن` and `.خالد` remain supported. `افحص path` performs syntax/context checks; `افحص -` reads unsaved source from stdin and reports JSON with meaningful exit codes. It is not a runtime proof. `تفاعلي` starts the line/block REPL; an empty line submits a block and `خروج` exits.
++
++## 5. Syntax, names, numbers, data types
++Blocks are indented four spaces and introduced by `:`. `#` starts a comment outside strings. Identifiers support Arabic/Latin letters and combining marks. UTF-8 source may have a BOM. Western, Arabic-Indic and Eastern Arabic-Indic digits are accepted, including the Arabic decimal separator `٫`. Comma `،` is accepted as a delimiter. Strings support basic escapes. Number, text, boolean, empty value, list, dictionary, function, class, object and module are supported; this is not a Python syntax superset.
++
++```arab
++اجعل السعر = ٢٥
++اجعل الكمية = ۳
++اجعل صالح = صحيح
++اجعل لا_شيء = فارغ
++اطبع(السعر * الكمية، نوع(صالح))
++```
++
++`اجعل` is optional for assignment. Functions have lexical closures and local assignment; there is no global declaration. Some printed booleans/containers retain Python’s representation (True/False), a documented limitation.
++
++## 6. Operators, conditions and loops
++Arithmetic: + - * / % and ** or أس. Power associates right: `2 أس 3 أس 2` is 512. Unary minus binds tighter in the current grammar: `-2 أس 2` is 4; use parentheses. Comparisons: == != < > <= >=. Logic: و / أو / ليس, with short-circuit evaluation. Do not rely on Python-style chained comparisons: write `١ < س و س < ١٠`.
++
++```arab
++اجعل الدرجة = ٨٥
++إذا الدرجة >= ٥٠:
++    اطبع("ناجح")
++وإلا:
++    اطبع("حاول ثانية")
++لكل رقم في مدى(٣):
++    اطبع(رقم)
++كرر ٢ مرات:
++    اطبع("عرب")
++```
++
++`طالما` is while, `توقف` is break, `تابع` is continue. `مدى` excludes its upper bound. Loop control outside a loop and return outside a function are rejected before execution.
++
++## 7. Functions, lists, dictionaries and classes
++```arab
++دالة مربع(س):
++    أرجع س * س
++اجعل قيم = [١، ٢، ٣]
++قيم[٠] = مربع(٤)
++اجعل شخص = {"اسم": "خالد"}
++شخص["اسم"] = "سارة"
++اطبع(قيم[٠]، شخص["اسم"])
++```
++
++Functions check positional arity and support recursion/closures. ARAB functions do not yet support keyword/default arguments, async or decorators. Lists and dictionaries support indexing/assignment; there are no slices or comprehensions.
++
++```arab
++صنف طالب:
++    دالة بناء(ذات، اسم):
++        ذات.اسم = اسم
++    دالة تحية(ذات):
++        أرجع "أهلاً " + ذات.اسم
++اجعل ط = طالب("خالد")
++اطبع(ط.تحية())
++```
++
++`بناء` is the constructor. A class without a constructor rejects arguments. Inheritance/private/properties are not part of the current grammar.
++
++## 8. Error handling and local modules
++```arab
++حاول:
++    اطبع(١ / ٠)
++التقط رسالة:
++    اطبع(رسالة)
++```
++
++Runtime errors include line information and are displayed in Terminal. Unsaved syntax errors are shown in Problems. Missing stdin is an error rather than a fabricated empty answer. Missing files, bad UTF-8, division by zero and unknown names are not hidden.
++
++`استورد حساب` loads adjacent `حساب.arab`. Public top-level names are exported implicitly; there is no export keyword. Imports are cached within an interpreter session and cycles are rejected. Standard modules and installed wrapper names take precedence over local source. Do not import untrusted code.
++
++## 9. Standard libraries and optional wrappers
++Standard modules: الرياضيات (math), النصوص (text), الملفات (UTF-8 filesystem operations), الزمن (date/time), العشوائية (random), الشبكات (HTTP/JSON), قواعد_البيانات (SQLite), الواجهات (optional Tk GUI), and بايثون (explicit Python bridge). GUI needs Tk and a display and is not included in this Linux bundle. Network calls need connectivity and have timeouts. Use SQLite parameter binding rather than string-built SQL.
++
++Optional Arabic wrappers: مكتبة_المصفوفات → NumPy; مكتبة_البيانات → Pandas; مكتبة_الرسوم → Matplotlib/Agg PNG output; مكتبة_الصور → Pillow; مكتبة_التعلم → scikit-learn linear regression. These are real Python integrations, not native ARAB implementations of those projects. Only tested operations are claimed. مكتبة_الإحصاء is ARAB source providing sum/average with no external dependencies.
++
++Use the library command to see descriptions **before installing**. The registry ships with the engine; it is not a hosted global package registry. Wrapper commands:
++
++```sh
++python arab.py اعرض المكتبات
++python arab.py معلومات مكتبة مكتبة_المصفوفات
++python arab.py ثبت مكتبة مكتبة_المصفوفات
++python arab.py تحقق من المكتبات
++python arab.py حدث مكتبة مكتبة_المصفوفات
++python arab.py احذف مكتبة مكتبة_المصفوفات
++```
++
++The wrapper manager records versions and source SHA-256, validates imports and rolls back the wrapper on failure. Optional dependency targets are separated by Python ABI/platform. It does not provide cross-process transactional installs or a general-purpose solver. Wrapper deletion leaves shared dependencies intact. Scientific installs through the embedded executable are explicitly rejected; select source Python.
++
++## 10. Real Python interoperability
++```arab
++استورد بايثون باسم ب
++اجعل ر = ب.اربط(ب.استورد("math")، {"جذر": "sqrt"، "عاملي": "factorial"})
++اطبع(ر.جذر(٨١)، ر.عاملي(٥))
++```
++
++The actual result is 9.0 and 120. `اربط` validates that real attributes exist; it never invents a function. `ب.استدع(module, "function", [args], {keyword_args})` supports named Python arguments through a dictionary. `ب.حمّل_ملف("trusted.py")` loads an explicit trusted file. Modules must be installed in the selected runtime. Python exceptions become ARAB runtime errors. No arbitrary prose translation or universal package compatibility is promised.
++
++## 11. Real PyPI packages with Arabic commands
++Use the selected venv interpreter (`.arab-venv/Scripts/python.exe` on Windows or `.arab-venv/bin/python` on Unix) from the source root. The placeholder `python` below means that interpreter, not a different system installation:
++
++```sh
++python arab.py بايثون خطة "colorama==0.4.6"
++python arab.py بايثون ثبت "colorama==0.4.6"
++python arab.py بايثون معلومات colorama
++python arab.py بايثون حدث "colorama==0.4.6"
++python arab.py بايثون تحقق
++python arab.py بايثون احذف colorama
++```
++
++The plan uses pip --dry-run. Installation/update/removal use real pip and its resolver; pip check runs after changes. System-environment mutation, arbitrary pip flags and direct URL requirements are rejected. `arab-python-lock.json` inside the venv is a version snapshot, **not a hash-pinned reproducible lockfile**. A failed post-install check may leave a changed environment; pip operations are not advertised as atomic. Recreate the venv if needed. Updating an exact pin retains that version; request a newer pin or range to change it. Internet, PyPI availability, OS/architecture and third-party licenses still apply. This is not proof that every PyPI library works.
++
++## 12. Terminal Unicode, fonts and platform limits
++Streams use strict UTF-8; Windows console codepages are requested at runtime. Tests cover actual mixed Arabic/English and three digit sets, stdin and errors. Copy/clipboard matching proves characters, not glyph shaping. **The xterm-based integrated terminal still has an Arabic shaping/RTL acceptance issue observed in screenshots.** Choosing a font alone is not a proven fix. The extension does not reverse text or emit presentation-form substitutions. Windows Terminal/PowerShell/cmd have not been executed locally in this environment. No universal visual guarantee is made.
++
++## 13. Windows, Linux and uninstall
++See INSTALL_AR.md for user-local scripts. Linux bundle embeds CPython and is tied to the documented build platform/glibc. Windows PowerShell installer adjusts user PATH without overwriting machine PATH and provides removal, but has not been executed on Windows here. A Windows CI job builds/tests when run in the owner's repository; the presence of that workflow is not a test result. Generic source Python is the fallback on other platforms. Never use an archived old exe as the new runtime.
++
++## 14. Publishing, updates and troubleshooting
++The publisher/name stays `KhalidSalman.arab-lang`. Marketplace requires a real publisher account and authorized publishing; no archive can publish itself without permission. The version is higher than the local previous candidate, but the owner must check the actual highest Marketplace version. This build is pre-release. Existing stable users do not all automatically opt into a preview. Automatic updates depend on same identity, a published higher version, channel selection, user auto-update settings and connectivity. See PUBLISH_AR_EN.md. No live Marketplace publication has occurred here.
++
++If no output appears, focus the new Terminal and check whether اسأل is waiting for input. If Python fails, run the environment/setup commands and inspect the exact path. If pip is refused, use a venv. If imports fail, inspect the selected interpreter and installed distributions; do not install into another Python. If letters are disconnected but copying gives correct text, do not apply an encoding conversion: investigate the renderer's shaping/bidi limitation. All blocked acceptance checks remain in RELEASE_STATUS_AR.md.
++
++Original ownership and LICENSE are preserved exactly. CPython and third-party libraries keep their own licenses; see THIRD_PARTY_NOTICES.md. Tests/logs and versioned backups are included. No telemetry is added by ARAB's welcome page. Review any code before granting workspace trust.
+--- 1.1.0/THIRD_PARTY_NOTICES.md
++++ 1.1.1/THIRD_PARTY_NOTICES.md
+@@ -12,3 +12,7 @@
+ - أي ملفات ثنائية تاريخية داخل backups/original.rar غير معتمدة وغير مُثبتة تلقائياً؛ بقيت نسخة خاصة لصاحب المشروع كما زوّدنا بها، ولا تعني الموافقة على إعادة نشرها للعالم دون تدقيق.
+ 
+ هذا جرد تقني وليس رأياً قانونياً أو اعتماداً نهائياً لتراخيص كل مكوّن عابر؛ مراجعة نشر مستقلة مطلوبة قبل الإطلاق العام.
++
++
++## 1.1.1 Python integration
++The new bridge imports user-installed Python modules; it does not copy or relicense all of PyPI. Users must review third-party licenses before distribution. The icon PNG is a rasterization of the project's existing SVG, not a new ownership claim. Build tools and GitHub Actions are not runtime guarantees.
+--- 1.1.0/arab/__init__.py
++++ 1.1.1/arab/__init__.py
+@@ -1,3 +1,3 @@
+ # -*- coding: utf-8 -*-
+ # لغة عرب — لغة برمجة عربية مستقلة
+-__نسخة__ = "1.1.0-rc.1"
++__نسخة__ = "1.1.1-preview"
+--- 1.1.0/arab/cli.py
++++ 1.1.1/arab/cli.py
+@@ -7,7 +7,7 @@
+ 
+ from arab.interpreter import مفسر, خطأ_تشغيل, إشارة_أرجع
+ 
+-النسخة = '1.1.0-rc.1'
++النسخة = '1.1.1-preview'
+ 
+ مساعدة = (
+     'عرب — لغة برمجة عربية — محرك CPython (الإصدار ' + النسخة + ')\n'
+@@ -26,6 +26,13 @@
+     '  عرب معلومات المكتبة <الاسم>     تفاصيل مكتبة\n'
+     '  عرب تحقق من المكتبات            فحص سلامة المكتبات المثبتة\n'
+     '\n'
++    '== تكامل Python ==\n'
++    '  عرب بايثون خطة <حزمة>           معاينة خطة pip دون تثبيت\n'
++    '  عرب بايثون ثبت <حزمة==إصدار>    تثبيت حزمة حقيقية داخل venv\n'
++    '  عرب بايثون حدث <حزمة>           تحديث حزمة داخل venv\n'
++    '  عرب بايثون احذف <حزمة>          إزالة حزمة داخل venv\n'
++    '  عرب بايثون تحقق                 تشغيل pip check\n'
++    '  عرب بيئة                        تقرير بيئة التشغيل\n'
+     '== عام ==\n'
+     '  عرب اعرض الإصدار                رقم إصدار اللغة\n'
+     '  عرب ساعدني                      هذه الرسالة\n'
+@@ -154,6 +161,16 @@
+         print(مساعدة)
+         return 0
+     أمر = وسائط[0]
++    if أمر == 'بايثون':
++        from arab.python_packages import main as python_main
++        return python_main(وسائط[1:])
++    if أمر == 'بيئة':
++        from arab.stdlib.بايثون import بيئة
++        info = بيئة()
++        info['المجلد'] = os.getcwd()
++        info['مدير_الحزم'] = 'python -m pip داخل venv، أو أغلفة عرب عبر ثبت مكتبة'
++        print(json.dumps(info, ensure_ascii=False, indent=2))
++        return 0
+ 
+     if أمر == 'نسخة' or (أمر == 'اعرض' and len(وسائط) >= 2 and وسائط[1] == 'الإصدار'):
+         print('عرب ' + النسخة)
+--- 1.1.0/arab/interpreter.py
++++ 1.1.1/arab/interpreter.py
+@@ -320,7 +320,7 @@
+         اسم_بديل = عقدة[4] if len(عقدة) > 4 else None
+         وحدة = None
+         local = self.module_dir / (مكتبة + '.arab')
+-        standard = {'الرياضيات','الزمن','الملفات','النصوص','العشوائية','الشبكات','الواجهات','قواعد_البيانات'}
++        standard = {'الرياضيات','الزمن','الملفات','النصوص','العشوائية','الشبكات','الواجهات','قواعد_البيانات','بايثون'}
+         from arab import pkm
+         if مكتبة not in standard and not pkm.مثبتة(مكتبة) and local.is_file():
+             resolved = str(local.resolve())
+--- 1.1.0/arab/pkm.py
++++ 1.1.1/arab/pkm.py
+@@ -9,13 +9,16 @@
+ import tempfile
+ import shutil
+ import hashlib
++import platform
++import sysconfig
+ from importlib import metadata
+ from packaging.specifiers import SpecifierSet
+ from pathlib import Path
+ 
+ بيت_عرب = os.environ.get('ARAB_HOME') or os.path.join(os.path.expanduser('~'), '.عرب')
+ مجلد_المكتبات = os.path.join(بيت_عرب, 'مكتبات')
+-مجلد_الاعتماديات = os.path.join(بيت_عرب, 'dependencies')
++بصمة_البيئة = hashlib.sha256(os.path.realpath(sys.prefix).encode('utf-8')).hexdigest()[:12]
++مجلد_الاعتماديات = os.path.join(بيت_عرب, 'dependencies', sys.implementation.cache_tag + '-' + sysconfig.get_platform() + '-' + بصمة_البيئة)
+ if مجلد_الاعتماديات not in sys.path:
+     sys.path.insert(0, مجلد_الاعتماديات)
+ DISTRIBUTIONS = {
+@@ -278,8 +281,12 @@
+             return 1
+         specs=[DISTRIBUTIONS[x][0] + DISTRIBUTIONS[x][1] for x in ناقصة]
+         print('تثبيت اعتماديات اختيارية معزولة: ' + '، '.join(specs))
+-        result=subprocess.run([sys.executable,'-m','pip','install','--disable-pip-version-check',
+-            '--no-input','--target',مجلد_الاعتماديات,'--upgrade',*specs])
++        pip_args = [sys.executable,'-m','pip','install','--disable-pip-version-check','--no-input','--upgrade']
++        # venv installs must land in the selected environment, not a shared target
++        # shadowing another environment's scientific packages.
++        if sys.prefix == sys.base_prefix:
++            pip_args.extend(['--target', مجلد_الاعتماديات])
++        result=subprocess.run([*pip_args,*specs])
+         if result.returncode:
+             print('فشل تثبيت الاعتماديات؛ لم تتغير المكتبة.')
+             return 1
+--- 1.1.0/docs/GUIDE_AR.md
++++ 1.1.1/docs/GUIDE_AR.md
+@@ -1,13 +1,89 @@
++# عرب 1.1.1-preview — تكامل Python الحقيقي
++
++هذه الإضافة لغة برمجة عربية بقواعد Lexer/Parser/AST موجودة، ومفسّرها مكتوب بـ Python. ليست ترجمة عشوائية للكلمات، وليست محركاً مستقلاً عن CPython. طلب هذا الإصدار يركز على التكامل الحقيقي مع Python؛ لم يتحقق مطلب المحرك المستقل السابق.
++
++## تعليمات قبل التثبيت
++واجهة ما قبل التثبيت هي صفحة Marketplace التي تعرض README، وليست نافذة تنفذ كود الإضافة قبل إذن التثبيت. الشعار الأصلي صار PNG مناسباً لصفحة الإضافة، وgalleryBanner يحدد خلفية رأس الصفحة؛ لا يغيّر خلفية VS Code العامة أو ملفات المستخدم.
++
++**المتطلبات:** VS Code 1.80+ وفق المانيفست (اختبارنا الفعلي حسب التقرير)، Python 3.10+ للتكامل العلمي، venv وpip، وإنترنت لتنزيل الاعتماديات. توجد حزمة Linux x64 تضم CPython كخيار احتياطي، لكنها ليست مستقلة تقنياً. لا تتوفر حزمة Windows مبنية ومختبرة محلياً لهذا الإصدار. إضافة Microsoft Python اختيارية وليست شرط تشغيل.
++
++## خطوات المستخدم الجديد
++1. ثبّت VSIX من Extensions → ⋯ → Install from VSIX. اسم الإضافة الدائم `KhalidSalman.arab-lang`؛ الحفاظ عليه ضروري كي يصبح الإصدار تحديثاً لنفس الإضافة.
++2. افتح مجلد مشروع تثق به. Workspace Trust شرط لتشغيل أي كود أو إنشاء بيئة.
++3. نفّذ «لغة عرب: إعداد بيئة Python». إذا لم يوجد مفسّر 3.10+، يوجّهك إلى https://www.python.org/downloads/؛ لا يدعي أنه ثبّته تلقائياً.
++4. ينشئ الإعداد `.arab-venv` داخل المشروع، ثم يتحقق من Python وvenv وpip ويكتب المسار إلى إعدادات هذا المشروع فقط. في بعض Linux يلزم تثبيت python3-venv مسبقاً؛ فشل المهمة يظهر في Terminal ولا يُخفى.
++5. أنشئ ملفاً باسم `مرحبا.arab` من زر الصفحة أو File → New، واحفظه.
++6. اكتب البرنامج واضغط ▷ أعلى المحرر. تظهر Terminal فعلية، أدخل اسمك ثم Enter.
++
++```arab
++اجعل الاسم = اسأل("ما اسمك؟ ")
++اطبع("مرحباً يا", الاسم)
++```
++
++## كيف يختار المحرك
++مسار executable صريح له الأولوية. بعده يتحقق من Python المخصص (خطؤه لا يُخفى بالانتقال لمحرك آخر)، ثم إعداد python.defaultInterpreterPath الاختياري، و`.arab-venv` ثم `.venv` ثم `venv`، ثم Python/py في النظام. auto يفضّل Python، ثم الحزمة التنفيذية إن وجدت؛ python يرفض العمل دون Python صالح؛ bundled يختار الحزمة المناسبة فقط. إعداد enginePath يستخدم مصدر محرك صريح مع Python؛ لا تنفذ الإضافة سلسلة shell من إعداد pythonPath.
++أمر «إظهار بيئة التشغيل» يعرض المسار الحقيقي والإصدار وvenv/pip. يظهر نوع البيئة في شريط الحالة. لا تعد الإضافة PATH المستخدم أو خطه أو ملفات PowerShell العامة دون إذنه.
++
++## واجهة Python بالعربية
++```arab
++استورد بايثون باسم ب
++اجعل ر = ب.اربط(ب.استورد("math")، {"جذر": "sqrt"، "عاملي": "factorial"})
++اطبع(ر.جذر(٨١)، ر.عاملي(٥))
++```
++الناتج الحقيقي `9.0 120`. اربط يتحقق من وجود الأعضاء، ولا يختلق الدوال. الاستيراد يستخدم البيئة المختارة نفسها؛ مكتبة غير مثبتة أو دالة غير موجودة تعطي خطأ.
++
++```arab
++استورد بايثون باسم ب
++اجعل ج = ب.استورد("json")
++اطبع(ب.استدع(ج، "dumps"، [{"اسم": "عرب"}]، {"ensure_ascii": خطأ}))
++```
++استدع يقبل الكائن ثم اسم الدالة، ثم قائمة معاملات موضعية وقاموس معاملات مسماة. يمكن تحميل ملف موثوق بـ `ب.حمّل_ملف("دوال.py")` واستدعاء دواله. هذه ليست sandbox؛ الملف والمكتبات يملكان صلاحيات المستخدم. لا يُسمح بأن تتحول أي عبارة عربية حرة إلى API تلقائي غير موجود. لا تدّع الإضافة ترجمة لغوية شاملة لكل مكتبة.
++
++## إدارة المكتبات قبل التثبيت وأثناءه
++الأمر «إدارة المكتبات بالعربية» يعرض وصف كل غلاف، ثم يتيح معلومات/ثبت/حدث/احذف. اختر معلومات أولاً لفهم المتطلبات. العلمية تتطلب venv من المصدر، ولا يُنفذ pip عبر محرك frozen.
++
++| المكتبة | الوظيفة الحقيقية | الاعتماد |
++|---|---|---|
++| مكتبة_الإحصاء | مجموع ومتوسط | مصدر عرب مضمّن بالسجل |
++| مكتبة_المصفوفات | مصفوفات وجبر خطي | NumPy |
++| مكتبة_البيانات | جداول وCSV | Pandas |
++| مكتبة_الرسوم | حفظ رسوم PNG | Matplotlib بوضع Agg |
++| مكتبة_الصور | فتح وتحويل وحفظ صور | Pillow |
++| مكتبة_التعلم | نموذج انحدار خطي | scikit-learn وNumPy |
++
++لتثبيت حزم Python عامة استخدم مفسّر `.arab-venv`، لا Python آخر. في Windows: `.arab-venv\Scripts\python.exe arab.py ...`؛ Linux/macOS: `.arab-venv/bin/python arab.py ...`. `arab.py` في جذر المصدر؛ في الإضافة مصدره المضمّن. إدارة الحزم تُشغّل pip الحقيقي، وليست نتائج ثابتة:
++
++```sh
++python arab.py بايثون خطة "colorama==0.4.6"
++python arab.py بايثون ثبت "colorama==0.4.6"
++python arab.py بايثون معلومات colorama
++python arab.py بايثون حدث "colorama==0.4.6"
++python arab.py بايثون تحقق
++python arab.py بايثون احذف colorama
++```
++المقصود بـ python هنا مفسّر venv المختار. يرفض المدير تغيير حزم النظام، وروابط URL وخيارات pip الممررة كأسماء حزم. pip يحل الاعتماديات ويختار إصدارات متوافقة، ويُشغّل pip check بعد أي تغيير ثم يسجل `arab-python-lock.json` داخل venv. هذا **لقطة إصدارات** لا ملف reproducible hash-lock؛ ليست عمليات pip ذرية ولا نضمن rollback للاعتماديات بعد فشل check. أعد إنشاء venv عند الحاجة. update المحدد بنفس `==` يثبت الإصدار نفسه؛ لتحديث جديد اطلب مجالاً أو اسماً بلا pin. إزالة غلاف عرب لا تحذف اعتماديات مشتركة. الأغلفة المخصصة ما زال سجلها محلياً وليست registry عالمية.
++
++## الإخراج العربي والأنظمة
++UTF-8 والإدخال والأخطاء تُختبر فعلياً. سلامة البايتات لا تعني سلامة تشكيل الحروف واتجاه RTL داخل xterm.js. هذا عائق قبول بصري ما زال قائماً؛ الخط والـ encoding لا يضمنان إصلاحه. لا نقلب النصوص أو نبدل الحروف بمحارف عرض مزيفة. Windows Terminal وPowerShell وcmd لم تُختبر محلياً هنا. ملفات Windows وworkflow اختبارات موجودة لكنها ليست نتائج تشغيل على Windows.
++
++## التحديث والنشر
++النسخة الرقمية للإضافة 1.1.1 ومعلمة preview/pre-release. تتطلب هوية الناشر وملكيته؛ لا يستطيع ملف ZIP أو VSIX رفع نفسه دون تفويض. README هو شرح ما قبل التثبيت، والـ Webview والـ Walkthrough بعد التثبيت. لا تُضمن التحديثات لكل الناس: يلزم نفس هوية الإضافة وإصدار أعلى منشور، واتصال Marketplace وإعداد auto-update، وقناة preview المناسبة. انظر PUBLISH_AR_EN.md. لم يحدث نشر إلى حسابك من هذه الجلسة.
++
++
++---
++
++# مرجع القواعد والمكتبات السابق المحدّث
++
+ # دليل لغة البرمجة العربية «عرب» ARAB
+ 
+-الإصدار 1.1.0-rc.1 — مرشح هندسي، غير معتمد للنشر العام.
++الإصدار 1.1.1-preview — مرشح هندسي، غير معتمد للنشر العام.
+ 
+ ## 1. ما هي عرب وكيف تعمل؟
+ عرب لغة ذات كلمات عربية ومحلل معجمي Lexer ومحلل نحوي Parser ينتج AST ينفذها Interpreter الخاص بالمشروع. ليست أداة استبدال كلمات ثم تشغيل Python eval، لكن المفسر الحالي نفسه مكتوب بـ Python ويستخدم CPython ومكتباته. لذلك الاستقلال عن Python غير محقق. لا يصح تسويق هذا الإصدار محركاً مستقلاً، حتى عندما يعمل الملف التنفيذي المجمّع دون Python مثبت في النظام.
+ 
+ ## 2. المتطلبات والتثبيت
+ من المصدر: Python 3.10 أو أحدث، و`python3 -m pip install -r requirements.txt`. في Windows استبدل python3 بـ python أو py -3. الحزمة التنفيذية Linux x64 تضم CPython ولا تحتاج تثبيته منفصلاً، لكنها بُنيت على Ubuntu 24.04/glibc 2.39 وليست ضماناً للتوافق مع توزيعات أقدم. انظر INSTALL_AR.md وRELEASE_STATUS_AR.md.
+-تثبيت VSIX: Extensions ثم قائمة ⋯ ثم Install from VSIX. أو `code --install-extension arab-lang-1.1.0-rc.1.vsix`. قد يتطلب الأمر إزالة إصدار مسبق يحمل هوية مختلفة؛ لا تحذف إعداداتك قبل أخذ نسخة.
++تثبيت VSIX: Extensions ثم قائمة ⋯ ثم Install from VSIX. أو `code --install-extension arab-lang-1.1.1-preview.vsix`. قد يتطلب الأمر إزالة إصدار مسبق يحمل هوية مختلفة؛ لا تحذف إعداداتك قبل أخذ نسخة.
+ في الأنظمة التي لا تضم الحزمة محركاً مناسباً تستخدم الإضافة Python من المصدر المضمّن؛ إن لم يوجد Python يجب أن يعرض النظام فشل إنشاء العملية، ولا يوجد محرك مستقل بديل ضمن هذا المرشح.
+ 
+ ## 3. إنشاء مشروع وملف
+@@ -153,3 +229,8 @@
+ - محرك قديم: arab.executablePath المخصص له الأولوية، ثم arab.enginePath، ثم الحزمة المناسبة، ثم المصدر المضمّن. لا تختَر ملفات exe السابقة واعتبرها جديدة.
+ - العمليات لا تُعزل عن ملفاتك أو شبكتك؛ لا تشغّل كوداً مجهولاً، ولا تمنح workspace trust لمصدر غير موثوق.
+ المصدر الأصلي المسجل في المشروع: https://github.com/khalidsalman7140-oss/arab-lang . المساعدة: https://github.com/khalidsalman7140-oss/arab-lang/issues . هذه روابط المشروع الأصلية وليست إعلان نشر هذا المرشح أو ضمان توفر المستودع.
++
++
++## عزل اعتماديات التحديث / Updated dependency isolation
++عند اختيار venv تثبت أغلفة المكتبات اعتمادياتها في venv نفسها. fallback القديم إلى --target خارج venv مفصول بحسب ABI/platform وبصمة sys.prefix، فلا تشترك بيئتان مختلفتان في ثنائيات الاعتماديات. شغّل استيراد المكتبات في عملية جديدة بعد تغيير الإصدارات.
++In a selected virtualenv, scientific wrapper dependencies install into that same venv. Legacy system-source target installs are scoped by ABI, platform and an interpreter-prefix fingerprint. Restart the interpreter after upgrading already-imported dependencies.
+--- 1.1.0/docs/INSTALL_AR.md
++++ 1.1.1/docs/INSTALL_AR.md
+@@ -1,7 +1,10 @@
+ # دليل التثبيت والبناء والتشغيل
+ 
++## البداية داخل VS Code
++نفذ «لغة عرب: إعداد بيئة Python» من صفحة الترحيب لإنشاء .arab-venv والتحقق من pip. الدليل الكامل GUIDE_AR.md وGUIDE_EN.md؛ شرح النشر والتحديث PUBLISH_AR_EN.md.
++
+ ## حالة الحزمة أولاً
+-هذا إصدار هندسي مرشح 1.1.0-rc.1. إضافة VS Code تحمل النسخة الرقمية 1.1.0 مع علامة pre-release لأن Marketplace لا يقبل لاحقة semver. لا يُنشر تلقائياً. لا يُدّعى استقلال المحرك عن CPython؛ حزمة Linux تضمّه داخلياً.
++هذا إصدار هندسي مرشح 1.1.1-preview. إضافة VS Code تحمل النسخة الرقمية 1.1.1 مع علامة pre-release لأن Marketplace لا يقبل لاحقة semver. لا يُنشر تلقائياً. لا يُدّعى استقلال المحرك عن CPython؛ حزمة Linux تضمّه داخلياً.
+ 
+ ## Linux x64
+ بُنيت الحزمة على Ubuntu 24.04/glibc 2.39. فك ZIP مع الحفاظ على البنية وصلاحيات التنفيذ. إن فقد برنامج الفكّ الصلاحيات: `chmod +x bin/arab bin/عرب runtime/linux-x64/arab install/*.sh`.
+@@ -19,11 +22,11 @@
+ مصدر Python متاح، وبناء الحزمة يكون على macOS نفسه. مثبت install.sh يعتمد أدوات GNU منها realpath -m، لذا لا يُعلن دعمه لـ macOS؛ استخدم المصدر أو طوّر مثبتاً خاصاً واختبره. لا توجد حزمة macOS معتمدة هنا.
+ 
+ ## إضافة VS Code
+-من Extensions ثم ⋯ ثم Install from VSIX، واختر release/arab-lang-1.1.0-rc.1.vsix. أو `code --install-extension release/arab-lang-1.1.0-rc.1.vsix`. افتح ملف .arab في مجلد تثق به، واحفظه واضغط ▷. البرنامج يُنفذ داخل Task Terminal حقيقية، تدعم stdin وتبقى نتائجها بعد انتهاء العملية. قد تعرض VS Code رسائل المهام بالإنجليزية حسب لغة واجهته؛ لا تخفي الإضافة exit code.
+-أولوية اختيار المحرك: arab.executablePath، ثم arab.enginePath مع arab.pythonPath، ثم runtime للنظام، ثم مصدر الإضافة مع Python النظام. عند عدم وجود Python/حزمة مناسبة تظهر مشكلة التشغيل، ولا تُدّعى نتيجة نجاح.
++من Extensions ثم ⋯ ثم Install from VSIX، واختر release/arab-lang-1.1.1.vsix. أو `code --install-extension release/arab-lang-1.1.1.vsix`. افتح ملف .arab في مجلد تثق به، واحفظه واضغط ▷. البرنامج يُنفذ داخل Task Terminal حقيقية، تدعم stdin وتبقى نتائجها بعد انتهاء العملية. قد تعرض VS Code رسائل المهام بالإنجليزية حسب لغة واجهته؛ لا تخفي الإضافة exit code.
++أولوية الإضافة: executablePath صريح، ثم Python المتحقق منه (إعداد صريح/venv/النظام) مع المصدر المحدد أو المضمّن، ثم runtime المناسب في وضع auto إن لم يوجد Python. الأمر arab من bin يفضّل الحزمة؛ عند إدارة حزم venv استخدم مفسرها صراحة. راجع الدليل الحالي للتفاصيل. عند عدم وجود Python/حزمة مناسبة تظهر مشكلة التشغيل، ولا تُدّعى نتيجة نجاح.
+ 
+ ## البناء القابل للإعادة
+-المصدر يحتاج Python 3.10+. `python3 -m pip install -r requirements-build.txt` ثم `python3 tools/build_runtime.py`. PyInstaller يبني للنظام الحالي فقط؛ لا cross compilation. يكتب runtime/<platform>-<arch> وruntime.json ويعلن CPython صراحة. tools/sync_extension.py ينسخ المصدر والحزمة الحالية والتراخيص إلى الإضافة. داخل vscode-extension نفذ `npm ci` ثم `npm run package -- --out ../release/arab-lang-1.1.0-rc.1.vsix`. لا تستخدم vsce publish قبل إزالة موانع RELEASE_STATUS_AR.md.
++المصدر يحتاج Python 3.10+. `python3 -m pip install -r requirements-build.txt` ثم `python3 tools/build_runtime.py`. PyInstaller يبني للنظام الحالي فقط؛ لا cross compilation. يكتب runtime/<platform>-<arch> وruntime.json ويعلن CPython صراحة. tools/sync_extension.py ينسخ المصدر والحزمة الحالية والتراخيص إلى الإضافة. داخل vscode-extension نفذ `npm ci` ثم `npm run package -- --out ../release/arab-lang-1.1.1.vsix`. لا تستخدم vsce publish قبل إزالة موانع RELEASE_STATUS_AR.md.
+ 
+ ## الاختبارات
+ `python3 tests/run_tests.py` يُنتج JSON وجدولاً وتسجيلات فعلية. `npm run test:integration` داخل vscode-extension يستخدم Extension Host حقيقياً؛ يحتاج شاشة أو xvfb-run في Linux. لا تحذف المهلة لتخفي فشلاً. اختبارات واجهة التصوير تحتاج playwright (مذكور باعتماديات التطوير) ومنفذ CDP محلي 9223؛ لا تشغل جلسة تصحيح كهذه على شبكة عامة. حذف profiles الاختبارية آمن بعد إغلاق المحرر.
+--- 1.1.0/docs/RELEASE_STATUS_AR.md
++++ 1.1.1/docs/RELEASE_STATUS_AR.md
+@@ -1,28 +1,16 @@
+-# حالة الإصدار — غير جاهز للنشر العام
++# حالة الإصدار 1.1.1-preview | Release status
+ 
+-التاريخ: 2026-11-14. إصدار المحرك 1.1.0-rc.1، VSIX نسخة 1.1.0 مع pre-release. هذا تسليم عمل هندسي مُصلح قابل للتجربة، وليس إعلان إنجاز كل شروط الطلب.
++تاريخ المراجعة: 2026-11-18. امتداد VS Code الرقمي: 1.1.1 مع pre-release. هذا تحديث للمشروع الحالي لا مشروع بديل. في طلب المتابعة الأخير اختير تكامل Python الصريح؛ **الاستقلال عن CPython غير موجود**.
+ 
+-## ما ثبت عملياً
+-- مفسر AST الأصلي ينفذ المتغيرات والحساب والمنطق والدوال والأصناف والحلقات والقوائم والقواميس والأخطاء.
+-- Run واختباره بالنقر الفعلي يفتح Integrated Task Terminal ويقبل الإدخال ويعرض stdout/stderr؛ لا Output لتشغيل البرامج.
+-- تشغيل مسارات عربية ومسافات واقتباسات ورموز، وتكرار التشغيل بنتائج مختلفة وفق المدخل، وcwd محلي صحيح.
+-- تشخيص النص غير المحفوظ، الإكمال وHover، Webview RTL وترحيب وأوامر ودليل وأمثلة.
+-- حزمة Linux تعمل في chroot بلا Python نظام، مع CPython داخل الحزمة؛ لا تثبت الاستقلال التقني.
+-- عمليات حقيقية لمدير المكتبات وللأغلفة العلمية في بيئة المصدر، ومكتبة إحصاء مكتوبة بعرب تعمل في الحزمة.
++## المنفذ
++اكتشاف فعلي للمفسر وvenv/pip، إعداد بيئة معزولة، لوحة حالة وأوامر بيئة ومكتبات، جسر Python يستورد وحدات وملفات ويستدعي وظائف حقيقية مع أسماء عربية ومعاملات مسماة، وCLI عربي لحزم PyPI عبر pip الحقيقي في venv. الشعار الأصلي وgalleryBanner وREADME قبل التثبيت وWebview بعده محفوظة/محسنة. دليل عربي وإنجليزي وشروح للنشر والتحديث مضافة. النتائج الفعلية في reports/TEST_REPORT_AR.md، وليست وعداً بنتائج لم تنفذ.
+ 
+-## موانع النشر حسب المعيار المطلوب
+-1. **استقلال تقني عن Python: غير محقق.** لا يوجد VM/native runtime بديل عن CPython. لا يكفي PyInstaller. إكمال ذلك يحتاج نقل تنفيذ القواعد/القيم/المكتبات إلى محرك مستقل مع اختبارات تطابق؛ لم يُنفذ ولم تُضف واجهة وهمية تدعيه.
+-2. **العرض العربي الكامل في Terminal: غير محقق.** مخرجات النسخ UTF-8 مطابقة والنصوص غير تالفة، لكن لقطة الشاشة تظهر خللاً في تشكيل/اتجاه العربية بعرض الطرفية. تغيير الخط/encoding لا يكفي. لا تُقلب النصوص أو تستبدل بمحارف عرض لإخفائه. يحتاج الحل طبقة طرفية داعمة فعلاً لـ Unicode bidi/shaping أو إصلاحاً في عارض VS Code ثم اختبارات إدخال/نسخ/مؤشر؛ لا يدعي هذا المرشح تنفيذ ذلك.
+-3. **Windows: غير مختبر.** لا بيئة Windows هنا، ولا exe جديد له. أُعدت scripts فقط، وليست اختبارات تثبيت/PowerShell/cmd. ملفات exe السابقة محفوظة في original.rar ولا تُستخدم كإصدار جديد.
+-4. **حزم جميع المنصات: غير موجودة.** Linux x64 فقط بُني واختُبر؛ الحد الأدنى المعلن ^1.80 للإضافة لم يُختبر هنا؛ الاختبار الفعلي بإصدار VS Code المدون في التقرير.
+-5. **المكتبات العلمية في التوزيع التنفيذي:** ليست مضمّنة؛ مدير الحزمة يرفض تثبيتها عبر executable. تعمل الأغلفة في مصدر Python فقط باعتماديات متوافقة. GUI يحتاج Tkinter وبيئة عرض وهو غير مضمّن في الحزمة الحالية.
++## ما يزال غير محقق
++- عرض عربي متصل واتجاه RTL كامل داخل عارض Integrated Terminal: مشكلة قبول بصرية معروفة، وليست مجرد ترميز. لا حل عكس/تزييف للحروف.
++- اختبار Windows محلي فعلي وملف exe Windows جديد مختبر: لا بيئة Windows متاحة هنا. أُعدت scripts وCI فقط.
++- نشر فعلي إلى حسابك أو تحديث جميع المستخدمين: لم يحدث؛ يلزم حساب الناشر وتفويض OIDC وشروط التحديث.
++- توافق كل مكتبات Python وكل منصة/جهاز/هاتف: غير مضمون؛ المكتبات تتبع Python وABI والنظام واعتمادياتها.
++- ملف lock قابل لإعادة البناء بالـ hashes وعمليات pip ذرية: غير منفذ. الملف الحالي لقطة إصدارات وpip check بعد التغيير.
++- الإضافة ليست sandbox ولا محول كلام حر إلى شيفرة.
+ 
+-## نطاق مدير المكتبات
+-سجل محلي مضمّن، لا registry عالمي ولا solver لحزم اعتباطية. تثبيت متزامن لنفس المكتبة غير مدعوم. كود المكتبة ينفذ بصلاحيات المستخدم؛ لا sandbox. لا تدّع سلامة تشغيل كود مجهول. pip failure مختبر بحقن فشل مُعلن، وليس ادعاء تنزيل اعتماديات من إنترنت داخل بيئة نظيفة.
+-
+-## الملكية والأمان
+-LICENSE الأصلي محفوظ حرفياً بما في ذلك الاسم والسنة الواردان؛ لا إثبات ملكية جديد أو تغيير قانوني. تتبع المكونات الخارجية مذكور في THIRD_PARTY_NOTICES.md. فحص الأسرار بحث آلي محدود الأنماط، وليس تدقيقاً أمنياً كاملاً. الأرشيف الأصلي الكامل محفوظ للرجوع ولا يُثبت تلقائياً.
+-
+-مرجع مشكلة RTL وشكل الحروف: https://github.com/xtermjs/xterm.js/issues/701
+-مرجع ترقيم prerelease: https://code.visualstudio.com/api/working-with-extensions/publishing-extension
+-مرجع PyInstaller وتضمين Python: https://pyinstaller.org/en/stable/operating-mode.html
++**ليس إصداراً مستقراً معتمداً للنشر العالمي.** لا ينبغي تحويل هذه القيود إلى عبارات تسويقية توهم اكتمالها.
+--- 1.1.0/install/install.ps1
++++ 1.1.1/install/install.ps1
+@@ -22,7 +22,7 @@
+     if ($LASTEXITCODE -ne 0) { throw 'فشل فحص التثبيت المرحلي' }
+     if (Test-Path $Destination) { Move-Item -LiteralPath $Destination -Destination "$Destination.previous" }
+     Move-Item -LiteralPath $Stage -Destination $Destination
+-    Set-Content -LiteralPath (Join-Path $Destination '.arab-installed') -Value '1.1.0-rc.1' -Encoding utf8
++    Set-Content -LiteralPath (Join-Path $Destination '.arab-installed') -Value '1.1.1-preview' -Encoding utf8
+     $Bin=Join-Path $Destination 'bin'
+     $UserPath=[Environment]::GetEnvironmentVariable('Path','User')
+     Set-Content -LiteralPath (Join-Path $Destination '.path-before-install.txt') -Value $UserPath -Encoding utf8
+@@ -32,7 +32,7 @@
+         Set-Content -LiteralPath (Join-Path $Destination '.path-added') -Value $Bin -Encoding utf8
+     }
+     if ($WithVSCode) {
+-        & code --install-extension (Join-Path $Destination 'release\arab-lang-1.1.0-rc.1.vsix')
++        & code --install-extension (Join-Path $Destination 'release\arab-lang-1.1.1.vsix')
+         if($LASTEXITCODE -ne 0){throw 'تم تثبيت المحرك لكن فشل تثبيت VSIX'}
+     }
+     Write-Host "تم التثبيت في $Destination. أعد فتح الطرفية. Windows غير مختبر في هذه المراجعة."
+--- 1.1.0/install/install.sh
++++ 1.1.1/install/install.sh
+@@ -27,7 +27,7 @@
+ [[ ! -e "$DEST.previous" ]] || { echo 'توجد نسخة سابقة محفوظة في .previous؛ انقلها قبل التحديث.' >&2; exit 1; }
+ if [[ -e "$DEST" ]]; then mv -- "$DEST" "$DEST.previous"; fi
+ mv -- "$STAGE" "$DEST"
+-printf '1.1.0-rc.1\n' > "$DEST/.arab-installed"
++printf '1.1.1-preview\n' > "$DEST/.arab-installed"
+ for name in arab عرب; do
+  if [[ -e "$LINKS/$name" && ! -L "$LINKS/$name" ]]; then echo "الأمر موجود ولن يُستبدل: $LINKS/$name" >&2; exit 1; fi
+  ln -sfn "$DEST/bin/arab" "$LINKS/$name"
+@@ -35,7 +35,7 @@
+ "$LINKS/arab" اعرض الإصدار
+ if [[ $WITH_VSCODE == 1 ]]; then
+  command -v code >/dev/null || { echo 'تم تثبيت المحرك؛ code غير موجود فلم تثبت الإضافة.' >&2; exit 1; }
+- VSIX="$DEST/release/arab-lang-1.1.0-rc.1.vsix"
++ VSIX="$DEST/release/arab-lang-1.1.1.vsix"
+  [[ -f "$VSIX" ]] || { echo 'لم يوجد VSIX؛ لم تثبت الإضافة.' >&2; exit 1; }
+  code --install-extension "$VSIX"
+ fi
+--- 1.1.0/tests/test_distribution.py
++++ 1.1.1/tests/test_distribution.py
+@@ -12,24 +12,27 @@
+     p=subprocess.run(args,env=env,capture_output=True,text=True,encoding='utf-8',input=input,timeout=60)
+     self.assertEqual(p.returncode,expected,p.stdout+p.stderr);return p
+    run(['bash',str(ROOT/'install/install.sh')]);self.assertTrue((dest/'.arab-installed').is_file())
+-   self.assertIn('1.1.0-rc.1',run([str(links/'arab'),'اعرض','الإصدار']).stdout)
++   self.assertIn('1.1.1-preview',run([str(links/'arab'),'اعرض','الإصدار']).stdout)
+    p=run([str(links/'arab'),'شغل',str(ROOT/'examples/برنامج_شامل.arab')],input='خالد\n٥\n');self.assertIn('المجموع: 15',p.stdout)
+    run([str(links/'عرب'),'ثبت','مكتبة','مكتبة_الإحصاء']);self.assertTrue(pkgs.is_dir())
+    run(['bash',str(ROOT/'install/install.sh')]);self.assertTrue(Path(str(dest)+'.previous').is_dir())
+    run(['bash',str(ROOT/'install/install.sh')],expected=1)
+    run(['bash',str(ROOT/'install/uninstall.sh')]);self.assertFalse(dest.exists());self.assertFalse((links/'arab').exists());self.assertTrue(pkgs.exists());self.assertTrue(Path(str(dest)+'.previous').exists())
++ @unittest.skipUnless(sys.platform == 'linux', 'Linux shell installer test')
+  def test_installer_does_not_replace_other_command(self):
+   with tempfile.TemporaryDirectory() as d:
+    links=Path(d)/'bin';links.mkdir();(links/'arab').write_text('private',encoding='utf-8')
+    env={**os.environ,'ARAB_INSTALL_DIR':str(Path(d)/'dest'),'ARAB_BIN_DIR':str(links)}
+    p=subprocess.run(['bash',str(ROOT/'install/install.sh')],env=env,capture_output=True)
+    self.assertNotEqual(p.returncode,0);self.assertEqual((links/'arab').read_text(),'private');self.assertFalse((Path(d)/'dest').exists())
++ @unittest.skipUnless(sys.platform == 'linux', 'Linux shell installer test')
+  def test_installer_inside_source_rejected(self):
+   env={**os.environ,'ARAB_INSTALL_DIR':str(ROOT/'bad-install'),'ARAB_BIN_DIR':str(Path(tempfile.gettempdir())/'arab-test-noninstalled-bin')}
+   p=subprocess.run(['bash',str(ROOT/'install/install.sh')],env=env,capture_output=True)
+   self.assertNotEqual(p.returncode,0);self.assertFalse((ROOT/'bad-install').exists())
+  def test_frozen_without_python_path(self):
+   runtime=ROOT/'runtime/linux-x64/arab'
++  if sys.platform != 'linux':self.skipTest('Linux runtime isolation test')
+   if not runtime.exists():self.skipTest('Linux bundle not built')
+   with tempfile.TemporaryDirectory() as d:
+    env={'PATH':'/not-present','HOME':d,'ARAB_HOME':str(Path(d)/'packages'),'LANG':'C'}
+--- 1.1.0/tools/build_runtime.py
++++ 1.1.1/tools/build_runtime.py
+@@ -18,7 +18,7 @@
+  subprocess.run(command,cwd=ROOT,check=True)
+  if target.exists():shutil.rmtree(target)
+  target.parent.mkdir(exist_ok=True);shutil.copytree(work/'dist'/'arab',target)
+- metadata={'version':'1.1.0-rc.1','platform':system,'arch':arch,'runtime':'CPython '+platform.python_version(),
++ metadata={'version':'1.1.1-preview','platform':system,'arch':arch,'runtime':'CPython '+platform.python_version(),
+  'pythonIndependent':False,'separatePythonInstallRequired':False,'buildSystem':platform.platform(),
+  'glibc':platform.libc_ver(),'optionalScientificPackagesBundled':False}
+  (target/'runtime.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2),encoding='utf-8')
+--- 1.1.0/tools/test_clean_rootfs.py
++++ 1.1.1/tools/test_clean_rootfs.py
+@@ -18,7 +18,7 @@
+  p=subprocess.run(['sudo','chroot',str(root),'/arab/arab',*args],env={'PATH':'/usr/bin:/bin','LANG':'C','HOME':'/home','ARAB_HOME':'/home/packages'},input=input,capture_output=True,text=True,encoding='utf-8',timeout=30)
+  status=p.returncode==expected and (contains is None or contains in p.stdout+p.stderr)
+  results.append(dict(test=name,method='sudo chroot: minimal rootfs; no system Python executable/site-packages; bundled libpython retained',expected={'code':expected,'contains':contains},actual={'code':p.returncode,'stdout':p.stdout,'stderr':p.stderr},status='PASS' if status else 'FAIL'))
+-run('الإصدار دون Python مثبت',['اعرض','الإصدار'],contains='1.1.0-rc.1')
++run('الإصدار دون Python مثبت',['اعرض','الإصدار'],contains='1.1.1-preview')
+ run('برنامج شامل داخل rootfs نظيف',['شغل','/cases/برنامج_شامل.arab'],input='خالد\n٥\n',contains='المجموع: 15')
+ run('UTF-8 مع locale=C',['شغل','/cases/اختبار_الترميز.arab'],input='عرب English ١۲\n',contains='وصل: عرب English ١۲')
+ run('تثبيت مكتبة عرب في rootfs',['ثبت','مكتبة','مكتبة_الإحصاء'],contains='تم تثبيت')
+--- 1.1.0/vscode-extension/README.md
++++ 1.1.1/vscode-extension/README.md
+@@ -1,27 +1,61 @@
+-# لغة البرمجة العربية «عرب» — ARAB
++# عرب · ARAB Programming Language
+ 
+-**1.1.0-rc.1 — مرشح إصلاح هندسي، ليس إصداراً جاهزاً للنشر العام.**
+ 
+-حُفظت ملكية المشروع وملفات LICENSE كما وردت. لا يستبدل هذا المرشح المحرك من الصفر؛ يصلح Lexer/Parser/Interpreter وCLI ومدير المكتبات والإضافة الموجودة.
++**1.1.1 · PREVIEW — برمجة عربية، تشغيل تفاعلي، وتكامل Python حقيقي.**
+ 
+-- [دليل الاستخدام العربي](docs/GUIDE_AR.md)
+-- [التثبيت والتشغيل](docs/GUIDE_AR.md)
+-- [حالة الإصدار والقيود](docs/GUIDE_AR.md)
+-- [تشخيص الأصل](docs/GUIDE_AR.md)
+-- [الطرفية والعربية](docs/TERMINAL_AR.md)
+-- [تقارير الاختبارات](docs/GUIDE_AR.md)
+-- [التغييرات](docs/GUIDE_AR.md)
++عرب لغة بقواعد ومحلل ومفسّر AST خاص بها، مكتوب بـ Python. ليست محركاً مستقلاً عن CPython، ولا تحول الكلام الحر إلى برامج. راجع القيود قبل التثبيت.
+ 
+-## الحقيقة التقنية
+-هذا مفسر شجرة AST بعربية خاصة، مكتوب بـ Python، وليس محركاً مستقلاً عن CPython. الملف التنفيذي Linux x64 يضم Python داخله؛ ليس دليلاً على استقلال تقني. Windows وmacOS لهما ملفات بناء لكن لا ملفات تنفيذية جديدة معتمدة في هذه الحزمة. لا تستخدم الملفات التنفيذية القديمة من النسخة الاحتياطية على أنها مخرجات هذا الإصدار.
++## قبل التثبيت | Before installing
+ 
+-## بداية سريعة من المصدر
+-```sh
+-python3 -m pip install -r requirements.txt
+-python3 arab.py شغل examples/القواعد_الجديدة.arab
+-python3 arab.py شغل examples/برنامج_شامل.arab
+-python3 -m unittest discover -s tests -v
++| العربية | English |
++|---|---|
++| VS Code 1.80+ وفق المانيفست؛ الإصدار المختبر في التقرير | VS Code 1.80+ declared; actual test version in reports |
++| Python 3.10+ وvenv/pip للمكتبات العلمية | Python 3.10+ with venv/pip for scientific packages |
++| حزمة Linux تضم CPython كخيار احتياطي | Linux bundle embeds CPython as fallback |
++| Windows وmacOS غير معتمدين باختبار محلي شامل | Windows/macOS not locally acceptance-tested |
++| مشكلة تشكيل/اتجاه العربية في Terminal لم تُحل كلياً | Integrated Terminal Arabic shaping/RTL remains a blocker |
++| مساحة عمل موثوقة وإنترنت لتثبيت المكتبات | Trusted workspace; internet for package installation |
++
++## خطوات البداية | Quick start
++
++1. ثبّت الإضافة ثم افتح مجلد مشروع موثوق. / Install, then open a trusted project folder.
++2. شغّل **لغة عرب: إعداد بيئة Python**؛ ينشئ `.arab-venv` ويتحقق من البيئة. / Create and verify an isolated environment.
++3. أنشئ واحفظ `hello.arab`، ثم اضغط ▷ في شريط المحرر. / Save a file and press Run.
++4. أدخل إجاباتك في **Terminal**، وليس Output. / Input/output use a real integrated Task Terminal.
++
++```arab
++اجعل الاسم = اسأل("ما اسمك؟ ")
++اطبع("مرحباً يا", الاسم)
+ ```
+-أو استخدم bin/arab إن كانت حزمة النظام موجودة. في VS Code ثبّت ملف VSIX من مجلد release وافتح ملف .arab ثم اضغط ▷. صفحة الترحيب متاحة بأمر «لغة عرب: مرحباً بك في عرب».
+ 
+-لا تحذف ملفاتك السابقة: الأرشيف الأصلي الكامل موجود في backups مع بصمته، ولا يُثبت كمحرك نشط. ملفات build/cache القديمة مستبعدة من التوزيع النشط، وليست وظائف محذوفة.
++## تكامل فعلي | Actual interoperability
++
++```arab
++استورد بايثون باسم ب
++اجعل ر = ب.اربط(ب.استورد("math")، {"جذر": "sqrt"})
++اطبع(ر.جذر(٨١))
++```
++
++يعيد `9.0` من math.sqrt الحقيقي. لا يُعلن دعم API لم تُنفذ. / Calls real Python math.sqrt; no fabricated output.
++
++## المكتبات قبل تثبيتها | Understand libraries first
++
++أمر **إدارة المكتبات بالعربية** يعرض الوظيفة والمتطلبات ثم معلومات/تثبيت/تحديث/حذف. NumPy للمصفوفات، Pandas للجداول، Matplotlib لرسوم PNG، Pillow للصور، scikit-learn للانحدار الخطي، والإحصاء مصدر عرب بلا اعتماديات. تحتاج العلمية Python افتراضياً؛ الحزمة frozen ليست بيئة pip.
++
++The library picker describes each wrapper before installation. General PyPI management uses the selected venv and real pip, not a simulated registry. Compatibility with every third-party package is **not** claimed.
++
++## التعليم والتوثيق | Documentation
++
++- [الدليل العربي الكامل](docs/GUIDE_AR.md)
++- [Complete English guide](docs/GUIDE_EN.md)
++- [مرجع عربي وإنجليزي في ملف واحد](docs/GUIDE_BILINGUAL.md)
++- [النشر والتحديث / Publishing & updates](docs/PUBLISH_AR_EN.md)
++- [حالة الإصدار والقيود / Release status](docs/RELEASE_STATUS_AR.md)
++
++بعد التثبيت تظهر صفحة عربية بتصميم RTL، أزرار البداية والبيئة والمكتبات، وWalkthrough. لا يمكن للإضافة تنفيذ إشعار قبل تثبيتها؛ هذه الصفحة هي تعليمات ما قبل التثبيت. لا تغيّر الإضافة خلفية المحرر العامة أو خط الطرفية دون إذن.
++
++## التحديث والأمان | Updates & safety
++
++الهوية محفوظة `KhalidSalman.arab-lang`. لا يحدث نشر دون تفويض الناشر، ولا يُضمن وصول preview تلقائياً لجميع المستخدمين. البرامج والمكتبات تعمل بصلاحياتك؛ ليست sandbox. لا تثبيت صامت لمكتبات ولا telemetry في صفحة الترحيب.
++
++Publisher authorization, a higher published version, channel and user auto-update settings govern updates. This candidate has **not been published** by this session. Original ownership and LICENSE remain unchanged. Third-party projects retain their licenses.
+--- 1.1.0/vscode-extension/THIRD_PARTY_NOTICES.md
++++ 1.1.1/vscode-extension/THIRD_PARTY_NOTICES.md
+@@ -12,3 +12,7 @@
+ - أي ملفات ثنائية تاريخية داخل backups/original.rar غير معتمدة وغير مُثبتة تلقائياً؛ بقيت نسخة خاصة لصاحب المشروع كما زوّدنا بها، ولا تعني الموافقة على إعادة نشرها للعالم دون تدقيق.
+ 
+ هذا جرد تقني وليس رأياً قانونياً أو اعتماداً نهائياً لتراخيص كل مكوّن عابر؛ مراجعة نشر مستقلة مطلوبة قبل الإطلاق العام.
++
++
++## 1.1.1 Python integration
++The new bridge imports user-installed Python modules; it does not copy or relicense all of PyPI. Users must review third-party licenses before distribution. The icon PNG is a rasterization of the project's existing SVG, not a new ownership claim. Build tools and GitHub Actions are not runtime guarantees.
+--- 1.1.0/vscode-extension/docs/GUIDE_AR.md
++++ 1.1.1/vscode-extension/docs/GUIDE_AR.md
+@@ -1,13 +1,89 @@
++# عرب 1.1.1-preview — تكامل Python الحقيقي
++
++هذه الإضافة لغة برمجة عربية بقواعد Lexer/Parser/AST موجودة، ومفسّرها مكتوب بـ Python. ليست ترجمة عشوائية للكلمات، وليست محركاً مستقلاً عن CPython. طلب هذا الإصدار يركز على التكامل الحقيقي مع Python؛ لم يتحقق مطلب المحرك المستقل السابق.
++
++## تعليمات قبل التثبيت
++واجهة ما قبل التثبيت هي صفحة Marketplace التي تعرض README، وليست نافذة تنفذ كود الإضافة قبل إذن التثبيت. الشعار الأصلي صار PNG مناسباً لصفحة الإضافة، وgalleryBanner يحدد خلفية رأس الصفحة؛ لا يغيّر خلفية VS Code العامة أو ملفات المستخدم.
++
++**المتطلبات:** VS Code 1.80+ وفق المانيفست (اختبارنا الفعلي حسب التقرير)، Python 3.10+ للتكامل العلمي، venv وpip، وإنترنت لتنزيل الاعتماديات. توجد حزمة Linux x64 تضم CPython كخيار احتياطي، لكنها ليست مستقلة تقنياً. لا تتوفر حزمة Windows مبنية ومختبرة محلياً لهذا الإصدار. إضافة Microsoft Python اختيارية وليست شرط تشغيل.
++
++## خطوات المستخدم الجديد
++1. ثبّت VSIX من Extensions → ⋯ → Install from VSIX. اسم الإضافة الدائم `KhalidSalman.arab-lang`؛ الحفاظ عليه ضروري كي يصبح الإصدار تحديثاً لنفس الإضافة.
++2. افتح مجلد مشروع تثق به. Workspace Trust شرط لتشغيل أي كود أو إنشاء بيئة.
++3. نفّذ «لغة عرب: إعداد بيئة Python». إذا لم يوجد مفسّر 3.10+، يوجّهك إلى https://www.python.org/downloads/؛ لا يدعي أنه ثبّته تلقائياً.
++4. ينشئ الإعداد `.arab-venv` داخل المشروع، ثم يتحقق من Python وvenv وpip ويكتب المسار إلى إعدادات هذا المشروع فقط. في بعض Linux يلزم تثبيت python3-venv مسبقاً؛ فشل المهمة يظهر في Terminal ولا يُخفى.
++5. أنشئ ملفاً باسم `مرحبا.arab` من زر الصفحة أو File → New، واحفظه.
++6. اكتب البرنامج واضغط ▷ أعلى المحرر. تظهر Terminal فعلية، أدخل اسمك ثم Enter.
++
++```arab
++اجعل الاسم = اسأل("ما اسمك؟ ")
++اطبع("مرحباً يا", الاسم)
++```
++
++## كيف يختار المحرك
++مسار executable صريح له الأولوية. بعده يتحقق من Python المخصص (خطؤه لا يُخفى بالانتقال لمحرك آخر)، ثم إعداد python.defaultInterpreterPath الاختياري، و`.arab-venv` ثم `.venv` ثم `venv`، ثم Python/py في النظام. auto يفضّل Python، ثم الحزمة التنفيذية إن وجدت؛ python يرفض العمل دون Python صالح؛ bundled يختار الحزمة المناسبة فقط. إعداد enginePath يستخدم مصدر محرك صريح مع Python؛ لا تنفذ الإضافة سلسلة shell من إعداد pythonPath.
++أمر «إظهار بيئة التشغيل» يعرض المسار الحقيقي والإصدار وvenv/pip. يظهر نوع البيئة في شريط الحالة. لا تعد الإضافة PATH المستخدم أو خطه أو ملفات PowerShell العامة دون إذنه.
++
++## واجهة Python بالعربية
++```arab
++استورد بايثون باسم ب
++اجعل ر = ب.اربط(ب.استورد("math")، {"جذر": "sqrt"، "عاملي": "factorial"})
++اطبع(ر.جذر(٨١)، ر.عاملي(٥))
++```
++الناتج الحقيقي `9.0 120`. اربط يتحقق من وجود الأعضاء، ولا يختلق الدوال. الاستيراد يستخدم البيئة المختارة نفسها؛ مكتبة غير مثبتة أو دالة غير موجودة تعطي خطأ.
++
++```arab
++استورد بايثون باسم ب
++اجعل ج = ب.استورد("json")
++اطبع(ب.استدع(ج، "dumps"، [{"اسم": "عرب"}]، {"ensure_ascii": خطأ}))
++```
++استدع يقبل الكائن ثم اسم الدالة، ثم قائمة معاملات موضعية وقاموس معاملات مسماة. يمكن تحميل ملف موثوق بـ `ب.حمّل_ملف("دوال.py")` واستدعاء دواله. هذه ليست sandbox؛ الملف والمكتبات يملكان صلاحيات المستخدم. لا يُسمح بأن تتحول أي عبارة عربية حرة إلى API تلقائي غير موجود. لا تدّع الإضافة ترجمة لغوية شاملة لكل مكتبة.
++
++## إدارة المكتبات قبل التثبيت وأثناءه
++الأمر «إدارة المكتبات بالعربية» يعرض وصف كل غلاف، ثم يتيح معلومات/ثبت/حدث/احذف. اختر معلومات أولاً لفهم المتطلبات. العلمية تتطلب venv من المصدر، ولا يُنفذ pip عبر محرك frozen.
++
++| المكتبة | الوظيفة الحقيقية | الاعتماد |
++|---|---|---|
++| مكتبة_الإحصاء | مجموع ومتوسط | مصدر عرب مضمّن بالسجل |
++| مكتبة_المصفوفات | مصفوفات وجبر خطي | NumPy |
++| مكتبة_البيانات | جداول وCSV | Pandas |
++| مكتبة_الرسوم | حفظ رسوم PNG | Matplotlib بوضع Agg |
++| مكتبة_الصور | فتح وتحويل وحفظ صور | Pillow |
++| مكتبة_التعلم | نموذج انحدار خطي | scikit-learn وNumPy |
++
++لتثبيت حزم Python عامة استخدم مفسّر `.arab-venv`، لا Python آخر. في Windows: `.arab-venv\Scripts\python.exe arab.py ...`؛ Linux/macOS: `.arab-venv/bin/python arab.py ...`. `arab.py` في جذر المصدر؛ في الإضافة مصدره المضمّن. إدارة الحزم تُشغّل pip الحقيقي، وليست نتائج ثابتة:
++
++```sh
++python arab.py بايثون خطة "colorama==0.4.6"
++python arab.py بايثون ثبت "colorama==0.4.6"
++python arab.py بايثون معلومات colorama
++python arab.py بايثون حدث "colorama==0.4.6"
++python arab.py بايثون تحقق
++python arab.py بايثون احذف colorama
++```
++المقصود بـ python هنا مفسّر venv المختار. يرفض المدير تغيير حزم النظام، وروابط URL وخيارات pip الممررة كأسماء حزم. pip يحل الاعتماديات ويختار إصدارات متوافقة، ويُشغّل pip check بعد أي تغيير ثم يسجل `arab-python-lock.json` داخل venv. هذا **لقطة إصدارات** لا ملف reproducible hash-lock؛ ليست عمليات pip ذرية ولا نضمن rollback للاعتماديات بعد فشل check. أعد إنشاء venv عند الحاجة. update المحدد بنفس `==` يثبت الإصدار نفسه؛ لتحديث جديد اطلب مجالاً أو اسماً بلا pin. إزالة غلاف عرب لا تحذف اعتماديات مشتركة. الأغلفة المخصصة ما زال سجلها محلياً وليست registry عالمية.
++
++## الإخراج العربي والأنظمة
++UTF-8 والإدخال والأخطاء تُختبر فعلياً. سلامة البايتات لا تعني سلامة تشكيل الحروف واتجاه RTL داخل xterm.js. هذا عائق قبول بصري ما زال قائماً؛ الخط والـ encoding لا يضمنان إصلاحه. لا نقلب النصوص أو نبدل الحروف بمحارف عرض مزيفة. Windows Terminal وPowerShell وcmd لم تُختبر محلياً هنا. ملفات Windows وworkflow اختبارات موجودة لكنها ليست نتائج تشغيل على Windows.
++
++## التحديث والنشر
++النسخة الرقمية للإضافة 1.1.1 ومعلمة preview/pre-release. تتطلب هوية الناشر وملكيته؛ لا يستطيع ملف ZIP أو VSIX رفع نفسه دون تفويض. README هو شرح ما قبل التثبيت، والـ Webview والـ Walkthrough بعد التثبيت. لا تُضمن التحديثات لكل الناس: يلزم نفس هوية الإضافة وإصدار أعلى منشور، واتصال Marketplace وإعداد auto-update، وقناة preview المناسبة. انظر PUBLISH_AR_EN.md. لم يحدث نشر إلى حسابك من هذه الجلسة.
++
++
++---
++
++# مرجع القواعد والمكتبات السابق المحدّث
++
+ # دليل لغة البرمجة العربية «عرب» ARAB
+ 
+-الإصدار 1.1.0-rc.1 — مرشح هندسي، غير معتمد للنشر العام.
++الإصدار 1.1.1-preview — مرشح هندسي، غير معتمد للنشر العام.
+ 
+ ## 1. ما هي عرب وكيف تعمل؟
+ عرب لغة ذات كلمات عربية ومحلل معجمي Lexer ومحلل نحوي Parser ينتج AST ينفذها Interpreter الخاص بالمشروع. ليست أداة استبدال كلمات ثم تشغيل Python eval، لكن المفسر الحالي نفسه مكتوب بـ Python ويستخدم CPython ومكتباته. لذلك الاستقلال عن Python غير محقق. لا يصح تسويق هذا الإصدار محركاً مستقلاً، حتى عندما يعمل الملف التنفيذي المجمّع دون Python مثبت في النظام.
+ 
+ ## 2. المتطلبات والتثبيت
+ من المصدر: Python 3.10 أو أحدث، و`python3 -m pip install -r requirements.txt`. في Windows استبدل python3 بـ python أو py -3. الحزمة التنفيذية Linux x64 تضم CPython ولا تحتاج تثبيته منفصلاً، لكنها بُنيت على Ubuntu 24.04/glibc 2.39 وليست ضماناً للتوافق مع توزيعات أقدم. انظر INSTALL_AR.md وRELEASE_STATUS_AR.md.
+-تثبيت VSIX: Extensions ثم قائمة ⋯ ثم Install from VSIX. أو `code --install-extension arab-lang-1.1.0-rc.1.vsix`. قد يتطلب الأمر إزالة إصدار مسبق يحمل هوية مختلفة؛ لا تحذف إعداداتك قبل أخذ نسخة.
++تثبيت VSIX: Extensions ثم قائمة ⋯ ثم Install from VSIX. أو `code --install-extension arab-lang-1.1.1-preview.vsix`. قد يتطلب الأمر إزالة إصدار مسبق يحمل هوية مختلفة؛ لا تحذف إعداداتك قبل أخذ نسخة.
+ في الأنظمة التي لا تضم الحزمة محركاً مناسباً تستخدم الإضافة Python من المصدر المضمّن؛ إن لم يوجد Python يجب أن يعرض النظام فشل إنشاء العملية، ولا يوجد محرك مستقل بديل ضمن هذا المرشح.
+ 
+ ## 3. إنشاء مشروع وملف
+@@ -153,3 +229,8 @@
+ - محرك قديم: arab.executablePath المخصص له الأولوية، ثم arab.enginePath، ثم الحزمة المناسبة، ثم المصدر المضمّن. لا تختَر ملفات exe السابقة واعتبرها جديدة.
+ - العمليات لا تُعزل عن ملفاتك أو شبكتك؛ لا تشغّل كوداً مجهولاً، ولا تمنح workspace trust لمصدر غير موثوق.
+ المصدر الأصلي المسجل في المشروع: https://github.com/khalidsalman7140-oss/arab-lang . المساعدة: https://github.com/khalidsalman7140-oss/arab-lang/issues . هذه روابط المشروع الأصلية وليست إعلان نشر هذا المرشح أو ضمان توفر المستودع.
++
++
++## عزل اعتماديات التحديث / Updated dependency isolation
++عند اختيار venv تثبت أغلفة المكتبات اعتمادياتها في venv نفسها. fallback القديم إلى --target خارج venv مفصول بحسب ABI/platform وبصمة sys.prefix، فلا تشترك بيئتان مختلفتان في ثنائيات الاعتماديات. شغّل استيراد المكتبات في عملية جديدة بعد تغيير الإصدارات.
++In a selected virtualenv, scientific wrapper dependencies install into that same venv. Legacy system-source target installs are scoped by ABI, platform and an interpreter-prefix fingerprint. Restart the interpreter after upgrading already-imported dependencies.
+--- 1.1.0/vscode-extension/docs/INSTALL_AR.md
++++ 1.1.1/vscode-extension/docs/INSTALL_AR.md
+@@ -1,7 +1,10 @@
+ # دليل التثبيت والبناء والتشغيل
+ 
++## البداية داخل VS Code
++نفذ «لغة عرب: إعداد بيئة Python» من صفحة الترحيب لإنشاء .arab-venv والتحقق من pip. الدليل الكامل GUIDE_AR.md وGUIDE_EN.md؛ شرح النشر والتحديث PUBLISH_AR_EN.md.
++
+ ## حالة الحزمة أولاً
+-هذا إصدار هندسي مرشح 1.1.0-rc.1. إضافة VS Code تحمل النسخة الرقمية 1.1.0 مع علامة pre-release لأن Marketplace لا يقبل لاحقة semver. لا يُنشر تلقائياً. لا يُدّعى استقلال المحرك عن CPython؛ حزمة Linux تضمّه داخلياً.
++هذا إصدار هندسي مرشح 1.1.1-preview. إضافة VS Code تحمل النسخة الرقمية 1.1.1 مع علامة pre-release لأن Marketplace لا يقبل لاحقة semver. لا يُنشر تلقائياً. لا يُدّعى استقلال المحرك عن CPython؛ حزمة Linux تضمّه داخلياً.
+ 
+ ## Linux x64
+ بُنيت الحزمة على Ubuntu 24.04/glibc 2.39. فك ZIP مع الحفاظ على البنية وصلاحيات التنفيذ. إن فقد برنامج الفكّ الصلاحيات: `chmod +x bin/arab bin/عرب runtime/linux-x64/arab install/*.sh`.
+@@ -19,11 +22,11 @@
+ مصدر Python متاح، وبناء الحزمة يكون على macOS نفسه. مثبت install.sh يعتمد أدوات GNU منها realpath -m، لذا لا يُعلن دعمه لـ macOS؛ استخدم المصدر أو طوّر مثبتاً خاصاً واختبره. لا توجد حزمة macOS معتمدة هنا.
+ 
+ ## إضافة VS Code
+-من Extensions ثم ⋯ ثم Install from VSIX، واختر release/arab-lang-1.1.0-rc.1.vsix. أو `code --install-extension release/arab-lang-1.1.0-rc.1.vsix`. افتح ملف .arab في مجلد تثق به، واحفظه واضغط ▷. البرنامج يُنفذ داخل Task Terminal حقيقية، تدعم stdin وتبقى نتائجها بعد انتهاء العملية. قد تعرض VS Code رسائل المهام بالإنجليزية حسب لغة واجهته؛ لا تخفي الإضافة exit code.
+-أولوية اختيار المحرك: arab.executablePath، ثم arab.enginePath مع arab.pythonPath، ثم runtime للنظام، ثم مصدر الإضافة مع Python النظام. عند عدم وجود Python/حزمة مناسبة تظهر مشكلة التشغيل، ولا تُدّعى نتيجة نجاح.
++من Extensions ثم ⋯ ثم Install from VSIX، واختر release/arab-lang-1.1.1.vsix. أو `code --install-extension release/arab-lang-1.1.1.vsix`. افتح ملف .arab في مجلد تثق به، واحفظه واضغط ▷. البرنامج يُنفذ داخل Task Terminal حقيقية، تدعم stdin وتبقى نتائجها بعد انتهاء العملية. قد تعرض VS Code رسائل المهام بالإنجليزية حسب لغة واجهته؛ لا تخفي الإضافة exit code.
++أولوية الإضافة: executablePath صريح، ثم Python المتحقق منه (إعداد صريح/venv/النظام) مع المصدر المحدد أو المضمّن، ثم runtime المناسب في وضع auto إن لم يوجد Python. الأمر arab من bin يفضّل الحزمة؛ عند إدارة حزم venv استخدم مفسرها صراحة. راجع الدليل الحالي للتفاصيل. عند عدم وجود Python/حزمة مناسبة تظهر مشكلة التشغيل، ولا تُدّعى نتيجة نجاح.
+ 
+ ## البناء القابل للإعادة
+-المصدر يحتاج Python 3.10+. `python3 -m pip install -r requirements-build.txt` ثم `python3 tools/build_runtime.py`. PyInstaller يبني للنظام الحالي فقط؛ لا cross compilation. يكتب runtime/<platform>-<arch> وruntime.json ويعلن CPython صراحة. tools/sync_extension.py ينسخ المصدر والحزمة الحالية والتراخيص إلى الإضافة. داخل vscode-extension نفذ `npm ci` ثم `npm run package -- --out ../release/arab-lang-1.1.0-rc.1.vsix`. لا تستخدم vsce publish قبل إزالة موانع RELEASE_STATUS_AR.md.
++المصدر يحتاج Python 3.10+. `python3 -m pip install -r requirements-build.txt` ثم `python3 tools/build_runtime.py`. PyInstaller يبني للنظام الحالي فقط؛ لا cross compilation. يكتب runtime/<platform>-<arch> وruntime.json ويعلن CPython صراحة. tools/sync_extension.py ينسخ المصدر والحزمة الحالية والتراخيص إلى الإضافة. داخل vscode-extension نفذ `npm ci` ثم `npm run package -- --out ../release/arab-lang-1.1.1.vsix`. لا تستخدم vsce publish قبل إزالة موانع RELEASE_STATUS_AR.md.
+ 
+ ## الاختبارات
+ `python3 tests/run_tests.py` يُنتج JSON وجدولاً وتسجيلات فعلية. `npm run test:integration` داخل vscode-extension يستخدم Extension Host حقيقياً؛ يحتاج شاشة أو xvfb-run في Linux. لا تحذف المهلة لتخفي فشلاً. اختبارات واجهة التصوير تحتاج playwright (مذكور باعتماديات التطوير) ومنفذ CDP محلي 9223؛ لا تشغل جلسة تصحيح كهذه على شبكة عامة. حذف profiles الاختبارية آمن بعد إغلاق المحرر.
+--- 1.1.0/vscode-extension/docs/RELEASE_STATUS_AR.md
++++ 1.1.1/vscode-extension/docs/RELEASE_STATUS_AR.md
+@@ -1,28 +1,16 @@
+-# حالة الإصدار — غير جاهز للنشر العام
++# حالة الإصدار 1.1.1-preview | Release status
+ 
+-التاريخ: 2026-11-14. إصدار المحرك 1.1.0-rc.1، VSIX نسخة 1.1.0 مع pre-release. هذا تسليم عمل هندسي مُصلح قابل للتجربة، وليس إعلان إنجاز كل شروط الطلب.
++تاريخ المراجعة: 2026-11-18. امتداد VS Code الرقمي: 1.1.1 مع pre-release. هذا تحديث للمشروع الحالي لا مشروع بديل. في طلب المتابعة الأخير اختير تكامل Python الصريح؛ **الاستقلال عن CPython غير موجود**.
+ 
+-## ما ثبت عملياً
+-- مفسر AST الأصلي ينفذ المتغيرات والحساب والمنطق والدوال والأصناف والحلقات والقوائم والقواميس والأخطاء.
+-- Run واختباره بالنقر الفعلي يفتح Integrated Task Terminal ويقبل الإدخال ويعرض stdout/stderr؛ لا Output لتشغيل البرامج.
+-- تشغيل مسارات عربية ومسافات واقتباسات ورموز، وتكرار التشغيل بنتائج مختلفة وفق المدخل، وcwd محلي صحيح.
+-- تشخيص النص غير المحفوظ، الإكمال وHover، Webview RTL وترحيب وأوامر ودليل وأمثلة.
+-- حزمة Linux تعمل في chroot بلا Python نظام، مع CPython داخل الحزمة؛ لا تثبت الاستقلال التقني.
+-- عمليات حقيقية لمدير المكتبات وللأغلفة العلمية في بيئة المصدر، ومكتبة إحصاء مكتوبة بعرب تعمل في الحزمة.
++## المنفذ
++اكتشاف فعلي للمفسر وvenv/pip، إعداد بيئة معزولة، لوحة حالة وأوامر بيئة ومكتبات، جسر Python يستورد وحدات وملفات ويستدعي وظائف حقيقية مع أسماء عربية ومعاملات مسماة، وCLI عربي لحزم PyPI عبر pip الحقيقي في venv. الشعار الأصلي وgalleryBanner وREADME قبل التثبيت وWebview بعده محفوظة/محسنة. دليل عربي وإنجليزي وشروح للنشر والتحديث مضافة. النتائج الفعلية في reports/TEST_REPORT_AR.md، وليست وعداً بنتائج لم تنفذ.
+ 
+-## موانع النشر حسب المعيار المطلوب
+-1. **استقلال تقني عن Python: غير محقق.** لا يوجد VM/native runtime بديل عن CPython. لا يكفي PyInstaller. إكمال ذلك يحتاج نقل تنفيذ القواعد/القيم/المكتبات إلى محرك مستقل مع اختبارات تطابق؛ لم يُنفذ ولم تُضف واجهة وهمية تدعيه.
+-2. **العرض العربي الكامل في Terminal: غير محقق.** مخرجات النسخ UTF-8 مطابقة والنصوص غير تالفة، لكن لقطة الشاشة تظهر خللاً في تشكيل/اتجاه العربية بعرض الطرفية. تغيير الخط/encoding لا يكفي. لا تُقلب النصوص أو تستبدل بمحارف عرض لإخفائه. يحتاج الحل طبقة طرفية داعمة فعلاً لـ Unicode bidi/shaping أو إصلاحاً في عارض VS Code ثم اختبارات إدخال/نسخ/مؤشر؛ لا يدعي هذا المرشح تنفيذ ذلك.
+-3. **Windows: غير مختبر.** لا بيئة Windows هنا، ولا exe جديد له. أُعدت scripts فقط، وليست اختبارات تثبيت/PowerShell/cmd. ملفات exe السابقة محفوظة في original.rar ولا تُستخدم كإصدار جديد.
+-4. **حزم جميع المنصات: غير موجودة.** Linux x64 فقط بُني واختُبر؛ الحد الأدنى المعلن ^1.80 للإضافة لم يُختبر هنا؛ الاختبار الفعلي بإصدار VS Code المدون في التقرير.
+-5. **المكتبات العلمية في التوزيع التنفيذي:** ليست مضمّنة؛ مدير الحزمة يرفض تثبيتها عبر executable. تعمل الأغلفة في مصدر Python فقط باعتماديات متوافقة. GUI يحتاج Tkinter وبيئة عرض وهو غير مضمّن في الحزمة الحالية.
++## ما يزال غير محقق
++- عرض عربي متصل واتجاه RTL كامل داخل عارض Integrated Terminal: مشكلة قبول بصرية معروفة، وليست مجرد ترميز. لا حل عكس/تزييف للحروف.
++- اختبار Windows محلي فعلي وملف exe Windows جديد مختبر: لا بيئة Windows متاحة هنا. أُعدت scripts وCI فقط.
++- نشر فعلي إلى حسابك أو تحديث جميع المستخدمين: لم يحدث؛ يلزم حساب الناشر وتفويض OIDC وشروط التحديث.
++- توافق كل مكتبات Python وكل منصة/جهاز/هاتف: غير مضمون؛ المكتبات تتبع Python وABI والنظام واعتمادياتها.
++- ملف lock قابل لإعادة البناء بالـ hashes وعمليات pip ذرية: غير منفذ. الملف الحالي لقطة إصدارات وpip check بعد التغيير.
++- الإضافة ليست sandbox ولا محول كلام حر إلى شيفرة.
+ 
+-## نطاق مدير المكتبات
+-سجل محلي مضمّن، لا registry عالمي ولا solver لحزم اعتباطية. تثبيت متزامن لنفس المكتبة غير مدعوم. كود المكتبة ينفذ بصلاحيات المستخدم؛ لا sandbox. لا تدّع سلامة تشغيل كود مجهول. pip failure مختبر بحقن فشل مُعلن، وليس ادعاء تنزيل اعتماديات من إنترنت داخل بيئة نظيفة.
+-
+-## الملكية والأمان
+-LICENSE الأصلي محفوظ حرفياً بما في ذلك الاسم والسنة الواردان؛ لا إثبات ملكية جديد أو تغيير قانوني. تتبع المكونات الخارجية مذكور في THIRD_PARTY_NOTICES.md. فحص الأسرار بحث آلي محدود الأنماط، وليس تدقيقاً أمنياً كاملاً. الأرشيف الأصلي الكامل محفوظ للرجوع ولا يُثبت تلقائياً.
+-
+-مرجع مشكلة RTL وشكل الحروف: https://github.com/xtermjs/xterm.js/issues/701
+-مرجع ترقيم prerelease: https://code.visualstudio.com/api/working-with-extensions/publishing-extension
+-مرجع PyInstaller وتضمين Python: https://pyinstaller.org/en/stable/operating-mode.html
++**ليس إصداراً مستقراً معتمداً للنشر العالمي.** لا ينبغي تحويل هذه القيود إلى عبارات تسويقية توهم اكتمالها.
+--- 1.1.0/vscode-extension/extension.js
++++ 1.1.1/vscode-extension/extension.js
+@@ -24,7 +24,7 @@
+ const LIBRARIES = [
+     'الرياضيات', 'الملفات', 'قواعد_البيانات', 'الواجهات',
+     'الشبكات', 'النصوص', 'الزمن', 'العشوائية',
+-    'مكتبة_المصفوفات', 'مكتبة_البيانات',
++    'بايثون', 'مكتبة_المصفوفات', 'مكتبة_البيانات',
+     'مكتبة_الرسوم', 'مكتبة_الصور', 'مكتبة_التعلم', 'مكتبة_الإحصاء'
+ ];
+ 
+@@ -69,34 +69,11 @@
+     return __dirname;
+ }
+ 
+-function getEngine() {
+-    const config = vscode.workspace.getConfiguration('arab');
+-    const configuredExe = config.get('executablePath', '');
+-    if (configuredExe) {
+-        if (!fs.existsSync(configuredExe)) { return null; }
+-        return { executable: configuredExe, args: [], cwd: path.dirname(configuredExe) };
+-    }
+-    const source = config.get('enginePath', '');
+-    if (source && fs.existsSync(source)) {
+-        return { executable: config.get('pythonPath') || (process.platform === 'win32' ? 'python' : 'python3'),
+-            args: ['-X', 'utf8', '-u', source], cwd: path.dirname(source) };
+-    }
+-    const folder = path.join(__dirname, 'runtime', `${process.platform}-${process.arch}`);
+-    const bundled = path.join(folder, process.platform === 'win32' ? 'arab.exe' : 'arab');
+-    if (fs.existsSync(bundled) && fs.existsSync(path.join(folder, 'runtime.json'))) {
+-        return { executable: bundled, args: [], cwd: folder };
+-    }
+-    const entry = path.join(__dirname, 'engine-source', 'arab.py');
+-    if (fs.existsSync(entry)) {
+-        return { executable: config.get('pythonPath') || (process.platform === 'win32' ? 'python' : 'python3'),
+-            args: ['-X', 'utf8', '-u', entry], cwd: path.dirname(entry) };
+-    }
+-    return null;
+-}
+-
+-function executeEngine(argumentsList, filePath, sourceText) {
++async function getEngine() { return require('./environment').resolveEngine(); }
++
++async function executeEngine(argumentsList, filePath, sourceText) {
++    const engine = await getEngine();
+     return new Promise((resolve, reject) => {
+-        const engine = getEngine();
+ 
+         if (!engine) {
+             reject(
+@@ -400,7 +377,8 @@
+         document = vscode.window.activeTextEditor?.document || document;
+     }
+     if (!isArabFile(document)) { showWarning('احفظ البرنامج بامتداد .arab.'); return; }
+-    const engine = getEngine();
++    let engine;
++    try { engine = await getEngine(); } catch (error) { showError(error.message); return; }
+     if (!engine) { showError('تعذر العثور على المحرك. افتح دليل التثبيت من صفحة الترحيب.'); return; }
+     // ProcessExecution creates a real integrated Task Terminal. Unlike a raw
+     // short-lived shellPath process, it retains output after the program exits.
+@@ -549,6 +527,7 @@
+     );
+ 
+     registerCompletions(context);
++    require('./environment').register(context);
+     require('./welcome').register(context);
+     context.subscriptions.push(vscode.languages.registerHoverProvider(LANGUAGE_ID, {
+         provideHover(document, position) {
+@@ -560,16 +539,7 @@
+         }
+     }));
+ 
+-    const engine = getEngine();
+-
+-    writeOutput('تم تفعيل إضافة لغة عرب.');
+-
+-    if (engine) {
+-        writeOutput('تم العثور على محرك اللغة المضمّن.');
+-    } else {
+-        writeOutput('تعذر العثور على محرك اللغة.');
+-    }
+-
++    getEngine().then(engine => writeOutput('بيئة التشغيل: ' + engine.executable)).catch(error => writeOutput(error.message));
+     writeOutput('امتداد الملفات الأساسي: .arab');
+     writeOutput('الإضافة جاهزة للعمل داخل VS Code.');
+ 
+--- 1.1.0/vscode-extension/media/welcome.html
++++ 1.1.1/vscode-extension/media/welcome.html
+@@ -1,7 +1,8 @@
+ <!doctype html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'nonce-{{nonce}}'; script-src 'nonce-{{nonce}}';"><title>عرب — ابدأ بالعربية</title><style nonce="{{nonce}}">
+ :root{color-scheme:light dark;--gold:#d5b16b;--teal:#38b9a8}*{box-sizing:border-box}body{margin:0;background:var(--vscode-editor-background);color:var(--vscode-editor-foreground);font-family:var(--vscode-font-family),'Noto Sans Arabic','Segoe UI',sans-serif;line-height:1.95}main{max-width:1050px;margin:auto;padding:38px 24px 70px}header{border:1px solid #987c443f;border-radius:24px;padding:38px;background:radial-gradient(ellipse at top right,#36b9a81e,transparent 65%),linear-gradient(135deg,#d5b16b12,transparent);position:relative;overflow:hidden}header:after{content:'◇ ◇ ◇';position:absolute;left:25px;top:-30px;color:#d5b16b12;font-size:140px;pointer-events:none}.badge{letter-spacing:1px;color:var(--teal);font-size:12px}h1{font-size:62px;line-height:1.2;margin:20px 0 5px;color:var(--gold)}h1 small{font-size:20px;color:var(--vscode-descriptionForeground)}h2{font-size:23px;margin:0 0 10px}h3{color:var(--gold);margin-top:0}.intro{font-size:20px;max-width:700px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}button{border:1px solid #8886;border-radius:9px;padding:12px 19px;background:var(--vscode-button-secondaryBackground);color:var(--vscode-button-secondaryForeground);font:inherit;cursor:pointer}button.primary{background:var(--vscode-button-background);color:var(--vscode-button-foreground);border-color:transparent}button:hover{outline:1px solid var(--teal)}button:focus-visible{outline:2px solid var(--vscode-focusBorder)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-top:22px}section{padding:25px;border:1px solid #8884;border-radius:16px;scroll-margin-top:20px}pre{direction:ltr;text-align:left;unicode-bidi:plaintext;white-space:pre-wrap;background:var(--vscode-textCodeBlock-background);padding:18px;border-radius:10px;overflow-wrap:anywhere;font-size:14px;line-height:1.9}code{font-family:var(--vscode-editor-font-family),monospace}.step{font-size:13px;color:var(--teal)}.notice{padding:16px 21px;border-right:3px solid var(--gold);background:#d5b16b0c;margin:22px 0}.muted,footer{color:var(--vscode-descriptionForeground);font-size:13px}a{color:var(--vscode-textLink-foreground)}.full{margin-top:20px}footer{padding-top:30px;text-align:center}ul{padding-inline-start:24px}@media(prefers-reduced-motion:no-preference){button{transition:background .12s}}
+-</style></head><body><main><header><div class="badge">ARAB PROGRAMMING LANGUAGE · الإصدار {{version}}</div><h1>عرب <small>فكّر بالعربية. ابنِ بالكود.</small></h1><p class="intro">لغة برمجة ذات محلّل وقواعد ومفسّر خاص بها. ابدأ بملف واحد، وتعلّم خطوة بخطوة داخل محرّرك.</p><div class="actions"><button class="primary" data-command="newFile">＋ إنشاء أول ملف .arab</button><button data-command="firstRun">▷ إنشاء وتشغيل أول برنامج</button><button data-command="examples">⌘ فتح الأمثلة</button><button data-command="guide">▤ دليل الاستخدام</button></div></header>
+-<div class="notice"><strong>شفافية الإصدار:</strong> هذا مرشح هندسي، وليس إصداراً معتمداً للنشر العام. المحرك الحالي يعتمد تقنياً على CPython؛ الحزمة التنفيذية المتاحة لـ Linux تضمّنه. لا يحتاج مستخدمها تثبيت Python منفصلاً، لكنها ليست محركاً مستقلاً عنه. باقي الأنظمة تحتاج Python من المصدر إلى أن تُبنى حزمها وتُختبر.</div>
++</style></head><body><main><header><div class="badge">ARAB PROGRAMMING LANGUAGE · PREVIEW {{version}}</div><h1>عرب <small>فكّر بالعربية. ابنِ بالكود.</small></h1><p class="intro">لغة برمجة ذات محلّل وقواعد ومفسّر خاص بها. ابدأ بملف واحد، وتعلّم خطوة بخطوة داخل محرّرك.</p><div class="actions"><button class="primary" data-command="newFile">＋ إنشاء أول ملف .arab</button><button data-command="firstRun">▷ إنشاء وتشغيل أول برنامج</button><button data-command="examples">⌘ فتح الأمثلة</button><button data-command="guide">▤ دليل الاستخدام</button></div></header>
++<div class="notice"><strong>قبل أن تبدأ:</strong> عرب لغة ذات قواعد ومفسّر AST خاص بها، وتنفيذها الحالي يعتمد تقنياً على Python/CPython. يبحث هذا الإصدار عن Python 3.10+ أو بيئة venv، ثم يستخدم الحزمة المضمّنة إن توفرت. لا يحول الكلام الحر إلى برامج، ولا يَعِد بدعم كل مكتبات Python أو كل أنظمة التشغيل. اقرأ المتطلبات والحدود قبل التثبيت والنشر.</div>
++<section class="full"><div class="step">خطوة البداية · بدون تخمين للبيئة</div><h2>بيئتك واضحة، ومكتباتك معزولة</h2><p>اضغط فحص البيئة لمعرفة المفسّر الحقيقي. إعداد Python ينشئ <bdi>.arab-venv</bdi> داخل مشروعك دون تغيير Python النظام. كل تنزيل حزم يتطلب أمراً صريحاً منك واتصال إنترنت؛ لا تثبيت صامت.</p><div class="actions"><button class="primary" data-command="setupPython">⚙ إعداد Python</button><button data-command="environment">فحص البيئة</button><button data-command="manageLibraries">إدارة المكتبات</button><button data-command="guideEnglish">English guide</button></div><p class="muted">إذا لم يوجد Python، يوجّهك الإعداد إلى python.org. لا يمكن للإضافة عرض إشعار قبل أن تُثبّت: تعليمات ما قبل التثبيت موجودة في صفحة الإضافة وREADME.</p></section>
+ <div class="grid"><section><div class="step">01 · ملفك الأول</div><h2>اكتب وشغّل وتفاعل</h2><p>احفظ الملف باسم <bdi>مرحبا.arab</bdi>، ثم اضغط زر ▷ أعلى المحرر. تُفتح Terminal حقيقية؛ اكتب اسمك واضغط Enter.</p><pre><code>اجعل الاسم = اسأل("ما اسمك؟ ")
+ اطبع("مرحباً يا", الاسم)</code></pre><p class="muted">الأمثلة تُفتح كنسخ غير محفوظة. احفظها قبل تشغيلها. امنح الثقة فقط لمشروع تثق بمصدره.</p></section>
+ <section id="variables"><div class="step">02 · المتغيرات</div><h2>قيم عربية، حساب حقيقي</h2><pre><code>اجعل السعر = ٢٥
+@@ -25,6 +26,12 @@
+ قيم[٠] = مربع(٤)
+ اجعل شخص = {"اسم": "خالد"}
+ اطبع(قيم، شخص["اسم"])</code></pre><p>الدوال لها نطاق محلي. القوائم والقواميس قابلة للتعديل. الأصناف ومعالجة الأخطاء مشروحة في الدليل.</p></section></div>
++<section class="full" id="python"><div class="step">تكامل فعلي · ليس ناتجاً ثابتاً</div><h2>استدعِ Python بأسماء عربية واضحة</h2><pre><code>استورد بايثون باسم ب
++اجعل ر = ب.اربط(ب.استورد("math")، {"جذر": "sqrt"، "عاملي": "factorial"})
++اطبع(ر.جذر(٨١)، ر.عاملي(٥))</code></pre><p>الناتج الحقيقي: 9.0 و120. تستطيع تحميل ملف .py موثوق واستدعاء دواله، وإرسال قائمة وسائط وقاموس معاملات مسماة. لا يُترجم أي نص عشوائي، ولا تُختلق أسماء عربية لأي API؛ أنت تختار الخريطة صراحة.</p><pre><code>arab بايثون خطة "colorama==0.4.6"
++arab بايثون ثبت "colorama==0.4.6"
++arab بايثون تحقق
++arab بايثون احذف colorama</code></pre><p class="muted">هذه الأوامر تحتاج المفسّر المختار من venv. من مصدر المشروع استبدل arab بـ python arab.py. يرفض مدير Python تعديل بيئة النظام أو تشغيل pip عبر الملف التنفيذي المضمّن.</p></section>
+ <section class="full" id="libraries"><div class="step">05 · مكتبات قابلة للاستخدام</div><h2>مكتبات فعلية، بحدود واضحة</h2><pre><code>استورد الرياضيات
+ اطبع(الرياضيات.جذر(٨١))
+ استورد النصوص
+--- 1.1.0/vscode-extension/package-lock.json
++++ 1.1.1/vscode-extension/package-lock.json
+@@ -1,12 +1,12 @@
+ {
+   "name": "arab-lang",
+-  "version": "1.1.0",
++  "version": "1.1.1",
+   "lockfileVersion": 3,
+   "requires": true,
+   "packages": {
+     "": {
+       "name": "arab-lang",
+-      "version": "1.1.0",
++      "version": "1.1.1",
+       "license": "MIT",
+       "devDependencies": {
+         "@vscode/test-electron": "^2.5.2",
+--- 1.1.0/vscode-extension/package.json
++++ 1.1.1/vscode-extension/package.json
+@@ -1,8 +1,8 @@
+ {
+   "name": "arab-lang",
+   "displayName": "لغة عرب — ARAB",
+-  "description": "لغة عرب: تشغيل تفاعلي في Terminal، ترحيب عربي وتوثيق. إصدار مرشح بمحرك CPython؛ ليس محركاً مستقلاً.",
+-  "version": "1.1.0",
++  "description": "عرب ARAB: برمجة عربية تفاعلية في Terminal، تكامل Python وبيئات venv ومكتبات، ودليل عربي وإنجليزي. نسخة معاينة بحدود موثقة.",
++  "version": "1.1.1",
+   "publisher": "KhalidSalman",
+   "license": "MIT",
+   "repository": {
+@@ -50,7 +50,10 @@
+     "LICENSE",
+     "README.md",
+     "THIRD_PARTY_NOTICES.md",
+-    "licenses/**"
++    "licenses/**",
++    "environment.js",
++    "engine-resolution.js",
++    "CHANGELOG.md"
+   ],
+   "contributes": {
+     "languages": [
+@@ -62,8 +65,8 @@
+           "لغة عرب"
+         ],
+         "extensions": [
++          ".arab",
+           ".يمن",
+-          ".arab",
+           ".خالد"
+         ],
+         "configuration": "./language-configuration.json",
+@@ -136,6 +139,31 @@
+       {
+         "command": "arab.terminalHelp",
+         "title": "حل مشكلات العربية في الطرفية",
++        "category": "لغة عرب"
++      },
++      {
++        "command": "arab.setupPython",
++        "title": "إعداد بيئة Python",
++        "category": "لغة عرب"
++      },
++      {
++        "command": "arab.manageLibraries",
++        "title": "إدارة المكتبات بالعربية",
++        "category": "لغة عرب"
++      },
++      {
++        "command": "arab.environment",
++        "title": "إظهار بيئة التشغيل",
++        "category": "لغة عرب"
++      },
++      {
++        "command": "arab.doctor",
++        "title": "فحص بيئة عرب",
++        "category": "لغة عرب"
++      },
++      {
++        "command": "arab.guideEnglish",
++        "title": "English guide",
+         "category": "لغة عرب"
+       }
+     ],
+@@ -171,22 +199,35 @@
+         "arab.executablePath": {
+           "type": "string",
+           "default": "",
+-          "description": "مسار المحرك التنفيذي الاختياري. يستخدم المحرك المضمّن تلقائياً عند توفره."
++          "description": "مسار المحرك التنفيذي الاختياري. يستخدم المحرك المضمّن تلقائياً عند توفره.",
++          "scope": "machine-overridable"
+         },
+         "arab.pythonPath": {
+           "type": "string",
+           "default": "",
+-          "description": "Python 3.10+ للتشغيل من المصدر عند غياب حزمة تنفيذية مناسبة. يختار python في Windows وpython3 في Linux/macOS."
++          "description": "مسار ملف Python التنفيذي، وليس كوداً أو سلسلة أوامر. يُكتشف venv ومفسر Python تلقائياً عند تركه فارغاً.",
++          "scope": "machine-overridable"
+         },
+         "arab.enginePath": {
+           "type": "string",
+           "default": "",
+-          "description": "اختيار مصدر محرك arab.py؛ له أولوية على المحرك المضمّن."
++          "description": "اختيار مصدر محرك arab.py؛ له أولوية على المحرك المضمّن.",
++          "scope": "machine-overridable"
+         },
+         "arab.showWelcome": {
+           "type": "boolean",
+           "default": true,
+           "description": "عرض الترحيب عند أول تفعيل لهذا الإصدار."
++        },
++        "arab.runtimeMode": {
++          "type": "string",
++          "enum": [
++            "auto",
++            "python",
++            "bundled"
++          ],
++          "default": "auto",
++          "description": "auto: يبحث عن Python 3.10+ أولاً ثم الحزمة المضمّنة. python للتكامل العلمي. bundled للمحرك المضمّن فقط."
+         }
+       }
+     },
+@@ -197,23 +238,94 @@
+         "files.encoding": "utf8",
+         "editor.unicodeHighlight.nonBasicASCII": false
+       }
+-    }
++    },
++    "walkthroughs": [
++      {
++        "id": "arab.start",
++        "title": "عرب — من التثبيت إلى أول برنامج",
++        "description": "متطلبات صريحة، تشغيل تفاعلي، ومكتبات حقيقية. CPython مطلوب تقنياً.",
++        "steps": [
++          {
++            "id": "requirements",
++            "title": "١. تحقق من البيئة قبل التشغيل",
++            "description": "للتكامل العلمي استخدم Python 3.10+ وبيئة افتراضية. لا يلزم إضافة Python الأخرى.\n[فحص البيئة](command:arab.environment)",
++            "completionEvents": [
++              "onCommand:arab.environment"
++            ]
++          },
++          {
++            "id": "python",
++            "title": "٢. أنشئ بيئة معزولة",
++            "description": "يُنشئ الأمر .arab-venv دون تعديل Python النظام.\n[إعداد Python](command:arab.setupPython)",
++            "completionEvents": [
++              "onCommand:arab.setupPython"
++            ]
++          },
++          {
++            "id": "first",
++            "title": "٣. احفظ أول برنامج .arab",
++            "description": "اكتب كوداً وفق القواعد، لا كلاماً حراً.\n[ملف جديد](command:arab.newFile)",
++            "completionEvents": [
++              "onCommand:arab.newFile"
++            ]
++          },
++          {
++            "id": "run",
++            "title": "٤. شغّل وتفاعل في Terminal",
++            "description": "اضغط ▷ أعلى الملف المحفوظ. اكتب الإجابات ثم Enter.\n[التشغيل](command:arab.run)",
++            "completionEvents": [
++              "onCommand:arab.run"
++            ]
++          },
++          {
++            "id": "libraries",
++            "title": "٥. افهم المكتبة ثم ثبّتها",
++            "description": "راجع الوظيفة والاعتماديات أولاً؛ لا تثبيت صامت.\n[إدارة المكتبات](command:arab.manageLibraries)",
++            "completionEvents": [
++              "onCommand:arab.manageLibraries"
++            ]
++          },
++          {
++            "id": "guide",
++            "title": "٦. اقرأ الحدود والتوثيق",
++            "description": "العربية في Terminal تتأثر بالتشكيل وRTL؛ Windows غير مختبر محلياً.\n[العربية](command:arab.guide) · [English](command:arab.guideEnglish)",
++            "completionEvents": [
++              "onCommand:arab.guide"
++            ]
++          }
++        ]
++      }
++    ]
+   },
+   "capabilities": {
+     "untrustedWorkspaces": {
+       "supported": "limited",
+-      "description": "التشغيل والفحص يتطلبان مساحة عمل موثوقة."
++      "description": "التشغيل والفحص يتطلبان مساحة عمل موثوقة.",
++      "restrictedConfigurations": [
++        "arab.pythonPath",
++        "arab.enginePath",
++        "arab.executablePath"
++      ]
+     },
+     "virtualWorkspaces": false
+   },
+   "scripts": {
+     "test:integration": "node tests/run-vscode.js",
+-    "package": "vsce package --pre-release"
++    "package": "vsce package --pre-release",
++    "test:resolver": "node --test tests/resolution.test.js"
+   },
+   "devDependencies": {
+     "@vscode/test-electron": "^2.5.2",
+     "@vscode/vsce": "^3.6.0",
+     "playwright": "^1.56.0"
+   },
+-  "preview": true
++  "preview": true,
++  "icon": "icons/arab.png",
++  "galleryBanner": {
++    "color": "#0e1b24",
++    "theme": "dark"
++  },
++  "extensionKind": [
++    "workspace"
++  ]
+ }--- 1.1.0/vscode-extension/tests/integration.js
++++ 1.1.1/vscode-extension/tests/integration.js
+@@ -57,6 +57,9 @@
+     await vscode.workspace.getConfiguration('terminal.integrated').update('enablePersistentSessions',false,vscode.ConfigurationTarget.Global);
+     await vscode.workspace.getConfiguration('terminal.integrated').update('fontFamily','DejaVu Sans Mono',vscode.ConfigurationTarget.Global);
+     let doc,term;
++    await test('اكتشاف Python الحقيقي تلقائياً','مسار فعلي وإصدار 3.10+، لا تخمين',async()=>{const engine=await vscode.commands.executeCommand('arab.environment');assert(engine);assert.equal(engine.kind,'python');assert(engine.info.version[1]>=10);return engine;});
++    await test('إنشاء venv من أمر الإضافة والتحقق من pip','بيئة .arab-venv حقيقية مختارة للمشروع',async()=>{const setup=await vscode.commands.executeCommand('arab.setupPython');assert(setup && setup.venv && setup.pip);assert(fs.existsSync(setup.python));const engine=await vscode.commands.executeCommand('arab.environment');assert(engine.info.venv);return {setup,engine};});
++    await test('تكامل Python داخل Terminal من venv المحددة','math.sqrt حقيقي بأسماء عربية يرجع 9.0 و120',async()=>{await activateDocument(path.join(dir,'تكامل بايثون.arab'),'استورد بايثون باسم ب\nاجعل ر = ب.اربط(ب.استورد("math")، {"جذر": "sqrt"، "عاملي": "factorial"})\nاطبع(ر.جذر(٨١)، ر.عاملي(٥))');term=await launchProgram();return await waitFor(term,'9.0 120');});
+     await test('التعرف على .arab','languageId=arab',async()=>{doc=await activateDocument(path.join(dir,'أول برنامج.arab'),'اجعل اسم = اسأل("الاسم: ")\nاطبع("أهلاً"، اسم)\nاطبع("العربية English 123 ١٢٣ ۱۲۳ ؟ ، !")');assert.strictEqual(doc.languageId,'arab');return doc.languageId;});
+     await test('Run يفتح Integrated Terminal ويقبل stdin','ظهور الاسم ثم إدخال عربي ومخرجات مطابقة',async()=>{
+         const before=vscode.window.terminals.length;
+@@ -122,7 +125,7 @@
+         await page.screenshot({path:path.join(reportDir,'vscode-welcome.png')});return 'Webview حقيقية RTL؛ الأزرار والمكتبات ظاهرة';
+     });
+     await test('أوامر الترحيب والتوثيق والأمثلة مسجلة','الأوامر المطلوبة متاحة',async()=>{
+-        const commands=await vscode.commands.getCommands(true);for(const name of ['welcome','newFile','examples','guide','variables','libraries','firstRun','terminalHelp']) assert(commands.includes('arab.'+name));await vscode.commands.executeCommand('arab.guide');return '8 أوامر مسجلة والدليل فُتح';
++        const commands=await vscode.commands.getCommands(true);for(const name of ['welcome','newFile','examples','guide','guideEnglish','variables','libraries','firstRun','terminalHelp','setupPython','manageLibraries','environment','doctor']) assert(commands.includes('arab.'+name));await vscode.commands.executeCommand('arab.guide');await vscode.commands.executeCommand('arab.guideEnglish');return '13 أمراً مسجلاً والدليلان العربي والإنجليزي فُتحا';
+     });
+     if(browser) await browser.close();
+     fs.writeFileSync(path.join(reportDir,'vscode-integration.json'),JSON.stringify({vscode:vscode.version,platform:process.platform,arch:process.arch,results},null,2),'utf8');
+--- 1.1.0/vscode-extension/tests/run-vscode.js
++++ 1.1.1/vscode-extension/tests/run-vscode.js
+@@ -8,7 +8,7 @@
+   vscodeExecutablePath:process.env.VSCODE_EXECUTABLE || undefined,
+   extensionDevelopmentPath:process.env.ARAB_INSTALLED_EXTENSION || path.resolve(__dirname,'..'),
+   extensionTestsPath:path.resolve(__dirname,'integration.js'),
+-  launchArgs:['--no-sandbox','--disable-gpu','--disable-workspace-trust','--skip-welcome','--skip-release-notes','--remote-debugging-port=9223','--password-store=basic','--user-data-dir='+fs.mkdtempSync(path.join(os.tmpdir(),'arab-vscode-profile-')),path.resolve(__dirname,'../../examples')],
++  launchArgs:['--no-sandbox','--disable-gpu','--disable-workspace-trust','--skip-welcome','--skip-release-notes','--remote-debugging-port=9223','--password-store=basic','--user-data-dir='+fs.mkdtempSync(path.join(os.tmpdir(),'arab-vscode-profile-')),fs.mkdtempSync(path.join(os.tmpdir(),'arab-workspace-'))],
+   extensionTestsEnv:{...process.env,ARAB_REPORT_DIR:process.env.ARAB_REPORT_DIR||path.resolve(__dirname,'../../reports')}
+  });
+ }
+--- 1.1.0/vscode-extension/welcome.js
++++ 1.1.1/vscode-extension/welcome.js
+@@ -35,6 +35,10 @@
+         html = html.replaceAll('{{nonce}}', nonce).replaceAll('{{version}}', context.extension.packageJSON.version);
+         panel.webview.html = html;
+         const routes = { newFile: create, examples, guide, firstRun,
++            setupPython: () => vscode.commands.executeCommand('arab.setupPython'),
++            environment: () => vscode.commands.executeCommand('arab.environment'),
++            manageLibraries: () => vscode.commands.executeCommand('arab.manageLibraries'),
++            guideEnglish: () => vscode.commands.executeCommand('arab.guideEnglish'),
+             repository: () => vscode.env.openExternal(vscode.Uri.parse('https://github.com/khalidsalman7140-oss/arab-lang')),
+             help: () => vscode.env.openExternal(vscode.Uri.parse('https://github.com/khalidsalman7140-oss/arab-lang/issues')) };
+         const receiver = panel.webview.onDidReceiveMessage(message => { if (typeof message?.command === 'string' && Object.hasOwn(routes, message.command)) Promise.resolve(routes[message.command]()).catch(error => vscode.window.showErrorMessage(String(error.message))); });
+@@ -43,11 +47,11 @@
+     }
+     const commands = { welcome: () => welcome(), newFile: create, examples, guide,
+         variables: () => welcome('variables'), libraries: () => welcome('libraries'), firstRun,
+-        terminalHelp: () => welcome('terminal') };
++        terminalHelp: () => welcome('terminal'), guideEnglish: () => vscode.commands.executeCommand('markdown.showPreview', vscode.Uri.file(path.join(root,'docs','GUIDE_EN.md'))) };
+     for (const [name, callback] of Object.entries(commands)) context.subscriptions.push(vscode.commands.registerCommand('arab.' + name, callback));
+     if (vscode.workspace.getConfiguration('arab').get('showWelcome', true) && context.globalState.get('welcomeVersion') !== context.extension.packageJSON.version) {
+         welcome();
+-        vscode.window.showInformationMessage('أهلاً بك في عرب — أنشئ ملف .arab، اكتب بالعربية وشغّل في Terminal.', 'الدليل', 'ملف جديد').then(choice => { if (choice === 'الدليل') guide(); if (choice === 'ملف جديد') create(); });
++        vscode.window.showInformationMessage('أهلاً بك في عرب — أنشئ ملف .arab، اكتب بالعربية وشغّل في Terminal.', 'إعداد Python', 'الدليل', 'ملف جديد').then(choice => { if (choice === 'إعداد Python') vscode.commands.executeCommand('arab.setupPython'); if (choice === 'الدليل') guide(); if (choice === 'ملف جديد') create(); });
+         context.globalState.update('welcomeVersion', context.extension.packageJSON.version);
+     }
+     context.subscriptions.push({ dispose() { if (panel) panel.dispose(); } });
